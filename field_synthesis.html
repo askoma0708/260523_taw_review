@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フィールド総合知図 — Teachers as Writers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', 'Hiragino Mincho ProN', serif; background: #ffffff; color: #1a1a1a; line-height: 1.7; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #ffffff; 
+    border-bottom: 1px solid #e8e8e8;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  nav a {
+    padding: 12px 20px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; color: #3a3a3a; white-space: nowrap;
+    border-bottom: 2px solid transparent; transition: all .2s;
+  }
+  nav a: hover, nav a.active { color: #111; border-bottom-color: #d8d8d8; }
+
+  /* HERO */
+  .hero {
+    padding: 60px 40px 40px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #e8e8e8;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-label { font-size: 11px; letter-spacing: .2em; color: #555555; text-transform: uppercase; margin-bottom: 12px; }
+  .hero-title { font-size: 32px; font-weight: 700; color: #1a1a1a; line-height: 1.2; margin-bottom: 16px; }
+  .hero-title span { color: #555555; }
+  .hero-sub { font-size: 15px; color: #3a3a3a; max-width: 800px; line-height: 1.8; }
+  .hero-meta { margin-top: 24px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .n { font-size: 28px; font-weight: 700; color: #555555; }
+  .hero-stat .l { font-size: 11px; color: #3a3a3a; letter-spacing: .05em; }
+
+  /* SECTION WRAPPER */
+  .section-wrap { max-width: 1200px; margin: 0 auto; padding: 40px 40px 0; }
+  .section-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+    padding-bottom: 16px; border-bottom: 1px solid #e8e8e8;
+  }
+  .section-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .section-title { font-size: 20px; font-weight: 700; color: #1a1a1a; }
+  .section-desc { font-size: 13px; color: #3a3a3a; margin-top: 2px; }
+
+  /* BELIEF CARDS */
+  .card-grid { display: grid; gap: 16px; margin-bottom: 48px; }
+  .card-grid-3 { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .card-grid-2 { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
+
+  .belief-card {
+    background: #ffffff; border-radius: 12px; padding: 20px 22px;
+    border: 1px solid #e8e8e8; position: relative; overflow: hidden;
+    transition: transform .2s, border-color .2s;
+  }
+  .belief-card: hover { transform: translateY(-2px); }
+  .belief-card: :before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .belief-card.consensus: :before { background: #e8e8e8; }
+  .belief-card.contested: :before { background: #e8e8e8; }
+  .belief-card.fact: :before { background: #e8e8e8; }
+
+  .card-number {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 28px; font-weight: 900; opacity: .06; color: #1a1a1a; font-family: monospace;
+  }
+  .card-claim { font-size: 15px; color: #1a1a1a; margin-bottom: 12px; line-height: 1.65; font-weight: 500; }
+  .card-reasoning { font-size: 13px; color: #3a3a3a; margin-bottom: 14px; line-height: 1.7; }
+  .card-evidence {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .ev-tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 20px; font-family: monospace;
+  }
+  .ev-tag.consensus { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+  .ev-tag.contested { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .ev-tag.fact { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .ev-tag.gray { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+
+  .tension-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
+  }
+  .tension-badge.high { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+  .tension-badge.med { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+  .tension-badge.low { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+
+  /* CONTESTED: two-sided layout */
+  .versus-card {
+    background: #ffffff; border-radius: 12px; padding: 20px 22px;
+    border: 1px solid #e8e8e8; position: relative; overflow: hidden;
+    transition: transform .2s;
+  }
+  .versus-card: hover { transform: translateY(-2px); border-color: #c2c2c2; }
+  .versus-card: :before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #f0f0f0; }
+  .versus-title { font-size: 14px; font-weight: 700; color: #1a1a1a; margin-bottom: 14px; }
+  .versus-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .versus-side { background: #ffffff; border-radius: 8px; padding: 12px 14px; }
+  .versus-side h4 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+  .side-a h4 { color: #555555; }
+  .side-b h4 { color: #3a3a3a; }
+  .versus-side p { font-size: 12px; color: #3a3a3a; line-height: 1.6; }
+  .versus-why { margin-top: 12px; font-size: 12px; color: #3a3a3a; }
+  .versus-why strong { color: #3a3a3a; }
+  .versus-ev { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+
+  /* THE BIG QUESTION */
+  .big-question {
+    max-width: 1200px; margin: 0 auto; padding: 40px;
+  }
+  .bq-outer {
+    background: #f0f0f0;
+    border: 1px solid #c8c8c8;
+    border-radius: 20px; padding: 48px;
+    position: relative; overflow: hidden;
+  }
+  .bq-outer: :before {
+    content: '?';
+    position: absolute; right: -20px; top: -30px;
+    font-size: 300px; font-weight: 900; color: #3a3a3a; opacity: .04;
+    line-height: 1; pointer-events: none;
+  }
+  .bq-label { font-size: 11px; letter-spacing: .25em; color: #555555; text-transform: uppercase; margin-bottom: 20px; }
+  .bq-question {
+    font-size: 26px; font-weight: 700; color: #1a1a1a; line-height: 1.4; margin-bottom: 28px;
+    max-width: 820px;
+  }
+  .bq-question em { color: #555555; font-style: normal; }
+  .bq-exposition { font-size: 15px; color: #3a3a3a; line-height: 1.85; max-width: 800px; margin-bottom: 28px; }
+  .bq-why {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 28px;
+  }
+  .bq-why-item {
+    background: #ffffff; border: 1px solid #e8e8e8;
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .bq-why-item h4 { font-size: 12px; color: #555555; margin-bottom: 6px; letter-spacing: .05em; }
+  .bq-why-item p { font-size: 13px; color: #3a3a3a; line-height: 1.6; }
+  .bq-smoking-gun {
+    background: #ffffff; border: 1px solid #e8e8e8;
+    border-radius: 12px; padding: 20px 22px;
+  }
+  .bq-smoking-gun h4 { font-size: 12px; color: #4a4a4a; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+  .bq-smoking-gun p { font-size: 14px; color: #2a2a2a; line-height: 1.75; }
+  .bq-smoking-gun .cite { font-family: monospace; font-size: 12px; color: #4a4a4a; }
+
+  /* SYNTHESIS MATRIX */
+  .matrix-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; }
+  .matrix-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .matrix-table th {
+    padding: 10px 14px; text-align: left; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; color: #3a3a3a; border-bottom: 1px solid #e8e8e8;
+    background: #ffffff;
+  }
+  .matrix-table td { padding: 12px 14px; border-bottom: 1px solid #e8e8e8; vertical-align: top; }
+  .matrix-table tr: last-child td { border-bottom: none; }
+  .matrix-table tr: hover td { background: #cbcbcb; }
+  .conf-bar { height: 6px; border-radius: 3px; margin-top: 4px; }
+  .conf-high { background: #f0f0f0; }
+  .conf-med { background: #f0f0f0; }
+  .conf-low { background: #f0f0f0; }
+  .domain-badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 10px; margin-right: 4px; }
+
+  .divider { height: 1px; background: #fafafa; max-width: 1200px; margin: 0 auto 0; }
+  .section-spacer { height: 20px; }
+
+  /* FIELD PORTRAIT */
+  .portrait {
+    max-width: 1200px; margin: 0 auto; padding: 0 40px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 48px;
+  }
+  .portrait-col {
+    background: #ffffff; border-radius: 12px; padding: 20px 22px;
+    border: 1px solid #e8e8e8;
+  }
+  .portrait-col h3 { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 14px; }
+  .portrait-col.c1 h3 { color: #4a4a4a; }
+  .portrait-col.c2 h3 { color: #555555; }
+  .portrait-col.c3 h3 { color: #555555; }
+  .portrait-col p { font-size: 13px; color: #3a3a3a; line-height: 1.7; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 36px 20px 28px; }
+    .section-wrap, .big-question, .matrix-section { padding-left: 20px; padding-right: 20px; }
+    .portrait { padding-left: 20px; padding-right: 20px; grid-template-columns: 1fr; }
+    .card-grid-3, .card-grid-2 { grid-template-columns: 1fr; }
+    .versus-sides { grid-template-columns: 1fr; }
+    .bq-outer { padding: 28px 22px; }
+    .bq-question { font-size: 20px; }
+    .hero-title { font-size: 24px; }
+  }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    /* Force background colors and images */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @page {
+      size: A3 landscape;
+      margin: 10mm 12mm;
+    }
+
+    /* Remove sticky nav — show once at top */
+    nav {
+      position: static !important;
+      
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Prevent orphaned cards */
+    .belief-card, .versus-card, .portrait-col,
+    .bq-why-item, .bq-smoking-gun, .bq-outer,
+    .section-header, .matrix-table tr {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* Keep section headers with their content */
+    .section-header {
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+    }
+
+    /* Keep each main section together when possible */
+    .section-wrap, .big-question, .matrix-section, .portrait {
+      break-inside: avoid !important;
+    }
+
+    /* Remove hover transitions (not needed in print) */
+    .belief-card, .versus-card {
+      transition: none !important;
+      transform: none !important;
+    }
+
+    /* Ensure full-width layout */
+    .hero, .section-wrap, .big-question, .matrix-section,
+    .portrait, .matrix-section, .divider {
+      max-width: 100% !important;
+    }
+
+    /* Fix portrait grid for print */
+    .portrait {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#consensus" class="active">① 分野の信念</a>
+  <a href="#contested">② 争点</a>
+  <a href="#facts">③ 争いようのない事実</a>
+  <a href="#bigq">④ 最重要未解決問</a>
+  <a href="#matrix">⑤ 総合マトリクス</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hero-label">Step ⑥ — Field Synthesis</div>
+  <div class="hero-title">Teachers as Writers ——<br><span>分野の「集合的知性」を解剖する</span></div>
+  <div class="hero-sub">
+    38本・46年間（1980–2026）の文献を横断的に合成した「分野地図」。個別研究の要約ではなく、
+    この研究領域が何を前提とし、何を巡って争い、何だけを確かに知っているのか——
+    その構造を三層に分けて可視化する。
+  </div>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="n">38</div><div class="l">対象文献</div></div>
+    <div class="hero-stat"><div class="n">46年</div><div class="l">1980–2026</div></div>
+    <div class="hero-stat"><div class="n">7</div><div class="l">分野の信念（共有前提）</div></div>
+    <div class="hero-stat"><div class="n">7</div><div class="l">現在進行中の論争</div></div>
+    <div class="hero-stat"><div class="n">5</div><div class="l">争いようのない事実</div></div>
+    <div class="hero-stat"><div class="n">1</div><div class="l">最重要未解決問</div></div>
+  </div>
+</div>
+
+<!-- FIELD PORTRAIT -->
+<div class="section-spacer"></div>
+<div class="portrait">
+  <div class="portrait-col c1">
+    <h3>この分野が「信じていること」</h3>
+    <p>教師が書き手として経験を積むと、書くことへの理解と自信が深まり、教授実践を変える。この因果連鎖は、分野全体の「信仰告白」として機能している。証明されていないのに、40年間誰も疑わなかった前提である。</p>
+  </div>
+  <div class="portrait-col c2">
+    <h3>この分野が「争っていること」</h3>
+    <p>アイデンティティ変容が先か実践変容が先か。個人的な書きものを学生と共有すべきか否か。NWPモデルは文化的に普遍か。どのPDフォーマットが最も持続的か。これらは答えが出ていない、本質的な論争である。</p>
+  </div>
+  <div class="portrait-col c3">
+    <h3>この分野が「確かに知っていること」</h3>
+    <p>教師は総じて書き手としての自己効力感が低い。PD介入は短期的に態度を変える。NWP型プログラムは教師の自信と指導観を変える——しかし学習者アウトカムへの波及は、まだほぼ証明されていない。</p>
+  </div>
+</div>
+
+<!-- SECTION 1: CONSENSUS -->
+<div class="divider"></div>
+<div class="section-spacer"></div>
+<div class="section-wrap" id="consensus">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff; color: #4a4a4a;">⬡</div>
+    <div>
+      <div class="section-title">分野が「信じていること」— 共有された前提と信念</div>
+      <div class="section-desc">証明済みでも反証済みでもないが、この分野の研究者がほぼ全員共有している根本的な仮定・価値観</div>
+    </div>
+  </div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px;">
+  <div class="card-grid card-grid-3">
+
+    <div class="belief-card consensus">
+      <div class="card-number">B1</div>
+      <div class="card-claim">教師が書き手であることは、書くことの教授に本質的に関係する</div>
+      <div class="card-reasoning">
+        この分野の存在理由そのものである根本前提。教師自身が書いた経験を持たなければ、
+        プロセスを教えることも真正なモデルを示すことも不可能だという信念。
+        Gere（1980）によって宣言され、以後40年間誰も基本的には疑っていない。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag consensus">Gere 1980</span>
+        <span class="ev-tag consensus">Watts 2009</span>
+        <span class="ev-tag consensus">Locke 2014</span>
+        <span class="ev-tag consensus">Cremin & Oliver 2017</span>
+        <span class="ev-tag consensus">Lester et al. 2025</span>
+      </div>
+    </div>
+
+    <div class="belief-card consensus">
+      <div class="card-number">B2</div>
+      <div class="card-claim">アイデンティティ変容が実践変容に先行する、あるいは少なくとも伴走する</div>
+      <div class="card-reasoning">
+        技術やスキルを教えるだけでは不十分で、教師が「自分は書き手だ」という
+        アイデンティティを内面化することが実践変容のための必要条件であるという信念。
+        このアイデンティティ・ファーストの立場は、分野の研究設計の大半を規定している。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag consensus">Cremin & Baker 2010</span>
+        <span class="ev-tag consensus">Whitney 2008</span>
+        <span class="ev-tag consensus">Assemakis et al. 2026</span>
+        <span class="ev-tag consensus">Rubin & Land 2024</span>
+        <span class="ev-tag consensus">Rothschild 2023</span>
+      </div>
+    </div>
+
+    <div class="belief-card consensus">
+      <div class="card-number">B3</div>
+      <div class="card-claim">コミュニティと協働なしに、書き手としての教師の成長は持続しない</div>
+      <div class="card-reasoning">
+        孤立した個人的な実践は効果が薄く、書くことを共有し、フィードバックし合う
+        共同体の中でこそ成長が起きるという確信。NWPモデルの根幹であり、
+        日本・ニュージーランドへの移植でも同じ結論が繰り返されている。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag consensus">Wood & Lieberman 2000</span>
+        <span class="ev-tag consensus">Dix & Cawkwell 2011</span>
+        <span class="ev-tag consensus">Smith & Wrigley 2012</span>
+        <span class="ev-tag consensus">Martin et al. 2021</span>
+        <span class="ev-tag consensus">Alford & Early 2017</span>
+      </div>
+    </div>
+
+    <div class="belief-card consensus">
+      <div class="card-number">B4</div>
+      <div class="card-claim">教師の過去のネガティブな書く経験が、現在の指導に影を落とす</div>
+      <div class="card-reasoning">
+        自分が学習者だったときに受けた書くことへの指導や評価の記憶が、
+        現在の教師としての書く行為と指導観を規定しているという前提。
+        この「書くことの来歴」への注目は、分野横断的に共有されている分析視角である。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag consensus">Norman & Spencer 2005</span>
+        <span class="ev-tag consensus">Gardner 2014</span>
+        <span class="ev-tag consensus">Collier et al. 2015</span>
+        <span class="ev-tag consensus">Cremin & Oliver 2017（SR）</span>
+      </div>
+    </div>
+
+    <div class="belief-card consensus">
+      <div class="card-number">B5</div>
+      <div class="card-claim">書くことのプロセスを経験することは、それを教えることの前提である</div>
+      <div class="card-reasoning">
+        プロセス・ライティングへの転換（1970-80年代）以来、書くことは
+        「産物」ではなく「過程」として理解されてきた。教師が自ら書くプロセスを
+        経験しなければ、学習者のプロセスを支援できないという信念。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag consensus">Grainger 2005</span>
+        <span class="ev-tag consensus">Spiro 2007</span>
+        <span class="ev-tag consensus">Watts 2007</span>
+        <span class="ev-tag consensus">Domaille & Edwards 2006</span>
+        <span class="ev-tag consensus">中井 2011</span>
+      </div>
+    </div>
+
+    <div class="belief-card consensus">
+      <div class="card-number">B6</div>
+      <div class="card-claim">クラフト知識（how to write）は教授知識（how to teach）とは別物である</div>
+      <div class="card-reasoning">
+        良い書き手が良い書くことの教師とは限らず、また逆も真でない。
+        「何を書くか」「どう書くか」というクラフト知識は、
+        ペダゴジー知識から独立して開発される必要があるという認識が、
+        近年急速に共有されつつある。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag consensus">Myhill et al. 2023</span>
+        <span class="ev-tag consensus">Yeo 2007</span>
+        <span class="ev-tag consensus">Spiro 2007</span>
+        <span class="ev-tag consensus">Cremin & Baker 2014</span>
+      </div>
+    </div>
+
+    <div class="belief-card consensus">
+      <div class="card-number">B7</div>
+      <div class="card-claim">プロフェッショナル・ライターとの協働は教師の書き手アイデンティティを強化する</div>
+      <div class="card-reasoning">
+        作家・詩人・ライター等のプロフェッショナルとの直接接触が、
+        教師に書き手としての参照点を与え、自己像を書き換える契機となるという信念。
+        Writers in Schools型プログラムの存在意義を支える前提でもある。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag consensus">Cremin et al. 2020</span>
+        <span class="ev-tag consensus">Horner 2010</span>
+        <span class="ev-tag consensus">Sigvardsson 2019</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 2: CONTESTED -->
+<div class="divider"></div>
+<div class="section-spacer"></div>
+<div class="section-wrap" id="contested">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff; color: #555555;">⚡</div>
+    <div>
+      <div class="section-title">現在進行中の論争 — 答えが出ていない争点</div>
+      <div class="section-desc">研究者によって立場が分かれ、一方の証拠を他方が否定するような、現在も決着していない実質的な論争</div>
+    </div>
+  </div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 0;">
+  <div class="card-grid card-grid-2">
+
+    <div class="versus-card">
+      <div class="tension-badge high">🔴 緊張度：高</div>
+      <div class="versus-title">C1｜教師のアイデンティティ変容は、学習者の書くアウトカムを向上させるか</div>
+      <div class="versus-sides">
+        <div class="versus-side side-a">
+          <h4>立場A：向上する</h4>
+          <p>教師の変容が教室実践を変え、学習者の書く機会・姿勢・質を改善する。
+            ほとんどの質的研究が「連鎖効果」を記述。</p>
+        </div>
+        <div class="versus-side side-b">
+          <h4>立場B：証拠なし</h4>
+          <p>Cremin et al.（2020）RCTは教師の変容を確認したにもかかわらず、
+            学習者の書字スコアに有意差なし。因果連鎖は証明されていない。</p>
+        </div>
+      </div>
+      <div class="versus-why"><strong>なぜ食い違うか：</strong> 質的研究は「変化の記述」をアウトカムとし、RCTは「測定可能なスコア」をアウトカムとする。測定単位の違いが、見かけ上の矛盾を生んでいる。</div>
+      <div class="versus-ev">
+        <span class="ev-tag contested">Cremin et al. 2020（RCT）</span>
+        <span class="ev-tag gray">vs. 質的研究群（32本）</span>
+      </div>
+    </div>
+
+    <div class="versus-card">
+      <div class="tension-badge high">🔴 緊張度：高</div>
+      <div class="versus-title">C2｜プロセス・ライティングは「すべての」学習者に効くか</div>
+      <div class="versus-sides">
+        <div class="versus-side side-a">
+          <h4>立場A：効く</h4>
+          <p>書くことを過程として教えることは、学習者の書く質を向上させる。
+            過去30年の実践的コンセンサス。</p>
+        </div>
+        <div class="versus-side side-b">
+          <h4>立場B：苦手な書き手には効かない</h4>
+          <p>Graham & Sandmel（2011）のメタ分析（29研究）は、苦手な書き手の
+            アウトカム改善を示す証拠が弱いことを示した。</p>
+        </div>
+      </div>
+      <div class="versus-why"><strong>なぜ食い違うか：</strong> 「プロセス・ライティング」の操作的定義がまちまち。モチベーション効果と達成効果を分けて分析した研究が少ない。</div>
+      <div class="versus-ev">
+        <span class="ev-tag contested">Graham & Sandmel 2011（MA）</span>
+        <span class="ev-tag gray">vs. 実践エビデンス群</span>
+      </div>
+    </div>
+
+    <div class="versus-card">
+      <div class="tension-badge med">🟡 緊張度：中</div>
+      <div class="versus-title">C3｜アイデンティティ変容が先か、実践変容が先か</div>
+      <div class="versus-sides">
+        <div class="versus-side side-a">
+          <h4>立場A：アイデンティティ先行</h4>
+          <p>教師が内面で「自分は書き手だ」と認識することが、実践の変化を
+            引き起こす。認識が行動を変える（Whitney 2008）。</p>
+        </div>
+        <div class="versus-side side-b">
+          <h4>立場B：実践先行</h4>
+          <p>実際に書くことを繰り返す行動から、アイデンティティが後から構成される。
+            アイデンティティは実践の副産物（Locke 2014）。</p>
+        </div>
+      </div>
+      <div class="versus-why"><strong>なぜ食い違うか：</strong> どちらも横断的・短期研究のため、因果の方向を特定できない。縦断的研究が存在しない。</div>
+      <div class="versus-ev">
+        <span class="ev-tag contested">Whitney 2008</span>
+        <span class="ev-tag gray">vs. Locke 2014</span>
+        <span class="ev-tag gray">Assemakis et al. 2026</span>
+      </div>
+    </div>
+
+    <div class="versus-card">
+      <div class="tension-badge med">🟡 緊張度：中</div>
+      <div class="versus-title">C4｜個人的な書きものを学習者と共有すべきか</div>
+      <div class="versus-sides">
+        <div class="versus-side side-a">
+          <h4>立場A：共有すべき</h4>
+          <p>教師が自分の書きものを見せることが真正なモデルとなり、
+            書くことの文化をクラスに作る（Cremin & Baker 2010）。</p>
+        </div>
+        <div class="versus-side side-b">
+          <h4>立場B：緊張が伴う</h4>
+          <p>個人的な書きものとプロとしての役割は分離しており、共有には
+            感情的リスク・権力関係の問題がある（Whitney 2009）。</p>
+        </div>
+      </div>
+      <div class="versus-why"><strong>なぜ食い違うか：</strong> 対象年齢・文化・ジャンルによってリスクプロフィールが違う。どちらも小規模質的研究であり、条件依存性が大きい。</div>
+      <div class="versus-ev">
+        <span class="ev-tag contested">Cremin & Baker 2010</span>
+        <span class="ev-tag gray">vs. Whitney 2009</span>
+      </div>
+    </div>
+
+    <div class="versus-card">
+      <div class="tension-badge med">🟡 緊張度：中</div>
+      <div class="versus-title">C5｜NWP/PD効果は英語圏以外でも普遍的に成立するか</div>
+      <div class="versus-sides">
+        <div class="versus-side side-a">
+          <h4>立場A：普遍的</h4>
+          <p>書き手コミュニティの力学は文化を超えて機能する。ニュージーランド・
+            フィンランド版でも類似の成果が確認された。</p>
+        </div>
+        <div class="versus-side side-b">
+          <h4>立場B：文脈依存</h4>
+          <p>英語圏以外での実証は極めて少ない。日本（中井 2011）のような
+            異なる書き文化・教師文化での適用可能性は未検証のまま。</p>
+        </div>
+      </div>
+      <div class="versus-why"><strong>なぜ食い違うか：</strong> 分野の圧倒的多数が英語圏データ。非英語圏でのシステマティックな比較研究が欠如している。</div>
+      <div class="versus-ev">
+        <span class="ev-tag contested">Locke et al. 2011（NZ）</span>
+        <span class="ev-tag gray">Martin et al. 2021/22（Finland）</span>
+        <span class="ev-tag gray">中井 2011（Japan）</span>
+      </div>
+    </div>
+
+    <div class="versus-card">
+      <div class="tension-badge low">🔵 緊張度：中低</div>
+      <div class="versus-title">C6｜クラフト知識の習得は、ライティングPDの中心に置かれるべきか</div>
+      <div class="versus-sides">
+        <div class="versus-side side-a">
+          <h4>立場A：中心に置くべき</h4>
+          <p>Myhill et al.（2023）は、クラフト知識をペダゴジー知識から
+            切り離して開発する必要があると主張。これが分野の次のフロンティア。</p>
+        </div>
+        <div class="versus-side side-b">
+          <h4>立場B：アイデンティティが先</h4>
+          <p>クラフト知識は重要だが、それ以前に書き手アイデンティティの確立が
+            必要。技術より自信の問題（Cremin & Oliver 2017）。</p>
+        </div>
+      </div>
+      <div class="versus-why"><strong>なぜ食い違うか：</strong> 比較的新しい論点（2023年）であり、実証的検証がほぼない。コンセプチュアルな議論の段階。</div>
+      <div class="versus-ev">
+        <span class="ev-tag contested">Myhill et al. 2023</span>
+        <span class="ev-tag gray">vs. Cremin & Oliver 2017</span>
+      </div>
+    </div>
+
+    <div class="versus-card">
+      <div class="tension-badge low">🔵 緊張度：中低</div>
+      <div class="versus-title">C7｜PD効果はどのくらい持続するか、そして何が持続を決定するか</div>
+      <div class="versus-sides">
+        <div class="versus-side side-a">
+          <h4>立場A：持続する</h4>
+          <p>強度の高いPD（NWP型サマーインスティテュート等）は、長期的な
+            実践変容をもたらすという記述的報告が多い。</p>
+        </div>
+        <div class="versus-side side-b">
+          <h4>立場B：不明</h4>
+          <p>3年超の縦断研究が文献中に一本も存在しない。「持続している」という
+            主張は事後的な回顧的自己報告に依拠しており、確認不能。</p>
+        </div>
+      </div>
+      <div class="versus-why"><strong>なぜ食い違うか：</strong> 方法論上の問題（縦断研究の不在）そのもの。主張できる論者は自己選択バイアスのかかった参加者のみ。</div>
+      <div class="versus-ev">
+        <span class="ev-tag contested">Locke et al. 2011</span>
+        <span class="ev-tag gray">Athans 2022</span>
+        <span class="ev-tag gray">（縦断研究：0本）</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 3: UNDENIABLE FACTS -->
+<div class="divider"></div>
+<div class="section-spacer"></div>
+<div class="section-wrap" id="facts">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff; color: #555555;">◉</div>
+    <div>
+      <div class="section-title">争いようのない事実 — 実証的に確立されたもの</div>
+      <div class="section-desc">複数の独立した研究が異なる方法論で同一の結論に達しており、現時点では反証が存在しない事実</div>
+    </div>
+  </div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 0;">
+  <div class="card-grid card-grid-3">
+
+    <div class="belief-card fact">
+      <div class="card-number">F1</div>
+      <div class="card-claim">多くの教師は書き手としての自己効力感が著しく低い</div>
+      <div class="card-reasoning">
+        英国・米国・ニュージーランド・フィンランド・日本にわたる
+        複数の独立研究が、国・時代を問わず同じ結論を出し続けている。
+        Cremin & Oliver（2017）のシステマティックレビューは25年分の研究から
+        この事実を確認した。これが分野存在の正当化根拠でもある。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag fact">Cremin & Oliver 2017（SR, 25年分）</span>
+        <span class="ev-tag fact">Norman & Spencer 2005</span>
+        <span class="ev-tag fact">Gardner 2014</span>
+        <span class="ev-tag fact">Locke et al. 2011</span>
+      </div>
+    </div>
+
+    <div class="belief-card fact">
+      <div class="card-number">F2</div>
+      <div class="card-claim">集中的なPD介入は教師の書く態度と自己効力感を短期的に向上させる</div>
+      <div class="card-reasoning">
+        NWP型サマーインスティテュート・ライティンググループ・ライタークラスへの参加が、
+        介入直後の態度変容をもたらすことは、記述的・量的・質的・混合研究を問わず
+        一貫して確認されている。「何かが起きる」こと自体は分野の総意。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag fact">Whitney 2008</span>
+        <span class="ev-tag fact">Dix & Cawkwell 2011</span>
+        <span class="ev-tag fact">Athans 2022</span>
+        <span class="ev-tag fact">Cremin et al. 2020</span>
+        <span class="ev-tag fact">Martin et al. 2022</span>
+      </div>
+    </div>
+
+    <div class="belief-card fact">
+      <div class="card-number">F3</div>
+      <div class="card-claim">プロセス・ライティング指導は学習者の書く質を（わずかに）向上させる</div>
+      <div class="card-reasoning">
+        Graham & Sandmel（2011）のメタ分析（29実験的研究）が、効果量を
+        統計的に算出した。効果は存在するが大きくはなく、動機付けへの効果は
+        明確ではない。これは分野の「経験的に最も確固とした発見」の一つ。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag fact">Graham & Sandmel 2011（Meta-analysis, N=29研究）</span>
+      </div>
+    </div>
+
+    <div class="belief-card fact">
+      <div class="card-number">F4</div>
+      <div class="card-claim">教師の書くことに関する信念・経験が、指導観を形成する</div>
+      <div class="card-reasoning">
+        教師自身の書く経験（とくに学習者時代のそれ）が、
+        書くことを「何だと思っているか」「どう教えるか」に直接影響することは、
+        異なる方法論・文脈の複数研究が確認している。信念→実践の連鎖はここには存在する。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag fact">Norman & Spencer 2005</span>
+        <span class="ev-tag fact">Collier et al. 2015</span>
+        <span class="ev-tag fact">Yeo 2007</span>
+        <span class="ev-tag fact">Watts 2007</span>
+      </div>
+    </div>
+
+    <div class="belief-card fact">
+      <div class="card-number">F5</div>
+      <div class="card-claim">教師のアイデンティティは複数・流動的であり、固定した単一のものではない</div>
+      <div class="card-reasoning">
+        「教師」「書き手」「個人」「プロ」等の複数のアイデンティティが
+        同時に、かつ矛盾しながら存在することが、ディスコース分析・エスノグラフィー・
+        ナラティブ分析等の異なる方法論で繰り返し確認されている。
+        この複数性・緊張こそがこの分野の分析単位を規定している。
+      </div>
+      <div class="card-evidence">
+        <span class="ev-tag fact">Cremin & Baker 2014（DA）</span>
+        <span class="ev-tag fact">Whitney et al. 2014</span>
+        <span class="ev-tag fact">Whitney 2009</span>
+        <span class="ev-tag fact">Martin et al. 2021</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- THE BIG QUESTION -->
+<div class="big-question" id="bigq">
+  <div class="bq-outer">
+    <div class="bq-label">最重要未解決問 — The Central Paradox of the Field</div>
+    <div class="bq-question">
+      教師が書き手として成長することは、<em>本当に</em>学習者の書く力を伸ばすのか——<br>
+      そしてもし伸ばすなら、<em>どのような機序で</em>？
+    </div>
+    <div class="bq-exposition">
+      この問いは、分野全体の存在意義に関わるものである。40年間、研究者たちは
+      「教師が書き手になること」のプロセスと価値を精力的に記述してきた。だが、
+      その変容が最終的に「学習者の書く力の向上」に繋がるという因果連鎖を、
+      厳密に実証した研究は驚くほど少ない。最も厳密な検証を試みたCremin et al.（2020）
+      のRCTでさえ、教師の変容は確認されたのに、学習者の書字スコアに有意差はなかった。
+    </div>
+    <div class="bq-why">
+      <div class="bq-why-item">
+        <h4>なぜこれが最重要か</h4>
+        <p>分野の正当化根拠に直撃する。「良いPD」→「良い教師」→「良い学習者」の
+          連鎖の、最後のリンクが証明されていない。</p>
+      </div>
+      <div class="bq-why-item">
+        <h4>なぜ40年間答えが出ないか</h4>
+        <p>この問いを答えるには、長期的・大規模RCT、または強力な比較デザインが必要。
+          倫理的・財政的・時間的コストが極めて高い。</p>
+      </div>
+      <div class="bq-why-item">
+        <h4>答えが「出ていない」ことの意味</h4>
+        <p>分野の多くは、この問いを直接は問わず、「教師変容の記述」にとどまる。
+          それ自体、意図的な回避なのか、それとも方法論的限界なのか。</p>
+      </div>
+      <div class="bq-why-item">
+        <h4>もし「効かない」としたら</h4>
+        <p>教師の書き手アイデンティティ開発に投資する根拠が崩れる——あるいは、
+          「効果」の定義を「スコア」から「書く文化の醸成」へ根本的に再定義する必要がある。</p>
+      </div>
+    </div>
+    <div class="bq-smoking-gun">
+      <h4>🔬 最も直接的な証拠：スモーキングガン</h4>
+      <p>
+        <span class="cite">Cremin, T., Myhill, D., Eyres, I., Wilson, A., Oliver, L., & Nash, T. (2020)</span>
+        によるRCTは、教師の書き手アイデンティティの変容を質的に確認しながらも、
+        学習者の書字アウトカムに有意な差を見出せなかった。これは「因果連鎖が存在しない」
+        という証拠ではなく、「どこかの連鎖が機能していない、あるいは測定できていない」
+        という証拠である。ブラックボックスは今まさに分野の中心に鎮座している。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- SYNTHESIS MATRIX -->
+<div class="divider"></div>
+<div class="matrix-section" id="matrix">
+  <div class="section-header" style="margin-bottom: 20px; padding-top: 20px;">
+    <div class="section-icon" style="background: #ffffff; color: #4a4a4a;">⊞</div>
+    <div>
+      <div class="section-title">総合マトリクス — 知識の確実性地図</div>
+      <div class="section-desc">分野の主要命題を「確実性」「合意度」「証拠の強さ」で格付けした一覧</div>
+    </div>
+  </div>
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th style="width: 36%">命題</th>
+        <th style="width: 12%">カテゴリ</th>
+        <th style="width: 18%">証拠の強さ</th>
+        <th style="width: 16%">合意度</th>
+        <th style="width: 18%">主要根拠</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>教師の書き手自己効力感は低い</td>
+        <td><span class="domain-badge" style="background: #ffffff;color: #2a2a2a">事実</span></td>
+        <td>
+          <div style="font-size: 12px;color: #555555">◉ 強い</div>
+          <div class="conf-bar conf-high" style="width: 90%"></div>
+        </td>
+        <td><div style="color: #555555;font-size: 13px">◎ 全体的合意</div></td>
+        <td><span class="ev-tag fact" style="font-size: 10px">SR×1 + 複数独立研究</span></td>
+      </tr>
+      <tr>
+        <td>PD介入は教師の態度を短期的に変える</td>
+        <td><span class="domain-badge" style="background: #ffffff;color: #2a2a2a">事実</span></td>
+        <td>
+          <div style="font-size: 12px;color: #555555">◉ 強い</div>
+          <div class="conf-bar conf-high" style="width: 85%"></div>
+        </td>
+        <td><div style="color: #555555;font-size: 13px">◎ 全体的合意</div></td>
+        <td><span class="ev-tag fact" style="font-size: 10px">多数の独立研究</span></td>
+      </tr>
+      <tr>
+        <td>教師の信念が指導観を形成する</td>
+        <td><span class="domain-badge" style="background: #ffffff;color: #2a2a2a">事実</span></td>
+        <td>
+          <div style="font-size: 12px;color: #555555">◉ 中〜強</div>
+          <div class="conf-bar conf-high" style="width: 75%"></div>
+        </td>
+        <td><div style="color: #555555;font-size: 13px">◎ ほぼ合意</div></td>
+        <td><span class="ev-tag fact" style="font-size: 10px">複数方法論</span></td>
+      </tr>
+      <tr>
+        <td>書き手アイデンティティは複数・流動的</td>
+        <td><span class="domain-badge" style="background: #ffffff;color: #2a2a2a">事実</span></td>
+        <td>
+          <div style="font-size: 12px;color: #555555">◉ 中程度</div>
+          <div class="conf-bar conf-high" style="width: 70%"></div>
+        </td>
+        <td><div style="color: #555555;font-size: 13px">◎ ほぼ合意</div></td>
+        <td><span class="ev-tag fact" style="font-size: 10px">DA + エスノ + ナラティブ</span></td>
+      </tr>
+      <tr>
+        <td>コミュニティが成長を支える</td>
+        <td><span class="domain-badge" style="background: #e2e2e2;color: #2a2a2a">信念</span></td>
+        <td>
+          <div style="font-size: 12px;color: #4a4a4a">▲ 記述的</div>
+          <div class="conf-bar conf-med" style="width: 65%"></div>
+        </td>
+        <td><div style="color: #4a4a4a;font-size: 13px">△ 広い合意（弱い証拠）</div></td>
+        <td><span class="ev-tag consensus" style="font-size: 10px">NWP研究群</span></td>
+      </tr>
+      <tr>
+        <td>クラフト知識はペダゴジー知識と別</td>
+        <td><span class="domain-badge" style="background: #e2e2e2;color: #2a2a2a">信念</span></td>
+        <td>
+          <div style="font-size: 12px;color: #4a4a4a">▲ 概念的</div>
+          <div class="conf-bar conf-med" style="width: 30%"></div>
+        </td>
+        <td><div style="color: #4a4a4a;font-size: 13px">△ 新興の合意</div></td>
+        <td><span class="ev-tag consensus" style="font-size: 10px">Myhill et al. 2023</span></td>
+      </tr>
+      <tr>
+        <td>アイデンティティ変容→学習者アウトカム</td>
+        <td><span class="domain-badge" style="background: #ebebeb;color: #1a1a1a">争点</span></td>
+        <td>
+          <div style="font-size: 12px;color: #555555">✕ 証明されていない</div>
+          <div class="conf-bar conf-low" style="width: 15%"></div>
+        </td>
+        <td><div style="color: #555555;font-size: 13px">✕ 分裂（質的vs.RCT）</div></td>
+        <td><span class="ev-tag contested" style="font-size: 10px">Cremin et al. 2020（RCT）</span></td>
+      </tr>
+      <tr>
+        <td>PD効果の長期持続</td>
+        <td><span class="domain-badge" style="background: #ebebeb;color: #1a1a1a">争点</span></td>
+        <td>
+          <div style="font-size: 12px;color: #555555">✕ データなし</div>
+          <div class="conf-bar conf-low" style="width: 10%"></div>
+        </td>
+        <td><div style="color: #555555;font-size: 13px">✕ 未検証</div></td>
+        <td><span class="ev-tag contested" style="font-size: 10px">縦断研究0本</span></td>
+      </tr>
+      <tr>
+        <td>NWPモデルの非英語圏普遍性</td>
+        <td><span class="domain-badge" style="background: #ebebeb;color: #1a1a1a">争点</span></td>
+        <td>
+          <div style="font-size: 12px;color: #555555">△ 限定的</div>
+          <div class="conf-bar conf-low" style="width: 20%"></div>
+        </td>
+        <td><div style="color: #555555;font-size: 13px">✕ 文脈依存</div></td>
+        <td><span class="ev-tag contested" style="font-size: 10px">中井 2011・Locke NZ</span></td>
+      </tr>
+      <tr>
+        <td>プロセス・ライティングの苦手な書き手への効果</td>
+        <td><span class="domain-badge" style="background: #ebebeb;color: #1a1a1a">争点</span></td>
+        <td>
+          <div style="font-size: 12px;color: #555555">✕ 弱い・限定的</div>
+          <div class="conf-bar conf-low" style="width: 25%"></div>
+        </td>
+        <td><div style="color: #555555;font-size: 13px">✕ 実証的反証あり</div></td>
+        <td><span class="ev-tag contested" style="font-size: 10px">Graham & Sandmel 2011（MA）</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="height: 48px"></div>
+</div>
+
+<script>
+  // Nav active state on scroll
+  const sections = ['consensus','contested','facts','bigq','matrix'];
+  const navLinks = document.querySelectorAll('nav a');
+  function updateNav() {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  }
+  window.addEventListener('scroll', updateNav);
+  navLinks.forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.getElementById(this.getAttribute('href').slice(1));
+      if (target) window.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

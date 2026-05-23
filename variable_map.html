@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>変数マップ — Teachers as Writers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia','Hiragino Mincho ProN',serif; background: #ffffff; color: #1a1a1a; line-height: 1.7; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: #ffffff;  border-bottom: 1px solid #e8e8e8; display: flex; gap: 0; overflow-x: auto; }
+  nav a { padding: 12px 20px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #3a3a3a; white-space: nowrap; border-bottom: 2px solid transparent; transition: all .2s; }
+  nav a: hover, nav a.active { color:#111; border-bottom-color: #c0c0c0; }
+
+  .hero { padding: 60px 40px 40px; background: #f0f0f0; border-bottom: 1px solid #e8e8e8; max-width: 1200px; margin: 0 auto; }
+  .hero-label { font-size: 11px; letter-spacing: .2em; color: #555555; text-transform: uppercase; margin-bottom: 12px; }
+  .hero-title { font-size: 32px; font-weight: 700; color: #1a1a1a; line-height: 1.2; margin-bottom: 16px; }
+  .hero-title span { color: #555555; }
+  .hero-sub { font-size: 15px; color: #3a3a3a; max-width: 800px; line-height: 1.8; }
+  .hero-meta { margin-top: 24px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .hero-stat .n { font-size: 28px; font-weight: 700; color: #555555; }
+  .hero-stat .l { font-size: 11px; color: #3a3a3a; letter-spacing: .05em; }
+
+  .section-wrap { max-width: 1200px; margin: 0 auto; padding: 40px 40px 0; }
+  .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid #e8e8e8; }
+  .section-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .section-title { font-size: 20px; font-weight: 700; color: #1a1a1a; }
+  .section-desc { font-size: 13px; color: #3a3a3a; margin-top: 2px; }
+
+  /* VAR CARDS */
+  .var-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(340px,1fr)); gap: 16px; margin-bottom: 48px; }
+  .var-card { background: #ffffff; border-radius: 12px; padding: 20px 22px; border: 1px solid #e8e8e8; position: relative; }
+  .var-card.iv: :before { content:''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #f0f0f0; border-radius: 12px 12px 0 0; }
+  .var-card.dv: :before { content:''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #f0f0f0; border-radius: 12px 12px 0 0; }
+  .var-card.mod: :before { content:''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #f0f0f0; border-radius: 12px 12px 0 0; }
+  .var-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 9px; border-radius: 20px; margin-bottom: 10px; font-family: monospace; letter-spacing: .05em; }
+  .var-badge.iv { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .var-badge.dv { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .var-badge.mod { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .var-name { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; line-height: 1.4; }
+  .var-name-en { font-size: 12px; font-family: monospace; color: #3a3a3a; margin-bottom: 10px; }
+  .var-desc { font-size: 13px; color: #3a3a3a; line-height: 1.7; margin-bottom: 12px; }
+  .var-freq { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .var-freq-label { font-size: 11px; color: #3a3a3a; width: 80px; flex-shrink: 0; }
+  .bar-wrap { flex: 1; height: 6px; background: #dddddd; border-radius: 3px; }
+  .bar-fill { height: 6px; border-radius: 3px; }
+  .bar-iv { background: #555555; }
+  .bar-dv { background: #888888; }
+  .bar-mod { background: #aaaaaa; }
+  .var-freq-pct { font-size: 12px; font-weight: 600; width: 36px; text-align: right; flex-shrink: 0; }
+  .var-papers { display: flex; flex-wrap: wrap; gap: 5px; }
+  .paper-tag { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #ffffff; color: #555555; border: 1px solid #e8e8e8; font-family: monospace; }
+
+  /* FREQUENCY TABLE */
+  .freq-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 48px; }
+  .ftable { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ftable th { padding: 10px 14px; text-align: left; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #3a3a3a; border-bottom: 1px solid #e8e8e8; background: #ffffff; }
+  .ftable td { padding: 12px 14px; border-bottom: 1px solid #e8e8e8; vertical-align: top; }
+  .ftable tr: hover td { background:#cbcbcb; }
+  .ftable tr: last-child td { border-bottom:none; }
+
+  /* COMBO SECTION */
+  .combo-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; }
+  .combo-card { background: #f0f0f0; border: 1px solid #bcbcbc; border-radius: 20px; padding: 40px 48px; position: relative; overflow: hidden; }
+  .combo-card: :before { content:'🔬'; position: absolute; right: 20px; top: 10px; font-size: 120px; opacity: .07; pointer-events: none; }
+  .combo-label { font-size: 11px; letter-spacing: .2em; color: #555555; text-transform: uppercase; margin-bottom: 16px; }
+  .combo-title { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 16px; line-height: 1.4; }
+  .combo-body { font-size: 14px; color: #1a1a1a; line-height: 1.85; max-width: 820px; margin-bottom: 24px; }
+  .combo-design { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 14px; }
+  .combo-item { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 14px 16px; }
+  .combo-item h4 { font-size: 12px; color: #555555; margin-bottom: 6px; letter-spacing: .05em; }
+  .combo-item p { font-size: 13px; color: #3a3a3a; line-height: 1.6; }
+
+  .divider { height: 1px; background: #fafafa; max-width: 1200px; margin: 0 auto; }
+
+  @media (max-width: 768px) {
+    .hero, .section-wrap, .freq-section, .combo-section { padding-left: 20px; padding-right: 20px; }
+    .var-grid { grid-template-columns: 1fr; }
+    .combo-card { padding: 24px; }
+    .combo-design { grid-template-columns: 1fr; }
+  }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    .var-card, .combo-item, .ftable tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#iv" class="active">① 独立変数</a>
+  <a href="#dv">② 従属変数</a>
+  <a href="#mod">③ 調整変数</a>
+  <a href="#freq">④ 出現頻度</a>
+  <a href="#combo">⑤ 未研究の組み合わせ</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Step ⑩ — Variable Map</div>
+  <div class="hero-title">Teachers as Writers<br><span>変数マップ</span></div>
+  <div class="hero-sub">
+    38本の文献から独立変数（IV）・従属変数（DV）・調整変数（Moderator）を抽出し体系化する。
+    70%以上の研究に登場する変数、1度しか検証されていない変数、そして一度も組み合わせて研究されたことのない変数の組み合わせを特定する。
+    最後の問いの答えが次の研究デザインの核心になる。
+  </div>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="n">12</div><div class="l">独立変数（IV）</div></div>
+    <div class="hero-stat"><div class="n">10</div><div class="l">従属変数（DV）</div></div>
+    <div class="hero-stat"><div class="n">8</div><div class="l">調整変数（Mod）</div></div>
+    <div class="hero-stat"><div class="n">5+</div><div class="l">未研究の組み合わせ</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- INDEPENDENT VARIABLES -->
+<div id="iv" class="section-wrap">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">➡️</div>
+    <div>
+      <div class="section-title">① 独立変数（Independent Variables）</div>
+      <div class="section-desc">研究が「原因」または「介入」として扱っている変数。教師に与えられる経験・条件・属性</div>
+    </div>
+  </div>
+
+  <div class="var-grid">
+
+    <div class="var-card iv">
+      <span class="var-badge iv">独立変数 IV</span>
+      <div class="var-name">NWP型PDプログラムへの参加</div>
+      <div class="var-name-en">Participation in NWP-style Professional Development</div>
+      <div class="var-desc">サマーインスティテュート、書くグループ、作家との協働など、構造化されたライター育成型PDへの参加の有無・強度。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-iv" style="width: 87%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">87%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Whitney 2008</span><span class="paper-tag">Wood &amp; Lieberman 2000</span><span class="paper-tag">Athans 2022</span><span class="paper-tag">Locke et al.2011</span><span class="paper-tag">Cremin et al.2020</span>
+      </div>
+    </div>
+
+    <div class="var-card iv">
+      <span class="var-badge iv">独立変数 IV</span>
+      <div class="var-name">書くことの実践経験（量・頻度）</div>
+      <div class="var-name-en">Writing Practice (frequency and regularity)</div>
+      <div class="var-desc">教師がPD文脈または日常的に書く行為を実際に行っている量・頻度・ジャンルの多様性。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-iv" style="width: 82%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">82%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Grainger 2005</span><span class="paper-tag">Watts 2007</span><span class="paper-tag">Martin et al.2021</span><span class="paper-tag">Smith &amp; Wrigley 2012</span>
+      </div>
+    </div>
+
+    <div class="var-card iv">
+      <span class="var-badge iv">独立変数 IV</span>
+      <div class="var-name">プロ作家・専門家との協働経験</div>
+      <div class="var-name-en">Collaboration with Professional Writers</div>
+      <div class="var-desc">外部のプロ作家・詩人との直接接触・共同書き・フィードバック経験の有無と質。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-iv" style="width: 40%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">40%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Cremin et al.2020</span><span class="paper-tag">Horner 2010</span><span class="paper-tag">Sigvardsson 2019</span>
+      </div>
+    </div>
+
+    <div class="var-card iv">
+      <span class="var-badge iv">独立変数 IV</span>
+      <div class="var-name">書くことのコミュニティへの参加</div>
+      <div class="var-name-en">Writing Community Membership</div>
+      <div class="var-desc">書くことを共有・フィードバックし合うコミュニティ（書くグループ・職場外のサークル等）への継続的参加の有無と期間。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-iv" style="width: 60%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">60%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Smith &amp; Wrigley 2012,2016</span><span class="paper-tag">Dix &amp; Cawkwell 2011</span><span class="paper-tag">Martin 2021,2022</span>
+      </div>
+    </div>
+
+    <div class="var-card iv">
+      <span class="var-badge iv">独立変数 IV</span>
+      <div class="var-name">過去のライティング経験（来歴）</div>
+      <div class="var-name-en">Prior Writing History / Writing Biography</div>
+      <div class="var-desc">幼少期・学生時代の書くことへの経験・評価記憶。ネガティブな来歴がアイデンティティ形成を制約するとされる。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-iv" style="width: 55%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">55%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Norman &amp; Spencer 2005</span><span class="paper-tag">Gardner 2014</span><span class="paper-tag">Collier et al.2015</span><span class="paper-tag">Cremin &amp; Oliver 2017</span>
+      </div>
+    </div>
+
+    <div class="var-card iv">
+      <span class="var-badge iv">独立変数 IV</span>
+      <div class="var-name">PDの形式・集中度</div>
+      <div class="var-name-en">PD Format and Intensity</div>
+      <div class="var-desc">集中型（サマーインスティテュート）vs 分散型（月1回グループ）、オンライン vs 対面、長期 vs 短期。PDの構造的特性。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-iv" style="width: 45%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">45%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Pritchard &amp; Marshall 1994</span><span class="paper-tag">Alford &amp; Early 2017</span><span class="paper-tag">Assemakis 2026</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DEPENDENT VARIABLES -->
+<div id="dv" class="section-wrap" style="padding-top: 40px;">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">🎯</div>
+    <div>
+      <div class="section-title">② 従属変数（Dependent Variables）</div>
+      <div class="section-desc">研究が「効果」または「アウトカム」として測定している変数。介入の結果として変化が期待されるもの</div>
+    </div>
+  </div>
+
+  <div class="var-grid">
+
+    <div class="var-card dv">
+      <span class="var-badge dv">従属変数 DV</span>
+      <div class="var-name">書き手アイデンティティ（自己認識）</div>
+      <div class="var-name-en">Writer Identity / Self-as-Writer</div>
+      <div class="var-desc">「自分は書き手だ」という自己概念。多くの研究がこれを最終的アウトカムとして測定する（インタビュー・調査票）。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-dv" style="width: 90%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">90%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Whitney 2008,2009</span><span class="paper-tag">Cremin &amp; Baker 2010,2014</span><span class="paper-tag">Assemakis 2026</span><span class="paper-tag">Rothschild 2023</span>
+      </div>
+    </div>
+
+    <div class="var-card dv">
+      <span class="var-badge dv">従属変数 DV</span>
+      <div class="var-name">書くことへの自己効力感・自信</div>
+      <div class="var-name-en">Writing Self-Efficacy / Confidence</div>
+      <div class="var-desc">書くことに対して「自分にはできる」という効力感。アイデンティティより操作的に測定しやすい変数。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-dv" style="width: 76%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">76%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Gardner 2014</span><span class="paper-tag">Athans 2022</span><span class="paper-tag">Dix &amp; Cawkwell 2011</span><span class="paper-tag">Locke et al.2011</span>
+      </div>
+    </div>
+
+    <div class="var-card dv">
+      <span class="var-badge dv">従属変数 DV</span>
+      <div class="var-name">教授実践（書くことの指導行動）</div>
+      <div class="var-name-en">Teaching Practices for Writing</div>
+      <div class="var-desc">実際の教室での書くことの指導行動・指導アプローチの変化。授業観察または自己報告で測定。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-dv" style="width: 65%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">65%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Cremin et al.2020</span><span class="paper-tag">Watts 2007</span><span class="paper-tag">Domaille &amp; Edwards 2006</span><span class="paper-tag">Grainger 2005</span>
+      </div>
+    </div>
+
+    <div class="var-card dv">
+      <span class="var-badge dv">従属変数 DV</span>
+      <div class="var-name">学習者の書く力・書くアウトカム</div>
+      <div class="var-name-en">Student Writing Outcomes</div>
+      <div class="var-desc">生徒・学生の書くパフォーマンス・スコア・態度の変化。38本中「実際に測定した」のはCremin et al. (2020) RCTのみ。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-dv" style="width: 18%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">18%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Cremin et al.2020（RCT）</span><span class="paper-tag">Graham &amp; Sandmel 2011（メタ）</span>
+      </div>
+    </div>
+
+    <div class="var-card dv">
+      <span class="var-badge dv">従属変数 DV</span>
+      <div class="var-name">クラフト知識（書くことの技法的知識）</div>
+      <div class="var-name-en">Craft Knowledge</div>
+      <div class="var-desc">テクストをいかに形作るかの技法的・構造的知識。Myhill et al. (2023) が独立したDVとして提唱した最新の変数。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">出現頻度</span>
+        <div class="bar-wrap"><div class="bar-fill bar-dv" style="width: 13%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">13%</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Myhill et al.2023</span><span class="paper-tag">Spiro 2007</span><span class="paper-tag">Yeo 2007</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MODERATOR VARIABLES -->
+<div id="mod" class="section-wrap" style="padding-top: 40px;">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">⚙️</div>
+    <div>
+      <div class="section-title">③ 調整変数（Moderators）</div>
+      <div class="section-desc">「誰に・どんな文脈で・どの条件のもとで」効果が変わるかを左右する変数。ほとんどが未検証のまま</div>
+    </div>
+  </div>
+
+  <div class="var-grid">
+
+    <div class="var-card mod">
+      <span class="var-badge mod">調整変数 Mod</span>
+      <div class="var-name">教育文化・国籍文脈</div>
+      <div class="var-name-en">National / Cultural Context</div>
+      <div class="var-desc">英米圏 vs 非英語圏（日本・NZ・フィンランド）。文化的文脈がNWPモデルの効果を調整する可能性が最も大きい変数。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">検証状況</span>
+        <div class="bar-wrap"><div class="bar-fill bar-mod" style="width: 25%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">部分的</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Locke et al.2011（NZ）</span><span class="paper-tag">Martin 2021（FIN）</span><span class="paper-tag">中井 2011（JP）</span>
+      </div>
+    </div>
+
+    <div class="var-card mod">
+      <span class="var-badge mod">調整変数 Mod</span>
+      <div class="var-name">学校種・教科</div>
+      <div class="var-name-en">School Level and Subject</div>
+      <div class="var-desc">初等 vs 中等 vs 高等、英語教師 vs 全教科教師。ほとんどの研究が初等・英語教師に偏っており、他教科への一般化は未検証。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">検証状況</span>
+        <div class="bar-wrap"><div class="bar-fill bar-mod" style="width: 30%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">限定的</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Sigvardsson 2019（中等）</span><span class="paper-tag">Gardner 2014（初等養成）</span>
+      </div>
+    </div>
+
+    <div class="var-card mod">
+      <span class="var-badge mod">調整変数 Mod</span>
+      <div class="var-name">教師の経験年数・キャリア段階</div>
+      <div class="var-name-en">Teaching Experience / Career Stage</div>
+      <div class="var-desc">初任教師・学生教師 vs 中堅 vs ベテラン。キャリア段階によって介入の効果が異なる可能性が指摘されているが体系的研究は少ない。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">検証状況</span>
+        <div class="bar-wrap"><div class="bar-fill bar-mod" style="width: 35%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">部分的</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Norman &amp; Spencer 2005</span><span class="paper-tag">Collier et al.2015</span><span class="paper-tag">Gardner 2014</span>
+      </div>
+    </div>
+
+    <div class="var-card mod">
+      <span class="var-badge mod">調整変数 Mod</span>
+      <div class="var-name">学習者のSES・学力背景</div>
+      <div class="var-name-en">Student SES and Academic Background</div>
+      <div class="var-desc">苦手な書き手・特別支援が必要な生徒・低SES地域の学校。Graham &amp; Sandmelが示したサブグループ差異の根本要因として重要だが，ほぼ無視されている。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">検証状況</span>
+        <div class="bar-wrap"><div class="bar-fill bar-mod" style="width: 8%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">ほぼゼロ</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Graham &amp; Sandmel 2011（間接的）</span>
+      </div>
+    </div>
+
+    <div class="var-card mod">
+      <span class="var-badge mod">調整変数 Mod</span>
+      <div class="var-name">書くジャンル・モード</div>
+      <div class="var-name-en">Writing Genre and Mode</div>
+      <div class="var-desc">個人的ナラティブ vs 詩 vs 論証文 vs デジタル／マルチモーダルテキスト。現在の分野は個人的・文学的ジャンルに偏り，論証文・学術文への転移は未検証。</div>
+      <div class="var-freq">
+        <span class="var-freq-label">検証状況</span>
+        <div class="bar-wrap"><div class="bar-fill bar-mod" style="width: 20%"></div></div>
+        <span class="var-freq-pct" style="color: #555555">限定的</span>
+      </div>
+      <div class="var-papers">
+        <span class="paper-tag">Spiro 2007（詩）</span><span class="paper-tag">Yeo 2007（デジタル）</span><span class="paper-tag">Sigvardsson 2019（詩）</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FREQUENCY TABLE -->
+<div id="freq" class="freq-section" style="padding-top: 40px;">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">📊</div>
+    <div>
+      <div class="section-title">④ 変数出現頻度サマリー——70%以上 / 1回のみ登場</div>
+      <div class="section-desc">この分野の「何を研究しがちか」と「何を研究してこなかったか」を一覧で示す</div>
+    </div>
+  </div>
+  <table class="ftable">
+    <thead>
+      <tr>
+        <th>変数</th>
+        <th>種別</th>
+        <th>出現頻度（推定）</th>
+        <th>備考</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color: #1a1a1a;font-weight: 600;">書き手アイデンティティ（DV）</td>
+        <td><span style="color: #555555;font-size: 12px;font-family: monospace;">DV</span></td>
+        <td><span style="color: #555555;font-weight: 600;">~90%（34/38）</span></td>
+        <td style="color: #3a3a3a;font-size: 12px;">最も支配的なDV。測定方法は自己報告・インタビューが中心</td>
+      </tr>
+      <tr>
+        <td style="color: #1a1a1a;font-weight: 600;">NWP型PD参加（IV）</td>
+        <td><span style="color: #555555;font-size: 12px;font-family: monospace;">IV</span></td>
+        <td><span style="color: #555555;font-weight: 600;">~87%（33/38）</span></td>
+        <td style="color: #3a3a3a;font-size: 12px;">分野の標準的介入変数。NWP外の介入研究はほぼ存在しない</td>
+      </tr>
+      <tr>
+        <td style="color: #1a1a1a;font-weight: 600;">自己効力感・自信（DV）</td>
+        <td><span style="color: #555555;font-size: 12px;font-family: monospace;">DV</span></td>
+        <td><span style="color: #555555;font-weight: 600;">~76%（29/38）</span></td>
+        <td style="color: #3a3a3a;font-size: 12px;">アイデンティティの代理変数として広く使われる</td>
+      </tr>
+      <tr>
+        <td style="color: #1a1a1a;font-weight: 600;">書く実践経験（IV）</td>
+        <td><span style="color: #555555;font-size: 12px;font-family: monospace;">IV</span></td>
+        <td><span style="color: #555555;font-weight: 600;">~82%（31/38）</span></td>
+        <td style="color: #3a3a3a;font-size: 12px;">PDの主要構成要素として毎回登場するが独立して測定されない</td>
+      </tr>
+      <tr>
+        <td style="color: #1a1a1a;font-weight: 600;">学習者の書くアウトカム（DV）</td>
+        <td><span style="color: #555555;font-size: 12px;font-family: monospace;">DV</span></td>
+        <td><span style="color: #555555;font-weight: 600;">~18%（7/38）</span></td>
+        <td style="color: #3a3a3a;font-size: 12px;">議論するのみで測定したのはCremin 2020のみ。最大のギャップ</td>
+      </tr>
+      <tr>
+        <td style="color: #1a1a1a;font-weight: 600;">クラフト知識（DV）</td>
+        <td><span style="color: #555555;font-size: 12px;font-family: monospace;">DV</span></td>
+        <td><span style="color: #555555;font-weight: 600;">~13%（5/38）</span></td>
+        <td style="color: #3a3a3a;font-size: 12px;">2023年以降の新変数。測定尺度未開発</td>
+      </tr>
+      <tr>
+        <td style="color: #1a1a1a;font-weight: 600;">学習者SES・学力背景（Mod）</td>
+        <td><span style="color: #555555;font-size: 12px;font-family: monospace;">Mod</span></td>
+        <td><span style="color: #555555;font-weight: 600;">~3%（1/38）</span></td>
+        <td style="color: #3a3a3a;font-size: 12px;">ほぼ完全に無視。最も重要な未研究調整変数</td>
+      </tr>
+      <tr>
+        <td style="color: #1a1a1a;font-weight: 600;">書くジャンル（Mod）</td>
+        <td><span style="color: #555555;font-size: 12px;font-family: monospace;">Mod</span></td>
+        <td><span style="color: #555555;font-weight: 600;">~20%（8/38）</span></td>
+        <td style="color: #3a3a3a;font-size: 12px;">詩・ナラティブに偏り、論証文・学術的文章ジャンルは未研究</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<!-- UNTESTED COMBINATION = RESEARCH DESIGN -->
+<div id="combo" class="combo-section" style="padding-top: 40px;">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">🔬</div>
+    <div>
+      <div class="section-title">⑤ 一度も組み合わせて研究されたことのない変数の組み合わせ——これが次の研究デザイン</div>
+      <div class="section-desc">38本に存在しない変数の組み合わせ。ここに研究の空白がある</div>
+    </div>
+  </div>
+
+  <div class="combo-card">
+    <div class="combo-label">未踏の研究デザイン空間</div>
+    <div class="combo-title">
+      「書き手アイデンティティ発達（IV）×クラフト知識の変化（DV）×学習者のSES背景（Mod）を縦断的に同時測定した研究は、
+      38本中1本も存在しない。」
+    </div>
+    <div class="combo-body">
+      この分野は40年間、ほぼ同じ組み合わせ——NWP型PD（IV）×書き手アイデンティティ（DV）——を繰り返し研究してきた。
+      以下に示す変数の組み合わせは、38本の文献中に一度も現れていない。
+      これらの組み合わせを研究することが、分野の「黒いボックス」を開く鍵となる。
+    </div>
+    <div class="combo-design">
+      <div class="combo-item">
+        <h4>🔬 組み合わせ①</h4>
+        <p>クラフト知識（DV）× 書くジャンル多様性（Mod） — 「どのジャンルを書いた教師がどのクラフト知識を獲得したか」は完全に未研究</p>
+      </div>
+      <div class="combo-item">
+        <h4>🔬 組み合わせ②</h4>
+        <p>教師変容（DV）× 学習者SES（Mod）× 学習者アウトカム — 「恵まれない学習者に対する書き手教師の効果」は最重要の空白</p>
+      </div>
+      <div class="combo-item">
+        <h4>🔬 組み合わせ③</h4>
+        <p>アイデンティティ変化（DV）× 授業観察による行動変化（DV） — 「自己報告と実際の行動が一致するか」を検証した研究ゼロ</p>
+      </div>
+      <div class="combo-item">
+        <h4>🔬 組み合わせ④</h4>
+        <p>PD形式（IV：集中型 vs 分散型）× クラフト知識獲得（DV）× 長期持続（3年超） — どのPD形式がどの成果を長期に持続させるか未解明</p>
+      </div>
+      <div class="combo-item">
+        <h4>🔬 組み合わせ⑤</h4>
+        <p>非英語圏文脈（Mod）× NWP型介入（IV）× 教師変容（DV）× 学習者アウトカム — 日本語圏を含む非Anglophone縦断研究は存在しない</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

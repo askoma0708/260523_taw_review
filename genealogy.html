@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers as Writers ― 頻出概念 TOP3 知的系譜図</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; background: #ffffff; color: #1a1a1a; }
+.page { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 1.35em; font-weight: bold; color: #1a1a1a; margin-bottom: 3px; }
+.subtitle { font-size: 0.82em; color: #555555; margin-bottom: 18px; }
+.tabs { display: flex; gap: 0; margin-bottom: 0; }
+.tab-btn { flex: 1; padding: 11px 8px; border: 1px solid #e8e8e8; border-bottom: none; background: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .18s; color: #3a3a3a; border-radius: 8px 8px 0 0; margin-right: 4px; }
+.tab-btn: last-child { margin-right: 0; }
+.tab-btn.active { background: white; color: #1a1a1a; border-color: #d8d8d8; }
+.concept-panel { background: white; border-radius: 0 8px 8px 8px; box-shadow: 0 2px 20px #e8e8e8; padding: 20px; display: none; }
+.concept-panel.active { display: block; }
+.concept-header { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.header-card { border-radius: 8px; padding: 12px 14px; font-size: 12.5px; line-height: 1.7; }
+.header-card h3 { font-size: 12px; font-weight: bold; margin-bottom: 5px; }
+.lineage-bar { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 12px; line-height: 1.8; }
+.lineage-bar strong { color: #3a3a3a; }
+.arrow-step { color: #4a4a4a; margin: 0 4px; }
+svg.tree { display: block; width: 100%; height: auto; border-radius: 8px; background: #ffffff; border: 1px solid #e8e8e8; margin-bottom: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #3a3a3a; }
+.legend-swatch { width: 28px; height: 16px; border-radius: 4px; border: 1.5px solid; flex-shrink: 0; }
+.conclusion-box { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 12px 16px; font-size: 12.5px; line-height: 1.75; color: #3a3a3a; }
+.conclusion-box h3 { font-weight: bold; margin-bottom: 6px; font-size: 13px; }
+.tension-box { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 12px; color: #3a3a3a; line-height: 1.7; }
+.tension-box h3 { font-weight: bold; margin-bottom: 4px; }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    [class*="card"], [class*="row"], [class*="item"], [class*="section"] { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Teachers as Writers ― 頻出概念 TOP3 知的系譜図（家系図）</h1>
+  <p class="subtitle">概念の起源・発展・挑戦・洗練・現在の結論を知的系譜として可視化 ／ 博士論文リサーチ用</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showConcept(1)">① 書き手アイデンティティ</button>
+    <button class="tab-btn" onclick="showConcept(2)">② 書くコミュニティ / NWPモデル</button>
+    <button class="tab-btn" onclick="showConcept(3)">③ クラフト知識</button>
+  </div>
+
+  <!-- CONCEPT 1 -->
+  <div id="panel-1" class="concept-panel active">
+    <div class="concept-header">
+      <div class="header-card" style="background: #ffffff; border: 1px solid #d8d8d8;">
+        <h3>📌 概念名：書き手アイデンティティ（Teacher-Writer Identity）</h3>
+        「教師は書き手でもある」という命題を中心に、教師が書き手としてのアイデンティティをどのように構築し、交渉し、実践に活かすかを問う概念。分野の中心軸であり、38本中20本以上でこの概念が直接参照されている。
+      </div>
+      <div class="header-card" style="background: #ffffff; border: 1px solid #e8e8e8; font-size: 12px;">
+        <h3>📊 概念の引用ネットワーク上の位置</h3>
+        最も引用頻度が高い（全文献中最多）。Cremin & Baker (2010) の「闘争（struggle）」概念、Cremin & Oliver (2017) の系統的レビュー、Myhill et al. (2023) のクラフト知識再概念化が特に高引用。
+      </div>
+    </div>
+    <div class="lineage-bar">
+      <strong>提唱：</strong>Gere (1980) — NWP創始、「教師は書き手として経験すべき」
+      <span class="arrow-step">→</span><strong>発展：</strong>Wood & Lieberman (2000)「著者としての教師」, Cremin (2006)「創造性・不確かさ」
+      <span class="arrow-step">→</span><strong>複雑化：</strong>Cremin & Baker (2010)「闘争」概念で個人内要因を問題化
+      <span class="arrow-step">→</span><strong>精緻化：</strong>Cremin & Baker (2014) 談話分析、Collier et al. (2015), Gardner (2014)
+      <span class="arrow-step">→</span><strong>統合：</strong>Cremin & Oliver (2017) 系統的レビュー
+      <span class="arrow-step">→</span><strong>再概念化：</strong>Myhill et al. (2023)「クラフト知識」へ転換、2025-2026年の最新研究群
+    </div>
+    <svg class="tree" id="svg1" viewBox="0 0 860 730" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="legend" id="legend1"></div>
+    <div class="conclusion-box" style="margin-top: 12px">
+      <h3>✅ 現在の結論（2026年時点）</h3>
+      書き手アイデンティティは固定的な特性ではなく、「社会的・言説的実践を通じて継続的に交渉される多層的な構成体」である（Cremin & Baker 2010–2014）。一回的なPD経験では変容は起きず、継続的なコミュニティ参加が必要（Cremin et al. 2020）。最新のパラダイムシフトとして、Myhill et al. (2023) は「書くこと自体の経験」から「書きのクラフト知識の習得」へと研究の焦点移動を提案している。
+    </div>
+    <div class="tension-box">
+      <h3>⚡ 未解決の緊張</h3>
+      「個人の真正な書き手経験」vs「体系的なクラフト知識習得」のどちらが優先されるべきか。「すべての教師が書き手アイデンティティを持つべき」という普遍主義的主張の根拠が脆弱（Cremin & Oliver 2017）。
+    </div>
+  </div>
+
+  <!-- CONCEPT 2 -->
+  <div id="panel-2" class="concept-panel">
+    <div class="concept-header">
+      <div class="header-card" style="background: #ffffff; border: 1px solid #d8d8d8;">
+        <h3>📌 概念名：書くコミュニティ / NWPモデル（Writing Communities）</h3>
+        教師の書き手発達は孤立した個人ではなく、「共に書く共同体への参加」を通じて起きるという概念。NWP（全米書き指導プロジェクト）モデルが原型。英国の書くグループ、NZ適応版、フィンランドの創作コミュニティへと展開。
+      </div>
+      <div class="header-card" style="background: #ffffff; border: 1px solid #e8e8e8; font-size: 12px;">
+        <h3>📊 概念の引用ネットワーク上の位置</h3>
+        NWP関連で10本以上が直接言及。Wenger (1998) の実践共同体論が理論的基盤として広く引用される。英米NZ文脈での展開が豊富。2020年以降のRCT研究（Cremin et al. 2020）が実証的挑戦を提示。
+      </div>
+    </div>
+    <div class="lineage-bar">
+      <strong>提唱：</strong>Gere (1980) — NWP共同体モデルの原型
+      <span class="arrow-step">→</span><strong>理論化：</strong>Wood & Lieberman (2000)「著者コミュニティ」+Wenger CoP理論援用
+      <span class="arrow-step">→</span><strong>発展：</strong>Whitney (2008), Locke et al. (2011) NZ版
+      <span class="arrow-step">→</span><strong>並行発展：</strong>Smith & Wrigley (2012/2016) 英国書くグループ
+      <span class="arrow-step">→</span><strong>批判・挑戦：</strong>Graham & Sandmel (2011) 効果限定論、Cremin et al. (2020) RCT
+      <span class="arrow-step">→</span><strong>現在：</strong>Martin et al. (2021/2022) フィンランド余暇コミュニティ研究
+    </div>
+    <svg class="tree" id="svg2" viewBox="0 0 860 680" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="legend" id="legend2"></div>
+    <div class="conclusion-box" style="margin-top: 12px">
+      <h3>✅ 現在の結論（2026年時点）</h3>
+      書くコミュニティへの参加は教師の書き手アイデンティティ変容の主要な機制であることに強いコンセンサスがある。ただし、そのコミュニティが「構造化されたPD」か「任意的余暇コミュニティ」かで変容の質と深さが異なる可能性がある（Martin et al. 2021/2022）。最大の未解決問題は、コミュニティでのアイデンティティ変容が生徒成果に結びつく証拠の欠如（Cremin et al. 2020）。
+    </div>
+    <div class="tension-box">
+      <h3>⚡ 未解決の緊張</h3>
+      コミュニティ参加 → 教師変容 → 生徒成果の因果連鎖は実証されていない（RCTによる否定：Cremin et al. 2020）。持続可能性：サマーインスティテュート後、日常の学校環境でコミュニティが維持されるか不明。
+    </div>
+  </div>
+
+  <!-- CONCEPT 3 -->
+  <div id="panel-3" class="concept-panel">
+    <div class="concept-header">
+      <div class="header-card" style="background: #ffffff; border: 1px solid #e8e8e8;">
+        <h3>📌 概念名：クラフト知識（Craft Knowledge for Teaching Writing）</h3>
+        「書きのテクストをいかに形作るか」という技法的・実践的知識。Shulman (1987) のPCK理論を書き教育に応用したもの。Myhill et al. (2023) が初めて体系的に定義し、これまでの「書き手経験 ≒ 教授できる」という暗黙的前提を覆した。最も新しく、現在進行形の概念。
+      </div>
+      <div class="header-card" style="background: #ffffff; border: 1px solid #e8e8e8; font-size: 12px;">
+        <h3>📊 概念の引用ネットワーク上の位置</h3>
+        Shulman (1987) は Myhill et al. (2023) の理論的基盤として明示的に引用。Myhill et al.はCremin・Oliverとの共著であり、分野リーダーたちによる「自己批判的転換」として注目される。
+      </div>
+    </div>
+    <div class="lineage-bar">
+      <strong>提唱（コーパス外）：</strong>Shulman (1987) PCK理論 ／ Murray, Graves, Elbow による「書くプロセス」教育運動
+      <span class="arrow-step">→</span><strong>暗黙的前提期：</strong>Gere (1980)〜初期NWP「書く経験 = 指導できる」を前提
+      <span class="arrow-step">→</span><strong>萌芽的問題提起：</strong>Spiro (2007), Yeo (2007), Norman & Spencer (2005)
+      <span class="arrow-step">→</span><strong>理論的整理：</strong>Cremin & Myhill (2012)「Writing Voices」
+      <span class="arrow-step">→</span><strong>ギャップ同定：</strong>Cremin & Oliver (2017) 系統的レビューで知識の問題を指摘
+      <span class="arrow-step">→</span><strong>正式提唱：</strong>Myhill, Cremin & Oliver (2023)「クラフト知識」の5次元フレームワーク
+    </div>
+    <svg class="tree" id="svg3" viewBox="0 0 860 660" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="legend" id="legend3"></div>
+    <div class="conclusion-box" style="margin-top: 12px">
+      <h3>✅ 現在の結論（2026年時点）</h3>
+      Myhill et al. (2023) が提唱する5次元クラフト知識（①書くプロセス、②テクスト構造、③言語選択、④著者性・声、⑤読者と書き手の関係）が現在の最先端フレームワーク。「書き手であること」と「クラフト知識を持つこと」は別物であり、後者は専門的作家との協働や明示的学習によって習得される。Graham & Sandmel (2011) のメタ分析は、過程的書き指導のみでは不十分であることを間接的に支持する。
+    </div>
+    <div class="tension-box">
+      <h3>⚡ 未解決の緊張</h3>
+      クラフト知識の習得が教師の実践・生徒成果にどう結びつくかの実証研究はほぼ未着手。また、創作的書き（詩・物語）以外のジャンル（情報文・論説・デジタルテキスト）へのクラフト知識適用が未開拓。
+    </div>
+  </div>
+</div>
+
+<script>
+// ==== SHARED LEGEND ====
+const ROLES = {
+  external:   { fill: '#f8fafc', stroke: '#94a3b8', text: '#475569', dash: '5,3', label: '【外部祖先】コーパス外の理論家' },
+  founder:    { fill: '#1e3a8a', stroke: '#1e3a8a', text: '#111111', dash: null,  label: '★ 提唱者（Founder）' },
+  developer:  { fill: '#dbeafe', stroke: '#3b82f6', text: '#1e40af', dash: null,  label: '発展・展開（Developer）' },
+  challenger: { fill: '#fde8e8', stroke: '#ef4444', text: '#991b1b', dash: null,  label: '⚡ 挑戦・批判（Challenger）' },
+  bridge:     { fill: '#fef3c7', stroke: '#d97706', text: '#92400e', dash: null,  label: '橋渡し（Bridge）' },
+  refiner:    { fill: '#d1fae5', stroke: '#059669', text: '#065f46', dash: null,  label: '精緻化（Refiner）' },
+  synthesizer:{ fill: '#ede9fe', stroke: '#7c3aed', text: '#4c1d95', dash: null,  label: '★ 統合・総括（Synthesizer）' },
+  current:    { fill: '#ccfbf1', stroke: '#0d9488', text: '#134e4a', dash: null,  label: '現在（2020+）の研究' }
+};
+const CONN_STYLES = {
+  external:  { stroke: '#94a3b8', dash: '5,3', width: 1.2, label: '外部からの影響' },
+  develop:   { stroke: '#3b82f6', dash: null,  width: 1.5, label: '直接的発展・継承' },
+  indirect:  { stroke: '#93c5fd', dash: '4,3', width: 1.2, label: '間接的影響' },
+  challenge: { stroke: '#ef4444', dash: '5,3', width: 1.5, label: '批判・反論' },
+  synthesize:{ stroke: '#7c3aed', dash: null,  width: 1.8, label: '統合へ向かう流れ' },
+  refine:    { stroke: '#059669', dash: null,  width: 1.5, label: '精緻化・再概念化' }
+};
+
+// ==== TREE DATA ====
+
+// TREE 1: Teacher-Writer Identity
+const T1 = {
+  nodes: [
+    { id:'murray',    label:'Murray',           sub:'(1968/82)\nライティング・プロセス', role:'external',    x:155, y:65  },
+    { id:'graves',    label:'Graves',            sub:'(1983)\n書くプロセス研究',          role:'external',    x:430, y:65  },
+    { id:'elbow',     label:'Elbow',             sub:'(1981)\nFreewriting手法',            role:'external',    x:700, y:65  },
+    { id:'gere',      label:'Gere (1980)',        sub:'★ 提唱：Teachers as Writers',       role:'founder',     x:430, y:165 },
+    { id:'wood',      label:'Wood & Lieberman',   sub:'(2000) 著者としての教師',           role:'developer',   x:230, y:265 },
+    { id:'grainger',  label:'Grainger',           sub:'(2005) 共に学ぶ',                   role:'developer',   x:640, y:265 },
+    { id:'cremin06',  label:'Cremin',             sub:'(2006) 創造性・不確かさ',           role:'developer',   x:430, y:355 },
+    { id:'cb2010',    label:'Cremin & Baker',     sub:'(2010) ⚡「闘争」の場',             role:'challenger',  x:215, y:445 },
+    { id:'w09',       label:'Whitney',            sub:'(2009) 個人/専門の緊張',            role:'bridge',      x:430, y:445 },
+    { id:'norman',    label:'Norman & Spencer',   sub:'(2005) 学前期教師の信念',           role:'developer',   x:650, y:445 },
+    { id:'cb2014',    label:'Cremin & Baker',     sub:'(2014) 談話的アイデンティティ',     role:'refiner',     x:195, y:530 },
+    { id:'gardner',   label:'Gardner',            sub:'(2014) 教師になること',             role:'developer',   x:420, y:530 },
+    { id:'collier',   label:'Collier et al.',     sub:'(2015) 複合的形成力',               role:'challenger',  x:655, y:530 },
+    { id:'cremin17',  label:'Cremin & Oliver',    sub:'(2017) ★ 系統的レビュー・統合',    role:'synthesizer', x:430, y:618 },
+    { id:'myhill23',  label:'Myhill et al.',      sub:'(2023) ♦ Craft Knowledgeへ',        role:'current',     x:165, y:700 },
+    { id:'roth',      label:'Rothschild',         sub:'(2023) Writerly Identity',           role:'current',     x:360, y:700 },
+    { id:'assem',     label:'Assemakis et al.',   sub:'(2026) 批判的省察',                 role:'current',     x:555, y:700 },
+    { id:'lester',    label:'Lester et al.',      sub:'(2025) Writerly Identity',           role:'current',     x:750, y:700 },
+  ],
+  connections: [
+    { from:'murray',   to:'gere',    type:'external'   },
+    { from:'graves',   to:'gere',    type:'external'   },
+    { from:'elbow',    to:'gere',    type:'external'   },
+    { from:'gere',     to:'wood',    type:'develop'    },
+    { from:'gere',     to:'grainger',type:'develop'    },
+    { from:'gere',     to:'cremin06',type:'develop'    },
+    { from:'wood',     to:'cremin06',type:'indirect'   },
+    { from:'grainger', to:'cremin06',type:'indirect'   },
+    { from:'cremin06', to:'cb2010',  type:'develop'    },
+    { from:'cremin06', to:'w09',     type:'develop'    },
+    { from:'cremin06', to:'norman',  type:'develop'    },
+    { from:'cb2010',   to:'cb2014',  type:'develop'    },
+    { from:'cb2010',   to:'collier', type:'challenge'  },
+    { from:'w09',      to:'gardner', type:'develop'    },
+    { from:'cb2014',   to:'cremin17',type:'synthesize' },
+    { from:'gardner',  to:'cremin17',type:'synthesize' },
+    { from:'collier',  to:'cremin17',type:'synthesize' },
+    { from:'norman',   to:'cremin17',type:'synthesize' },
+    { from:'cremin17', to:'myhill23',type:'refine'     },
+    { from:'cremin17', to:'roth',    type:'refine'     },
+    { from:'cremin17', to:'assem',   type:'refine'     },
+    { from:'cremin17', to:'lester',  type:'refine'     },
+  ]
+};
+
+// TREE 2: Writing Communities / NWP
+const T2 = {
+  nodes: [
+    { id:'lw91',    label:'Lave & Wenger',     sub:'(1991) 実践共同体論',             role:'external',    x:280, y:60  },
+    { id:'w98',     label:'Wenger',             sub:'(1998) CoP理論',                  role:'external',    x:580, y:60  },
+    { id:'gere2',   label:'Gere (1980)',        sub:'★ NWP共同体モデルの原型',         role:'founder',     x:430, y:150 },
+    { id:'pritchard',label:'Pritchard & Marshall',sub:'(1994) PD評価・初期実証',       role:'developer',   x:230, y:245 },
+    { id:'wood2',   label:'Wood & Lieberman',   sub:'(2000) NWP機制の理論化',          role:'developer',   x:620, y:245 },
+    { id:'w08',     label:'Whitney',            sub:'(2008) NWP変容効果',              role:'developer',   x:255, y:335 },
+    { id:'locke11', label:'Locke et al.',       sub:'(2011) NZ版NWP・効果の留保',      role:'developer',   x:490, y:335 },
+    { id:'horner',  label:'Horner',             sub:'(2010) Writers in Schools',       role:'developer',   x:730, y:335 },
+    { id:'dix',     label:'Dix & Cawkwell',     sub:'(2011) NZピア応答CoP',            role:'developer',   x:155, y:420 },
+    { id:'sw12',    label:'Smith & Wrigley',    sub:'(2012) 書くグループの変容力',     role:'developer',   x:360, y:420 },
+    { id:'sw16',    label:'Smith & Wrigley',    sub:'(2016) 書くグループ実践書',       role:'developer',   x:560, y:420 },
+    { id:'alford',  label:'Alford & Early',     sub:'(2017) NWP ASI事例',             role:'developer',   x:755, y:420 },
+    { id:'gs11',    label:'Graham & Sandmel',   sub:'(2011) ⚡ メタ分析・効果限定',   role:'challenger',  x:240, y:510 },
+    { id:'martin21',label:'Martin et al.',      sub:'(2021) フィンランド創作CoP',      role:'developer',   x:500, y:510 },
+    { id:'cremin20',label:'Cremin et al.',      sub:'(2020) ⚡ RCT: 生徒成果なし',    role:'challenger',  x:730, y:510 },
+    { id:'athans',  label:'Athans',             sub:'(2022) NWP自己効力感研究',        role:'current',     x:310, y:598 },
+    { id:'martin22',label:'Martin et al.',      sub:'(2022) 余暇コミュニティ研究',     role:'current',     x:620, y:598 },
+  ],
+  connections: [
+    { from:'lw91',    to:'gere2',   type:'external'   },
+    { from:'w98',     to:'gere2',   type:'external'   },
+    { from:'gere2',   to:'pritchard',type:'develop'   },
+    { from:'gere2',   to:'wood2',   type:'develop'    },
+    { from:'pritchard',to:'w08',    type:'develop'    },
+    { from:'wood2',   to:'w08',     type:'develop'    },
+    { from:'wood2',   to:'locke11', type:'develop'    },
+    { from:'wood2',   to:'horner',  type:'develop'    },
+    { from:'w08',     to:'dix',     type:'develop'    },
+    { from:'w08',     to:'alford',  type:'develop'    },
+    { from:'locke11', to:'dix',     type:'develop'    },
+    { from:'wood2',   to:'sw12',    type:'develop'    },
+    { from:'sw12',    to:'sw16',    type:'develop'    },
+    { from:'sw12',    to:'martin21',type:'develop'    },
+    { from:'w08',     to:'gs11',    type:'challenge'  },
+    { from:'sw12',    to:'gs11',    type:'challenge'  },
+    { from:'alford',  to:'athans',  type:'develop'    },
+    { from:'martin21',to:'martin22',type:'develop'    },
+    { from:'cremin20',to:'martin22',type:'refine'     },
+    { from:'gs11',    to:'cremin20',type:'indirect'   },
+    { from:'w08',     to:'cremin20',type:'challenge'  },
+  ]
+};
+
+// TREE 3: Craft Knowledge
+const T3 = {
+  nodes: [
+    { id:'shulman', label:'Shulman',           sub:'(1987) PCK理論【コーパス外】',     role:'external',    x:310, y:55  },
+    { id:'murray3', label:'Murray / Graves',   sub:'(1960s–80s) 過程的書き運動',       role:'external',    x:620, y:55  },
+    { id:'gere3',   label:'Gere (1980)',        sub:'暗黙前提：書く経験 ≒ 指導できる', role:'developer',   x:265, y:150 },
+    { id:'spiro',   label:'Spiro',             sub:'(2007) 詩人として教えること',      role:'developer',   x:175, y:245 },
+    { id:'yeo',     label:'Yeo',               sub:'(2007) 教師の構成概念',            role:'developer',   x:400, y:245 },
+    { id:'norman3', label:'Norman & Spencer',  sub:'(2005) 信念と指導概念',            role:'developer',   x:635, y:245 },
+    { id:'cm12',    label:'Cremin & Myhill',   sub:'(2012) Writing Voices ♦',          role:'developer',   x:255, y:340 },
+    { id:'locke14', label:'Locke',             sub:'(2014) 教師書き手の実践発達',      role:'developer',   x:475, y:340 },
+    { id:'wh14',    label:'Whitney et al.',    sub:'(2014) 書き教師のオーソリティ',    role:'developer',   x:710, y:340 },
+    { id:'gs3',     label:'Graham & Sandmel',  sub:'(2011) ⚡ 過程指導・効果限定',    role:'challenger',  x:220, y:428 },
+    { id:'dom',     label:'Domaille & Edwards',sub:'(2006) 教科知識と創作書き',        role:'developer',   x:580, y:428 },
+    { id:'cremin173',label:'Cremin & Oliver',  sub:'(2017) 知識のギャップを同定',      role:'synthesizer', x:430, y:518 },
+    { id:'myhill23c',label:'Myhill et al.',    sub:'(2023) ★ クラフト知識5次元 正式提唱', role:'current', x:430, y:605 },
+    { id:'rubin',   label:'Rubin & Land',      sub:'(2024) Beyond Pedagogy',           role:'current',     x:245, y:635 },
+    { id:'lester3', label:'Lester et al.',     sub:'(2025) Writerly Identity+Care',    role:'current',     x:615, y:635 },
+  ],
+  connections: [
+    { from:'shulman',  to:'cm12',     type:'external'   },
+    { from:'shulman',  to:'myhill23c',type:'external'   },
+    { from:'murray3',  to:'gere3',    type:'external'   },
+    { from:'gere3',    to:'spiro',    type:'develop'    },
+    { from:'gere3',    to:'yeo',      type:'develop'    },
+    { from:'gere3',    to:'norman3',  type:'develop'    },
+    { from:'spiro',    to:'cm12',     type:'develop'    },
+    { from:'yeo',      to:'cm12',     type:'develop'    },
+    { from:'norman3',  to:'cremin173',type:'develop'    },
+    { from:'cm12',     to:'cremin173',type:'develop'    },
+    { from:'locke14',  to:'cremin173',type:'develop'    },
+    { from:'wh14',     to:'cremin173',type:'develop'    },
+    { from:'gs3',      to:'cremin173',type:'challenge'  },
+    { from:'dom',      to:'cremin173',type:'develop'    },
+    { from:'cremin173',to:'myhill23c',type:'develop'    },
+    { from:'gs3',      to:'myhill23c',type:'challenge'  },
+    { from:'myhill23c',to:'rubin',    type:'refine'     },
+    { from:'myhill23c',to:'lester3',  type:'refine'     },
+  ]
+};
+
+// ==== RENDER ENGINE ====
+const NW = 148, NH = 52; // node width, height
+
+function getStyle(role) { return ROLES[role] || ROLES.developer; }
+function getConn(type)  { return CONN_STYLES[type] || CONN_STYLES.develop; }
+
+function mkEl(tag, attrs={}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function drawArrow(svg, fromNode, toNode, type, defs) {
+  const cs = getConn(type);
+  const markId = 'arrow-' + type;
+  if (!defs.querySelector('#'+markId)) {
+    const marker = mkEl('marker', { id: markId, markerWidth:'7', markerHeight:'7', refX:'5', refY:'3.5', orient:'auto' });
+    const path = mkEl('path', { d:'M0,0.5 L5,3.5 L0,6.5 Z', fill: cs.stroke });
+    marker.appendChild(path); defs.appendChild(marker);
+  }
+  const x1 = fromNode.x, y1 = fromNode.y + NH/2 + 1;
+  const x2 = toNode.x,   y2 = toNode.y - NH/2 - 1;
+  const dx = x2 - x1, dy = y2 - y1;
+  let d;
+  if (Math.abs(dx) < 20) {
+    d = `M ${x1},${y1} L ${x2},${y2}`;
+  } else {
+    const my = y1 + dy * 0.5;
+    d = `M ${x1},${y1} C ${x1},${my} ${x2},${my} ${x2},${y2}`;
+  }
+  const pathEl = mkEl('path', { d, stroke: cs.stroke, fill:'none',
+    'stroke-width': cs.width, 'marker-end': `url(#${markId})`,
+    ...(cs.dash ? { 'stroke-dasharray': cs.dash } : {}), opacity:'0.85' });
+  svg.insertBefore(pathEl, svg.firstChild);
+}
+
+function drawNode(svg, node, tooltip) {
+  const s = getStyle(node.role);
+  const g = mkEl('g', { transform: `translate(${node.x},${node.y})`, cursor:'pointer' });
+  const rect = mkEl('rect', {
+    x: -NW/2, y: -NH/2, width: NW, height: NH, rx: 9,
+    fill: s.fill, stroke: s.stroke, 'stroke-width': '2',
+    ...(s.dash ? { 'stroke-dasharray': s.dash } : {})
+  });
+  const lines = node.label.split('\n');
+  const sub   = (node.sub||'').split('\n');
+  const textA = mkEl('text', { x:0, y: lines.length===1 && sub.length<=1 ? -4 : -12,
+    'text-anchor':'middle', 'font-size':'11', 'font-weight':'bold', fill: s.text });
+  textA.textContent = lines[0];
+  g.appendChild(rect);
+  if (node.role === 'founder' || node.role === 'synthesizer') {
+    const glow = mkEl('rect', { x:-NW/2-2, y:-NH/2-2, width:NW+4, height:NH+4, rx:11,
+      fill:'none', stroke: s.stroke, 'stroke-width':'1', opacity:'0.4' });
+    g.insertBefore(glow, rect);
+  }
+  g.appendChild(textA);
+  if (sub[0]) {
+    const textB = mkEl('text', { x:0, y:4, 'text-anchor':'middle', 'font-size':'9.5', fill: s.text, opacity:'0.9' });
+    textB.textContent = sub[0].substring(0, 28);
+    g.appendChild(textB);
+    if (sub[1]) {
+      const textC = mkEl('text', { x:0, y:16, 'text-anchor':'middle', 'font-size':'9', fill: s.text, opacity:'0.8' });
+      textC.textContent = sub[1].substring(0, 28);
+      g.appendChild(textC);
+    }
+  }
+  g.addEventListener('mouseenter', (e) => {
+    rect.setAttribute('filter', 'brightness(0.93)');
+    tooltip.style.display = 'block';
+    tooltip.innerHTML = `<strong>${node.label}</strong><br>${(node.sub||'').replace(/\n/,'<br>')}<br><em style="font-size: 10px;opacity: 0.8">${ROLES[node.role]?.label||''}</em>`;
+  });
+  g.addEventListener('mouseleave', () => {
+    rect.removeAttribute('filter');
+    tooltip.style.display = 'none';
+  });
+  g.addEventListener('mousemove', (e) => {
+    tooltip.style.left = (e.clientX+12)+'px'; tooltip.style.top = (e.clientY-8)+'px';
+  });
+  svg.appendChild(g);
+}
+
+// tooltip element
+const TT = document.createElement('div');
+Object.assign(TT.style, { position:'fixed', background:'rgba(15,23,42,.88)', color:'#f1f5f9', padding:'9px 13px',
+  borderRadius:'8px', fontSize:'12px', pointerEvents:'none', display:'none', zIndex:'9999',
+  maxWidth:'260px', lineHeight:'1.55', boxShadow:'0 4px 12px rgba(0,0,0,.3)' });
+document.body.appendChild(TT);
+
+function renderTree(svgId, treeData) {
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const defs = mkEl('defs'); svg.appendChild(defs);
+  const nodeMap = {};
+  for (const n of treeData.nodes) nodeMap[n.id] = n;
+  for (const c of treeData.connections) {
+    const fn = nodeMap[c.from], tn = nodeMap[c.to];
+    if (fn && tn) drawArrow(svg, fn, tn, c.type, defs);
+  }
+  for (const n of treeData.nodes) drawNode(svg, n, TT);
+}
+
+// Build legend
+function buildLegend(containerId) {
+  const el = document.getElementById(containerId);
+  for (const [role, s] of Object.entries(ROLES)) {
+    const item = document.createElement('div'); item.className = 'legend-item';
+    const sw = document.createElement('div'); sw.className = 'legend-swatch';
+    sw.style.background = s.fill; sw.style.borderColor = s.stroke;
+    if (s.dash) sw.style.borderStyle = 'dashed';
+    const label = document.createElement('span'); label.textContent = s.label;
+    item.appendChild(sw); item.appendChild(label); el.appendChild(item);
+  }
+}
+
+// ==== INIT ====
+renderTree('svg1', T1);
+renderTree('svg2', T2);
+renderTree('svg3', T3);
+buildLegend('legend1');
+buildLegend('legend2');
+buildLegend('legend3');
+
+function showConcept(n) {
+  document.querySelectorAll('.concept-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+  document.querySelectorAll('.tab-btn')[n-1].classList.add('active');
+}
+</script>
+</body>
+</html>

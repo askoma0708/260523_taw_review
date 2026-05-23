@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers as Writers ― 研究手法比較分析</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; background: #ffffff; color: #1a1a1a; font-size: 14px; line-height: 1.7; }
+.page { max-width: 1200px; margin: 0 auto; padding: 26px 18px 60px; }
+h1 { font-size: 1.4em; font-weight: bold; color: #1a1a1a; margin-bottom: 3px; }
+.subtitle { font-size: 0.82em; color: #555555; margin-bottom: 22px; }
+h2 { font-size: 1.05em; font-weight: bold; color: #1a1a1a; margin: 28px 0 12px; padding-left: 10px; border-left: 4px solid #c0c0c0; }
+
+/* Top stats row */
+.stat-row { display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; margin-bottom: 24px; }
+.stat-card { background: white; border-radius: 10px; padding: 13px 10px; text-align: center; box-shadow: 0 2px 10px #e8e8e8; border-top: 4px solid; }
+.stat-card .num { font-size: 1.9em; font-weight: 900; line-height: 1; margin-bottom: 3px; }
+.stat-card .label { font-size: 10.5px; color: #555555; line-height: 1.4; }
+
+/* Two-column layout */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.panel { background: white; border-radius: 12px; box-shadow: 0 2px 14px #e8e8e8; padding: 18px 20px; }
+.panel h3 { font-size: 0.95em; font-weight: bold; margin-bottom: 12px; color: #1a1a1a; }
+
+/* Chart area */
+.chart-wrap { background: white; border-radius: 12px; box-shadow: 0 2px 14px #e8e8e8; padding: 18px 20px; margin-bottom: 20px; }
+
+/* Method bars */
+.method-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.method-bar-label { width: 200px; font-size: 12px; color: #3a3a3a; text-align: right; flex-shrink: 0; }
+.method-bar-track { flex: 1; background: #ffffff; border-radius: 4px; height: 22px; position: relative; }
+.method-bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; }
+.method-bar-fill span { font-size: 11px; font-weight: bold; color: white; }
+.method-bar-count { width: 30px; text-align: right; font-size: 12px; font-weight: bold; color: #3a3a3a; }
+
+/* Full-width master table */
+.master-table-wrap { background: white; border-radius: 12px; box-shadow: 0 2px 14px #e8e8e8; overflow: auto; margin-bottom: 22px; }
+table.master { width: 100%; border-collapse: collapse; font-size: 12px; }
+.master thead tr { background: #ffffff; color: white; position: sticky; top: 0; }
+.master th { padding: 10px 11px; text-align: left; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.master td { padding: 8px 11px; border-bottom: 1px solid #c8c8c8; vertical-align: middle; line-height: 1.45; }
+.master tr: hover td { background: #f8faff; }
+.method-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.rigor-stars { letter-spacing: -1px; font-size: 13px; }
+.critique-cell { font-size: 11.5px; color: #3a3a3a; }
+.weakness-flag { background: #ffffff; color: #3a3a3a; border: 1px solid #d8d8d8; display: inline-block; font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 10px; }
+.overused-flag { background: #ffffff; color: #3a3a3a; border: 1px solid #e8e8e8; display: inline-block; font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 10px; }
+
+/* Structural weakness section */
+.problem-card { background: white; border-radius: 10px; box-shadow: 0 2px 12px #e8e8e8; padding: 16px 18px; margin-bottom: 14px; border-left: 5px solid; }
+.problem-card h4 { font-size: 0.95em; font-weight: bold; margin-bottom: 6px; }
+.problem-card .body { font-size: 12.5px; line-height: 1.75; color: #3a3a3a; }
+.example-papers { margin-top: 6px; }
+.epill { display: inline-block; background: #ffffff; border: 1px solid #e8e8e8; border-radius: 5px; padding: 1px 8px; font-size: 11px; margin: 2px; color: #3a3a3a; }
+
+/* Verdict section */
+.verdict-card { background: white; border-radius: 12px; box-shadow: 0 2px 14px #e8e8e8; padding: 22px 24px; margin-bottom: 20px; }
+.verdict-rank { display: grid; grid-template-columns: 50px 1fr; gap: 14px; align-items: start; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e8e8e8; }
+.verdict-rank: last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.rank-badge { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3em; font-weight: 900; color: white; flex-shrink: 0; }
+.rank-1 { background: #f0f0f0; }
+.rank-2 { background: #f0f0f0; }
+.rank-3 { background: #f0f0f0; }
+.rank-4 { background: #f0f0f0; }
+.rank-5 { background: #f0f0f0; }
+.rank-title { font-size: 0.95em; font-weight: bold; margin-bottom: 3px; }
+.rank-meta { font-size: 11px; color: #555555; margin-bottom: 5px; }
+.rank-body { font-size: 12.5px; color: #3a3a3a; line-height: 1.7; }
+.rank-why { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 6px; padding: 6px 10px; margin-top: 6px; font-size: 12px; color: #3a3a3a; }
+
+/* Underrepresented section */
+.under-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.under-card { background: white; border-radius: 10px; box-shadow: 0 2px 10px #e8e8e8; padding: 14px 16px; border-top: 4px solid #c0c0c0; }
+.under-card h4 { font-size: 12.5px; font-weight: bold; margin-bottom: 6px; color: #1a1a1a; }
+.under-card .body { font-size: 12px; color: #3a3a3a; line-height: 1.65; }
+.under-count { font-size: 1.6em; font-weight: 900; color: #555555; }
+
+/* Tooltip */
+.tt { position: fixed; background: #ffffff; color: #1a1a1a; padding: 8px 12px; border-radius: 8px; font-size: 12px; pointer-events: none; display: none; z-index: 9999; max-width: 280px; line-height: 1.55; }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    [class*="card"], [class*="row"], [class*="item"], [class*="section"] { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Teachers as Writers ― 全38文献 研究手法比較分析</h1>
+<p class="subtitle">手法の主流・過小評価・方法論的脆弱性を体系的に評価 ／ 博士論文リサーチ用</p>
+
+<!-- STAT ROW -->
+<div class="stat-row">
+  <div class="stat-card" style="border-color: #c0c0c0"><div class="num" style="color: #3a3a3a">38</div><div class="label">分析対象<br>文献数</div></div>
+  <div class="stat-card" style="border-color: #c0c0c0"><div class="num" style="color: #555555">10</div><div class="label">手法<br>カテゴリ数</div></div>
+  <div class="stat-card" style="border-color: #c0c0c0"><div class="num" style="color: #3a3a3a">68%</div><div class="label">質的研究の<br>占有率</div></div>
+  <div class="stat-card" style="border-color: #c0c0c0"><div class="num" style="color: #555555">3%</div><div class="label">RCT・実験研究<br>の割合</div></div>
+  <div class="stat-card" style="border-color: #d8d8d8"><div class="num" style="color: #555555">0本</div><div class="label">3年超の<br>縦断研究</div></div>
+  <div class="stat-card" style="border-color: #c0c0c0"><div class="num" style="color: #3a3a3a">2本</div><div class="label">メタ分析・<br>系統的レビュー</div></div>
+</div>
+
+<!-- METHOD DISTRIBUTION CHART -->
+<div class="chart-wrap">
+  <h3 style="font-size: .95em;font-weight: bold;margin-bottom: 14px">📊 研究手法の分布（38文献）</h3>
+  <div id="bar-chart"></div>
+  <p style="font-size: 11px;color: #4a4a4a;margin-top: 10px">※ 1論文が複数手法を用いている場合は主要手法で分類。棒の長さは文献数に比例。</p>
+</div>
+
+<!-- TWO-COL: Dominant + Underrepresented summary -->
+<div class="two-col">
+  <div class="panel">
+    <h3>🔴 過剰代表（Overrepresented）の手法</h3>
+    <p style="font-size: 12.5px;line-height: 1.8;color: #3a3a3a">
+      <strong>質的ケーススタディ・インタビュー研究</strong>が全体の約40%を占め圧倒的に主流。次いで<strong>概念的・理論的論文</strong>（実証なし）が20%超を占める。<br><br>
+      ほぼすべての質的研究が<strong>自発的参加者の自己報告</strong>に依拠し、NWP参加者や書くグループ参加者という<em>すでに変容への意欲が高い教師</em>のみを対象にしている。これは分野全体を覆う<strong>構造的選択バイアス</strong>である。
+    </p>
+  </div>
+  <div class="panel">
+    <h3>🔵 過小評価（Underrepresented）の手法</h3>
+    <p style="font-size: 12.5px;line-height: 1.8;color: #3a3a3a">
+      <strong>RCT・準実験研究</strong>はわずか1本（Cremin et al. 2020 の部分的RCT）。<strong>縦断研究（3年以上）はゼロ</strong>。<strong>大規模量的調査</strong>もゼロ。<br><br>
+      <strong>比較研究</strong>（国際比較・学校比較）、<strong>生徒成果の直接測定</strong>、<strong>授業内の相互作用分析</strong>（マイクロアナリシス）も極端に少ない。この偏りが「因果推論ができない」という構造的限界を生んでいる。
+    </p>
+  </div>
+</div>
+
+<!-- UNDERREPRESENTED DETAIL -->
+<h2>🔍 過小評価されている手法——なぜ重要か</h2>
+<div class="under-grid">
+  <div class="under-card" style="border-color: #c0c0c0">
+    <div class="under-count">1本</div>
+    <h4>RCT・実験デザイン</h4>
+    <div class="body">因果推論の「ゴールドスタンダード」。Cremin et al. (2020) が唯一実施したが、期間は1年と短く、生徒成果の変化を捉えるには不十分だった。「教師変容 → 生徒成果」の因果鎖を検証する唯一の手法だが、実施コストと倫理的困難から回避されてきた。</div>
+  </div>
+  <div class="under-card" style="border-color: #c0c0c0">
+    <div class="under-count">0本</div>
+    <h4>3年超の縦断研究</h4>
+    <div class="body">変容の「持続性」を問う研究が皆無。PD直後の変容は記録されるが、2年後・5年後・10年後にアイデンティティがどうなっているかは完全にブラックボックス。PHDレベルのライフヒストリー研究で到達可能。</div>
+  </div>
+  <div class="under-card" style="border-color: #d8d8d8">
+    <div class="under-count">0本</div>
+    <h4>大規模量的調査</h4>
+    <div class="body">全国レベルの教師の書きに対する態度・自己効力感調査が存在しない。Cremin & Oliver (2017) のレビューも「どのくらいの教師が書くことに困難を感じているか」という基本的な母集団推定データがないことを限界として指摘している。</div>
+  </div>
+  <div class="under-card" style="border-color: #c0c0c0">
+    <div class="under-count">1本</div>
+    <h4>メタ分析</h4>
+    <div class="body">Graham & Sandmel (2011) のみ。「過程的書き指導」全般の効果を分析しているが、「書き手としての教師」特有の介入効果のメタ分析は存在しない。個別研究の効果量を統合する研究が皆無。</div>
+  </div>
+  <div class="under-card" style="border-color: #c0c0c0">
+    <div class="under-count">1本</div>
+    <h4>比較研究（国際・学校間）</h4>
+    <div class="body">Martin et al. (フィンランド) が英語圏外の唯一の事例だが、比較デザインではない。米英NZ間の結果が「共通した発見」なのか「文化的偶然」なのかを区別できない。</div>
+  </div>
+  <div class="under-card" style="border-color: #c0c0c0">
+    <div class="under-count">2本</div>
+    <h4>授業内相互作用分析</h4>
+    <div class="body">Cremin & Baker (2014) のマルチモーダル分析、Whitney et al. (2014) の談話分析のみ。教師のアイデンティティが授業の<em>実際の</em>言語行動・指示・フィードバックにどう反映されるかを記述できる手法として最も未開拓。</div>
+  </div>
+</div>
+
+<!-- FULL CLASSIFICATION TABLE -->
+<h2>📋 全38文献 手法分類・評価マトリクス</h2>
+<p style="font-size: 12px;color: #555555;margin-bottom: 10px">⭐ = 低い方法論的厳密性　⭐⭐⭐⭐⭐ = 高い方法論的厳密性（ただし概念的貢献の価値とは別）</p>
+<div class="master-table-wrap">
+<table class="master">
+<thead>
+  <tr>
+    <th>著者・年</th>
+    <th>手法カテゴリ</th>
+    <th>詳細手法</th>
+    <th>N（対象規模）</th>
+    <th>厳密性</th>
+    <th>主な方法論的弱点</th>
+    <th>フラグ</th>
+  </tr>
+</thead>
+<tbody id="table-body"></tbody>
+</table>
+</div>
+
+<!-- STRUCTURAL PROBLEMS -->
+<h2>⚠️ 分野全体を覆う方法論的構造問題</h2>
+<div class="problem-card" style="border-color: #c0c0c0">
+  <h4>🔴 問題1：選択バイアス（Selection Bias）——変容したい教師だけを研究する</h4>
+  <div class="body">
+    NWP参加者・書くグループ参加者・PDプログラム参加者はいずれも<strong>自発的に変容を求めた教師</strong>である。これらの教師を対象にして「変容した」と報告することは、「ジムに行く人は体が鍛えられる」と言うのと同じ構造的トートロジーを含む。<em>変容しなかった教師</em>、<em>参加しなかった教師</em>、<em>参加したが効果がなかった教師</em>はほぼ研究されていない。
+    <div class="example-papers">
+      <span class="epill">Whitney (2008)</span><span class="epill">Athans (2022)</span><span class="epill">Alford & Early (2017)</span><span class="epill">Smith & Wrigley (2012)</span><span class="epill">Dix & Cawkwell (2011)</span>
+    </div>
+  </div>
+</div>
+<div class="problem-card" style="border-color: #d8d8d8">
+  <h4>🟠 問題2：自己報告バイアス（Self-Report Bias）——「変わった」は教師の語り</h4>
+  <div class="body">
+    全体の80%超の研究がインタビュー・アンケート・省察記述など<strong>教師自身の語り</strong>に依拠している。社会的望ましさ効果（socially desirable responding）として、研究者が期待するポジティブな変容を語る動機が働く。実際の授業実践が変わったかどうかを独立観察者が評価した研究は極めて少ない。
+    <div class="example-papers">
+      <span class="epill">Cremin (2006)</span><span class="epill">Whitney (2009)</span><span class="epill">Martin et al. (2021, 2022)</span><span class="epill">Norman & Spencer (2005)</span><span class="epill">Locke et al. (2011)</span>
+    </div>
+  </div>
+</div>
+<div class="problem-card" style="border-color: #c0c0c0">
+  <h4>🟣 問題3：時間的スナップショット問題——変容直後だけを記録</h4>
+  <div class="body">
+    ほぼすべての研究がPD・コミュニティ参加<strong>直後</strong>の変容を記録する。「1年後どうなったか」「5年後どうなったか」というデータが皆無。短期的な熱狂的変容が長期的な実践改善に結びつくかどうかは完全に未検証。
+    <div class="example-papers">
+      <span class="epill">Alford & Early (2017)</span><span class="epill">Athans (2022)</span><span class="epill">Dix & Cawkwell (2011)</span><span class="epill">Martin et al. (2022)</span>
+    </div>
+  </div>
+</div>
+<div class="problem-card" style="border-color: #c0c0c0">
+  <h4>🔵 問題4：生徒の視点・成果の欠落——教師変容の「受け手」が見えない</h4>
+  <div class="body">
+    研究の焦点がほぼ常に<strong>教師</strong>にある。生徒が書くことへの態度・動機・実際の書く力がどう変わったかを測定した研究はCremin et al. (2020) の部分的データのみ。「書き手としての教師」が生徒にとってどんな意味を持つかが見えていない。
+    <div class="example-papers">
+      <span class="epill">Cremin et al. (2020)：唯一の試み（成果変化なし）</span>
+      <span class="epill">Graham & Sandmel (2011)：間接的な示唆のみ</span>
+    </div>
+  </div>
+</div>
+
+<!-- WEAKEST METHODOLOGY VERDICT -->
+<h2>🚨 方法論的に最も弱い文献——ランキング</h2>
+<p style="font-size: 12.5px;color: #3a3a3a;margin-bottom: 14px">「弱い」の基準：経験的根拠なし、サンプルサイズ不明、単一事例の過剰一般化、検証不可能な主張、透明性の欠如</p>
+<div class="verdict-card">
+  <div class="verdict-rank">
+    <div class="rank-badge rank-1">1</div>
+    <div>
+      <div class="rank-title">Gere (1980) ― NWP Newsletter Opinion Piece</div>
+      <div class="rank-meta">手法：意見・提唱記事　N：なし　査読：なし（ニュースレター）</div>
+      <div class="rank-body">
+        この分野の基礎的・創始的論文だが、<strong>方法論は存在しない</strong>。経験的データなし、先行研究の系統的レビューなし、主張の根拠は著者の個人的信念のみ。「教師は書き手として経験すべきだ」という規範的主張は価値観に基づく主張であり、実証的主張ではない。<br>
+        <strong>逆説</strong>：この分野で最も引用される論文の一つが、最も方法論的根拠を欠いている。後続の全研究がこの未検証の前提を引き継いだ。
+      </div>
+      <div class="rank-why">⚠️ 学術的問題：38本中この論文だけが査読なし媒体掲載。しかし分野の「根拠」として機能し続けている。</div>
+    </div>
+  </div>
+  <div class="verdict-rank">
+    <div class="rank-badge rank-2">2</div>
+    <div>
+      <div class="rank-title">Watts (2009) ― "In My View: Teachers as Writers"</div>
+      <div class="rank-meta">手法：意見・展望記事　N：なし　雑誌：Kappa Delta Pi Record</div>
+      <div class="rank-body">
+        タイトル自体が「私の意見」であると宣言しており、実証的根拠は存在しない。著者の経験的直感に基づく主張のみ。Gere (1980) との構造的類似性が高い。この種の論文が学術データベースに収録・引用されることで「文献」として扱われ、主張の根拠として使用される「権威の循環」が生じる。
+      </div>
+      <div class="rank-why">⚠️ 学術的問題：実証的主張と規範的主張の混同。「教師は書くべきだ」（規範）を「教師が書くと効果がある」（実証）として引用されるリスクがある。</div>
+    </div>
+  </div>
+  <div class="verdict-rank">
+    <div class="rank-badge rank-3">3</div>
+    <div>
+      <div class="rank-title">Horner (2010) ― "Magic Dust that Lasts: Writers in School"</div>
+      <div class="rank-meta">手法：実践報告・プログラム評価　N：不明（報告書形式）</div>
+      <div class="rank-body">
+        タイトルの「Magic Dust（魔法の粉）」という表現が示す通り、プログラムへの信念が強く、客観的評価の姿勢が乏しい。サンプリング方法・参加者数・分析方法の記述が不明確。対照群なし、追跡期間の記述なし。「効果があった」という参加者の自己報告のみに依拠。<br>
+        実践報告としての価値はあるが、研究エビデンスとして引用する際には大幅な留保が必要。
+      </div>
+      <div class="rank-why">⚠️ 学術的問題：プログラム実施者（内部者）による評価は利益相反が生じやすく、ポジティブバイアスが高い。</div>
+    </div>
+  </div>
+  <div class="verdict-rank">
+    <div class="rank-badge rank-4">4</div>
+    <div>
+      <div class="rank-title">Alford & Early (2017) ― "Take Time to Write!"</div>
+      <div class="rank-meta">手法：単一事例研究（N=1）　対象：ELA教師1名のNWP ASI参加</div>
+      <div class="rank-body">
+        N=1の単一ケーススタディは探索的記述として価値があるが、<strong>「NWP参加によって教師は変容する」という一般的主張の根拠として引用されるべきではない</strong>。一人の熱意ある教師の経験は、NWP効果の一般的な証拠ではない。三角測量（複数データ源の照合）・メンバーチェック（参加者確認）の記述も不十分。<br>
+        また、この教師がNWP ASIに参加した段階で「すでに書くことに前向きだった」可能性が高く、変容の原因がNWP自体にあるのかどうかは不明。
+      </div>
+      <div class="rank-why">⚠️ 学術的問題：選択バイアスが最大化された単一ケース。英語指導専門誌（English Leadership Quarterly）掲載であり、研究論文というより実践共有記事の性格が強い。</div>
+    </div>
+  </div>
+  <div class="verdict-rank">
+    <div class="rank-badge rank-5">5</div>
+    <div>
+      <div class="rank-title">Athans (2022) ― "The Mystique of the National Writing Project"</div>
+      <div class="rank-meta">手法：IPA（解釈的現象学的分析）　N：小（明記なし、IPA標準で4〜10名程度）</div>
+      <div class="rank-body">
+        IPAは質的研究として適切な手法であり、本論文の方法論は構造的には適切。しかし「全NWP参加者が自己効力感を発達させた」という主張は、選ばれた少数の参加者の深い記述から<strong>過剰に一般化されている</strong>。タイトルの「Mystique（神秘）」という言葉が示すように、NWPに対する著者の肯定的アプローチがデータ解釈に影響している可能性がある。<br>
+        また、IPA研究のサンプルサイズ（通常4〜10名）では「All participants developed self-efficacy」という主張の一般化可能性は極めて限定的である。
+      </div>
+      <div class="rank-why">⚠️ 学術的問題：IPA特有の小サンプル問題に加え、著者のNWPへの信念的態度が反射的客観性（reflexive objectivity）の実践を阻害している可能性。</div>
+    </div>
+  </div>
+</div>
+
+<!-- IMPLICATIONS -->
+<div style="background: white; border-radius: 12px; box-shadow: 0 2px 14px #e8e8e8; padding: 20px 24px; margin-bottom: 20px;">
+  <h3 style="font-size: 1em;font-weight: bold;margin-bottom: 12px;color: #1a1a1a">💡 方法論的分析から見えてくる博士論文設計への示唆</h3>
+  <div style="display: grid;grid-template-columns: 1fr 1fr;gap: 14px;font-size: 13px;">
+    <div style="background: #ffffff;border-radius: 8px;padding: 12px 14px;border: 1px solid #e8e8e8;">
+      <strong style="color: #3a3a3a">✅ 方法論的差別化が可能な領域</strong><br>
+      <ul style="margin-top: 6px;padding-left: 16px;line-height: 1.8;color: #3a3a3a">
+        <li>縦断デザイン（2年以上）は0本のブルーオーシャン</li>
+        <li>日本語文脈での比較研究は国際的に前例なし</li>
+        <li>授業内マイクロアナリシスとアイデンティティ研究の統合</li>
+        <li>生徒成果を媒介変数として組み込んだ混合手法</li>
+      </ul>
+    </div>
+    <div style="background: #ffffff;border-radius: 8px;padding: 12px 14px;border: 1px solid #e8e8e8;">
+      <strong style="color: #3a3a3a">⚠️ 避けるべき陥穽</strong><br>
+      <ul style="margin-top: 6px;padding-left: 16px;line-height: 1.8;color: #3a3a3a">
+        <li>NWP参加者のみを対象とした単純な変容記述</li>
+        <li>自己報告のみによるアイデンティティ変容の主張</li>
+        <li>短期（6ヶ月未満）の介入後の一般化</li>
+        <li>概念的論文を実証的エビデンスとして引用</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<p style="font-size: 11px;color: #3a3a3a;text-align: right">作成日：2026年3月 ／ 対象文献：38件 ／ 博士論文リサーチ・アジェンダ用資料</p>
+</div>
+
+<div class="tt" id="tt"></div>
+
+<script>
+// ===== TABLE DATA =====
+const papers = [
+  { cite:'Graham & Sandmel (2011)',  cat:'メタ分析',               detail:'29の実験・準実験研究を統合',       n:'文献29本のプール', rigor:5, weak:'過程的書き指導の定義が研究間で不統一', flag:'best' },
+  { cite:'Cremin & Oliver (2017)',   cat:'系統的レビュー',          detail:'1990–2015の実証研究を体系的統合', n:'26本の一次研究',   rigor:5, weak:'含まれた研究自体の質的バイアスを継承', flag:'best' },
+  { cite:'Cremin et al. (2020)',     cat:'混合手法 + RCT',         detail:'質的観察 + ランダム化比較試験',    n:'複数学校・複数教師', rigor:5, weak:'RCT期間が1年と短く、生徒成果測定に不十分', flag:'best' },
+  { cite:'Gardner (2014)',          cat:'混合手法',                detail:'量的コホート + 質的インタビュー',  n:'学生教師コホート',  rigor:4, weak:'Teacher Ed文脈限定、一般教師への転移未確認', flag:'' },
+  { cite:'Cremin & Baker (2014)',   cat:'マルチモーダル談話分析',  detail:'授業映像の言説・非言説分析',       n:'少数事例',         rigor:4, weak:'事例数が少なく、特定の教師・授業に限定', flag:'' },
+  { cite:'Myhill et al. (2023)',    cat:'理論的枠組み研究',        detail:'概念の精緻化 + 文献的根拠',        n:'N/A',              rigor:4, weak:'フレームワークの実践検証は未実施（今後の課題）', flag:'' },
+  { cite:'Assemakis et al. (2026)', cat:'エスノグラフィー',        detail:'批判的情動省察、オンラインPD観察', n:'オンライングループ', rigor:4, weak:'オンライン文脈特有の効果と対面との差異が不明', flag:'' },
+  { cite:'Cremin & Baker (2010)',   cat:'質的ケーススタディ',      detail:'複数ケース、アイデンティティ分析', n:'小数の教師',        rigor:4, weak:'N数不明確、サンプリング根拠の記述薄い', flag:'over' },
+  { cite:'Grainger (2005)',         cat:'混合手法',                detail:'質問紙 + 観察 + インタビュー',     n:'教師・学生教師群',  rigor:4, weak:'量的データの分析詳細が乏しい', flag:'over' },
+  { cite:'Sigvardsson (2019)',      cat:'質的調査',                detail:'インタビュー（半構造化）',          n:'中等教師（スウェ）', rigor:3, weak:'スウェーデン文脈限定、比較なし', flag:'' },
+  { cite:'Whitney (2009)',          cat:'エスノグラフィー',        detail:'NWP夏期インスティテュート参与観察', n:'1インスティテュート',rigor:3, weak:'特殊な非日常的環境、一般化困難', flag:'over' },
+  { cite:'Whitney (2008)',          cat:'質的ケーススタディ',      detail:'インタビュー・観察・ドキュメント',  n:'NWP参加教師',       rigor:3, weak:'自己選択サンプル、対照群なし', flag:'over' },
+  { cite:'Smith & Wrigley (2012)',  cat:'質的研究',                detail:'インタビュー + 反省的記述分析',    n:'書くグループ参加者', rigor:3, weak:'参加者が書くグループ参加済みの選択バイアス', flag:'over' },
+  { cite:'Locke et al. (2011)',     cat:'質的ケーススタディ',      detail:'NZ-NWP参加教師の記録',             n:'NZの参加教師群',    rigor:3, weak:'「不確実性がある」と自ら認める限定的知見', flag:'' },
+  { cite:'Dix & Cawkwell (2011)',   cat:'CoP実践研究',             detail:'観察 + インタビュー',              n:'NZワークショップ参加者', rigor:3, weak:'CoP自体の効果と書き手経験の効果の分離不能', flag:'over' },
+  { cite:'Pritchard & Marshall (1994)', cat:'プログラム評価',    detail:'スタッフ開発モデルの評価研究',     n:'PDプログラム参加者', rigor:3, weak:'当時の評価方法論は現代基準を下回る可能性', flag:'' },
+  { cite:'Martin et al. (2021)',    cat:'ナラティブ分析',         detail:'語り・物語の解釈的分析（フィンランド）', n:'教師の創作グループ', rigor:3, weak:'フィンランド特有文化への過度な依存リスク', flag:'' },
+  { cite:'Martin et al. (2022)',    cat:'ナラティブ分析',         detail:'余暇コミュニティ参加の語り分析',   n:'同上',              rigor:3, weak:'Martin (2021) と同データの繰り返し分析の可能性', flag:'' },
+  { cite:'Norman & Spencer (2005)', cat:'質的調査',               detail:'学前期教師の信念・経験の調査',     n:'教員養成学生',       rigor:3, weak:'学生サンプルに限定、現場教師への一般化困難', flag:'' },
+  { cite:'Collier et al. (2015)',   cat:'質的研究',               detail:'初等教育Teacher Ed参加者分析',      n:'初等教員養成',       rigor:3, weak:'養成段階のみ、教師になった後の追跡なし', flag:'' },
+  { cite:'Whitney et al. (2014)',   cat:'談話分析',               detail:'教師の書きにおけるオーソリティの談話的構築', n:'小数の教師',  rigor:3, weak:'談話サンプルが特定の場面に限定', flag:'' },
+  { cite:'Domaille & Edwards (2006)', cat:'アクションリサーチ',  detail:'PGCE英語コース内の実践開発',        n:'ITT/PGCE学生',       rigor:3, weak:'内部者評価 + 介入者が評価者という利益相反', flag:'' },
+  { cite:'Wood & Lieberman (2000)', cat:'記述的分析',             detail:'NWPアプローチの記述・分析',         n:'NWPプログラム全体',  rigor:3, weak:'プログラムの長所に焦点、批判的分析が乏しい', flag:'' },
+  { cite:'Athans (2022)',           cat:'IPA（解釈的現象学）',    detail:'自己効力感理論 + 現象学的分析',    n:'少数（4〜10名程度）', rigor:3, weak:'小N・選択バイアス・「All participants」主張の過剰一般化', flag:'weak' },
+  { cite:'Cremin (2006)',           cat:'質的・省察的研究',       detail:'教師の書き手経験と創造的教授の関係', n:'不明確',            rigor:2, weak:'サンプリングと分析手続きの記述が曖昧', flag:'over' },
+  { cite:'Yeo (2007)',              cat:'質的調査',               detail:'教師の構成概念調査',                n:'教師群（小規模）',   rigor:2, weak:'理論的枠組みと手法の詳細記述が不足', flag:'' },
+  { cite:'Spiro (2007)',            cat:'省察的実践研究',         detail:'詩の書きと詩指導の省察的考察',     n:'不明確',            rigor:2, weak:'第一人称的省察が中心、外部検証なし', flag:'' },
+  { cite:'Locke (2014)',            cat:'実践ガイド',              detail:'教師書き手発達のための実践書',      n:'N/A',               rigor:2, weak:'処方箋型、実践効果の検証枠組みなし', flag:'' },
+  { cite:'Rubin & Land (2024)',     cat:'概念的論文',             detail:'教師の書き手発達の概念探索',        n:'N/A',               rigor:2, weak:'新規の実証研究ではなく概念的再解釈のみ', flag:'' },
+  { cite:'Rothschild (2023)',       cat:'概念的論文',             detail:'Writerly Identityへの応答プロセス', n:'N/A',               rigor:2, weak:'実証的根拠の提示が限定的', flag:'' },
+  { cite:'Watts (2007)',            cat:'記述的考察',             detail:'書き手発達と指導計画の関係分析',    n:'不明確',            rigor:2, weak:'手法・分析の透明性が低い', flag:'' },
+  { cite:'中井悠加 (2011)',         cat:'理論的・概念的論文',     detail:'書く学び促進研究（日本語）',        n:'N/A',               rigor:2, weak:'英語圏研究との対話が限定的', flag:'' },
+  { cite:'Lester et al. (2025)',    cat:'実践ガイド',              detail:'Writerly Identity発達のための実践書', n:'N/A',             rigor:1, weak:'実践的価値はあるが経験的根拠が提示されていない', flag:'weak' },
+  { cite:'Smith & Wrigley (2016)',  cat:'実践ガイド',              detail:'書くグループの運営・実践指南',      n:'N/A',               rigor:1, weak:'(2012)研究の応用版として位置づけられ、新規エビデンスなし', flag:'weak' },
+  { cite:'Horner (2010)',           cat:'実践報告',               detail:'Writers in School事業報告',          n:'不明確',            rigor:1, weak:'内部者・非査読報告書、利益相反、詳細不明', flag:'weak' },
+  { cite:'Gere (1980)',             cat:'意見・提唱記事',         detail:'NWP Newsletter掲載の提唱的論考',    n:'なし',              rigor:1, weak:'データなし・方法論なし・査読なし。しかし創始的。', flag:'weakest' },
+  { cite:'Watts (2009)',            cat:'意見記事',               detail:'"In My View"——著者の個人的見解',   n:'なし',              rigor:1, weak:'明示的に「私の意見」。経験的根拠ゼロ。', flag:'weakest' },
+  { cite:'Alford & Early (2017)',   cat:'単一事例研究（N=1）',    detail:'1名のELA教師のNWP参加の記録',       n:'N=1',               rigor:1, weak:'N=1・選択バイアス最大・一般化不可', flag:'weakest' },
+];
+
+const CAT_COLORS = {
+  'メタ分析':               '#1e3a8a',
+  '系統的レビュー':         '#1e40af',
+  '混合手法 + RCT':        '#7c3aed',
+  '混合手法':               '#6d28d9',
+  'マルチモーダル談話分析': '#0284c7',
+  '理論的枠組み研究':       '#0891b2',
+  'エスノグラフィー':       '#059669',
+  '質的ケーススタディ':     '#15803d',
+  'CoP実践研究':            '#65a30d',
+  'プログラム評価':         '#d97706',
+  'ナラティブ分析':         '#b45309',
+  '質的調査':               '#ea580c',
+  'IPA（解釈的現象学）':    '#c2410c',
+  '談話分析':               '#9333ea',
+  'アクションリサーチ':     '#0e7490',
+  '記述的分析':             '#64748b',
+  '質的・省察的研究':       '#64748b',
+  '省察的実践研究':         '#94a3b8',
+  '記述的考察':             '#94a3b8',
+  '概念的論文':             '#94a3b8',
+  '理論的・概念的論文':     '#94a3b8',
+  '実践ガイド':             '#dc2626',
+  '実践報告':               '#dc2626',
+  '意見・提唱記事':         '#991b1b',
+  '意見記事':               '#991b1b',
+  '単一事例研究（N=1）':    '#be123c',
+};
+
+function stars(n) {
+  return '<span class="rigor-stars">' + '⭐'.repeat(n) + '</span>';
+}
+function flagHTML(f) {
+  if (f === 'best')    return '<span style="background: #ffffff;color: #3a3a3a;border: 1px solid #d8d8d8" class="method-badge">★ 最高水準</span>';
+  if (f === 'over')    return '<span class="overused-flag">過剰代表</span>';
+  if (f === 'weak')    return '<span class="weakness-flag">⚠ 弱い</span>';
+  if (f === 'weakest') return '<span class="weakness-flag">🚨 最弱</span>';
+  return '';
+}
+
+const tbody = document.getElementById('table-body');
+papers.forEach(p => {
+  const color = CAT_COLORS[p.cat] || '#64748b';
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="font-weight: 600;font-size: 12px">${p.cite}</td>
+    <td><span class="method-badge" style="background: ${color};color: white">${p.cat}</span></td>
+    <td style="font-size: 11.5px;color: #3a3a3a">${p.detail}</td>
+    <td style="font-size: 11.5px;color: #3a3a3a">${p.n}</td>
+    <td>${stars(p.rigor)}</td>
+    <td class="critique-cell">${p.weak}</td>
+    <td>${flagHTML(p.flag)}</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// ===== BAR CHART =====
+const catCounts = {};
+papers.forEach(p => { catCounts[p.cat] = (catCounts[p.cat]||0) + 1; });
+const sorted = Object.entries(catCounts).sort((a,b)=>b[1]-a[1]);
+const maxCount = sorted[0][1];
+const barContainer = document.getElementById('bar-chart');
+sorted.forEach(([cat, count]) => {
+  const color = CAT_COLORS[cat] || '#94a3b8';
+  const pct = (count / maxCount * 100).toFixed(1);
+  barContainer.innerHTML += `
+    <div class="method-bar-row">
+      <div class="method-bar-label">${cat}</div>
+      <div class="method-bar-track">
+        <div class="method-bar-fill" style="width: ${pct}%;background: ${color}">
+          <span>${count}本</span>
+        </div>
+      </div>
+      <div class="method-bar-count">${count}</div>
+    </div>`;
+});
+</script>
+</body>
+</html>

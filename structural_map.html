@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全体構造マップ — Teachers as Writers</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Georgia', 'Hiragino Mincho ProN', serif; background: #ffffff; color: #1a1a1a; line-height: 1.7; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: #ffffff; 
+  border-bottom: 1px solid #c8c8c8;
+  display: flex; align-items: center; gap: 0; overflow-x: auto; padding: 0 12px;
+}
+.nav-logo { font-size: 11px; letter-spacing: .15em; color: #555555; text-transform: uppercase; padding: 14px 16px 14px 4px; white-space: nowrap; border-right: 1px solid #c8c8c8; margin-right: 8px; }
+nav a { padding: 14px 14px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: #3a3a3a; white-space: nowrap; border-bottom: 2px solid transparent; transition: all .2s; font-family: sans-serif; }
+nav a: hover, nav a.active { color: #444444; border-bottom-color: #c0c0c0; }
+
+/* HERO */
+.hero {
+  max-width: 1200px; margin: 0 auto;
+  padding: 64px 44px 48px;
+}
+.hero-step { font-size: 11px; letter-spacing: .22em; color: #555555; text-transform: uppercase; margin-bottom: 16px; font-family: sans-serif; }
+.hero-title { font-size: 36px; font-weight: 800; color: #1a1a1a; line-height: 1.2; margin-bottom: 20px; }
+.hero-title .accent { color: #555555; }
+.hero-desc { font-size: 15px; color: #555555; max-width: 800px; line-height: 1.85; }
+.hero-breadcrumb {
+  margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px;
+}
+.bc-item {
+  font-size: 11px; padding: 5px 12px; border-radius: 20px; font-family: sans-serif;
+  background: #ffffff; border: 1px solid #c8c8c8; color: #3a3a3a;
+  transition: all .2s; cursor: default;
+}
+.bc-item.done { border-color: #c8c8c8; color: #555555; }
+.bc-item.current { background: #ffffff; border-color: #e8e8e8; color: #4a4a4a; font-weight: 600; }
+
+/* SECTION COMMON */
+.section { max-width: 1200px; margin: 0 auto; padding: 0 44px; }
+.section-divider { height: 1px; background: #ffffff; max-width: 1200px; margin: 0 auto; }
+.section-pad { padding-top: 48px; padding-bottom: 8px; }
+.section-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-family: sans-serif; margin-bottom: 10px; }
+.section-heading { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+.section-sub { font-size: 13px; color: #3a3a3a; line-height: 1.7; margin-bottom: 28px; }
+
+/* ═══════════════════════════════
+   1. CENTRAL CLAIM
+═══════════════════════════════ */
+.central-box {
+  background: #f0f0f0;
+  border: 1px solid #c8c8c8;
+  border-radius: 18px; padding: 40px 44px; margin-bottom: 48px;
+  position: relative; overflow: hidden;
+}
+.central-box: :before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: #f0f0f0;
+  pointer-events: none;
+}
+.central-label { font-size: 11px; letter-spacing: .2em; color: #555555; text-transform: uppercase; margin-bottom: 16px; font-family: sans-serif; }
+.central-claim { font-size: 20px; font-weight: 700; color: #1a1a1a; line-height: 1.55; margin-bottom: 20px; max-width: 820px; }
+.central-claim .key { color: #4a4a4a; border-bottom: 1px solid #e8e8e8; }
+.central-body { font-size: 14px; color: #555555; line-height: 1.8; max-width: 820px; margin-bottom: 20px; }
+.central-verdict {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; padding: 6px 14px; border-radius: 20px;
+  background: #ffffff; border: 1px solid #e8e8e8; color: #4a4a4a;
+  font-family: sans-serif;
+}
+
+/* ═══════════════════════════════
+   2. PILLARS
+═══════════════════════════════ */
+.pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 48px; }
+.pillar-card {
+  background: #ffffff; border-radius: 14px; padding: 22px 18px;
+  border: 1px solid #c8c8c8; position: relative; overflow: hidden;
+}
+.pillar-card: :before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  border-radius: 14px 14px 0 0;
+}
+.p1: :before { background: #e8e8e8; }
+.p2: :before { background: #e8e8e8; }
+.p3: :before { background: #e8e8e8; }
+.p4: :before { background: #e8e8e8; }
+.pillar-icon { font-size: 22px; margin-bottom: 10px; }
+.pillar-name { font-size: 13px; font-weight: 700; color: #2a2a2a; margin-bottom: 8px; }
+.pillar-desc { font-size: 12px; color: #555555; line-height: 1.65; margin-bottom: 12px; }
+.pillar-papers { display: flex; flex-wrap: wrap; gap: 4px; }
+.pp-tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #ffffff; color: #555555; border: 1px solid #c8c8c8; font-family: monospace; }
+.pillar-strength { margin-top: 12px; }
+.pillar-strength-label { font-size: 10px; color: #3a3a3a; font-family: sans-serif; margin-bottom: 3px; }
+.strength-bar { height: 3px; border-radius: 2px; background: #dddddd; }
+.strength-fill { height: 100%; border-radius: 2px; }
+
+/* ═══════════════════════════════
+   3. DEBATE LANDSCAPE
+═══════════════════════════════ */
+.debate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 48px; }
+.debate-card {
+  background: #ffffff; border-radius: 12px; padding: 18px;
+  border: 1px solid #c8c8c8;
+}
+.debate-card: :before { content: ''; display: block; height: 3px; border-radius: 10px; margin-bottom: 14px; }
+.d-hot: :before { background: #e8e8e8; }
+.d-warm: :before { background: #e8e8e8; }
+.d-cool: :before { background: #e8e8e8; }
+.debate-heat { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-family: sans-serif; margin-bottom: 6px; }
+.d-hot .debate-heat { color: #4a4a4a; }
+.d-warm .debate-heat { color: #4a4a4a; }
+.d-cool .debate-heat { color: #4a4a4a; }
+.debate-title { font-size: 13px; font-weight: 600; color: #2a2a2a; margin-bottom: 8px; line-height: 1.5; }
+.debate-sides { font-size: 12px; color: #555555; line-height: 1.65; }
+.debate-sides span { color: #4a4a4a; }
+
+/* ═══════════════════════════════
+   4. UNRESOLVED GAPS
+═══════════════════════════════ */
+.gaps-list { margin-bottom: 48px; }
+.gap-row {
+  display: flex; gap: 16px; align-items: start;
+  padding: 16px 0; border-bottom: 1px solid #b8b8b8;
+}
+.gap-row: last-child { border-bottom: none; }
+.gap-num {
+  width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; font-family: monospace;
+  background: #ffffff; color: #555555; border: 1px solid #e8e8e8;
+}
+.gap-content { flex: 1; }
+.gap-title { font-size: 14px; font-weight: 600; color: #2a2a2a; margin-bottom: 3px; }
+.gap-why { font-size: 12px; color: #3a3a3a; line-height: 1.6; }
+.gap-method { font-size: 11px; color: #3a3a3a; margin-top: 4px; font-family: sans-serif; }
+
+/* ═══════════════════════════════
+   5. ASSUMPTIONS DANGER MATRIX
+═══════════════════════════════ */
+.assumptions-strip { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+.assum-pill {
+  padding: 8px 14px; border-radius: 10px; font-size: 12px; line-height: 1.5;
+  border: 1px solid;
+}
+.assum-pill strong { display: block; font-size: 11px; font-family: sans-serif; letter-spacing: .08em; margin-bottom: 2px; }
+.assum-cat { background: #ffffff; border-color: #e8e8e8; color: #4a4a4a; }
+.assum-cat strong { color: #4a4a4a; }
+.assum-maj { background: #ffffff; border-color: #e8e8e8; color: #4a4a4a; }
+.assum-maj strong { color: #4a4a4a; }
+.assum-sig { background: #ffffff; border-color: #e8e8e8; color: #4a4a4a; }
+.assum-sig strong { color: #4a4a4a; }
+
+/* ═══════════════════════════════
+   6. TOP 3 READINGS
+═══════════════════════════════ */
+.top3-section { margin-bottom: 48px; }
+.top3-card {
+  background: #ffffff; border-radius: 16px; margin-bottom: 16px;
+  border: 1px solid #c8c8c8; overflow: hidden;
+  display: grid; grid-template-columns: auto 1fr;
+}
+.top3-rank-col {
+  width: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px 0;
+}
+.rank-circle {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; font-family: monospace;
+}
+.rank-gold { background: #ffffff; border: 2px solid #e8e8e8; color: #4a4a4a; }
+.rank-silver { background: #ffffff; border: 2px solid #e8e8e8; color: #4a4a4a; }
+.rank-bronze { background: #ffffff; border: 2px solid #e8e8e8; color: #555555; }
+.rank-why { font-size: 10px; color: #3a3a3a; margin-top: 6px; text-align: center; letter-spacing: .05em; font-family: sans-serif; }
+.top3-content { padding: 22px 24px; border-left: 1px solid #c8c8c8; }
+.top3-meta { font-size: 11px; color: #3a3a3a; margin-bottom: 6px; font-family: monospace; }
+.top3-title { font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; line-height: 1.4; }
+.top3-claim { font-size: 13px; color: #555555; margin-bottom: 14px; line-height: 1.7; }
+.top3-why-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #555555; margin-bottom: 8px; font-family: sans-serif; }
+.top3-reasons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.top3-reason {
+  background: #ffffff; border-radius: 8px; padding: 10px 12px;
+  border: 1px solid #c8c8c8;
+}
+.top3-reason h4 { font-size: 11px; color: #555555; margin-bottom: 4px; font-family: sans-serif; letter-spacing: .05em; }
+.top3-reason p { font-size: 12px; color: #555555; line-height: 1.6; }
+.top3-badge { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; }
+.method-tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-family: sans-serif; }
+.tag-sr { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+.tag-rct { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+.tag-eth { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+.tag-qlt { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+.tag-prc { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+
+/* ═══════════════════════════════
+   7. FULL OUTLINE
+═══════════════════════════════ */
+.outline-box {
+  background: #ffffff; border-radius: 14px; padding: 32px 36px; margin-bottom: 48px;
+  border: 1px solid #c8c8c8; font-family: 'Courier New', monospace;
+}
+.outline-box h3 { font-size: 13px; color: #555555; margin-bottom: 20px; font-family: sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.ol-l0 { font-size: 15px; color: #1a1a1a; margin-bottom: 4px; font-weight: 700; }
+.ol-l1 { font-size: 13px; color: #555555; padding-left: 24px; margin-bottom: 2px; }
+.ol-l1: :before { content: '├ '; color: #3a3a3a; }
+.ol-l1: last-child::before { content: '└ '; }
+.ol-l2 { font-size: 12px; color: #3a3a3a; padding-left: 48px; margin-bottom: 2px; }
+.ol-l2: :before { content: '· '; }
+.ol-block { margin-bottom: 18px; }
+.ol-tag { font-size: 10px; padding: 1px 7px; border-radius: 8px; vertical-align: middle; font-family: sans-serif; }
+.ot-consensus { background: #ffffff; color: #4a4a4a; }
+.ot-debated { background: #ffffff; color: #4a4a4a; }
+.ot-gap { background: #ffffff; color: #4a4a4a; }
+.ot-assum { background: #ffffff; color: #4a4a4a; }
+
+/* ═══════════════════════════════
+   8. FIELD PORTRAIT (final)
+═══════════════════════════════ */
+.portrait-final {
+  background: #f0f0f0;
+  border-top: 1px solid #c8c8c8;
+  border-radius: 0;
+  padding: 48px 44px;
+  max-width: 100%;
+}
+.portrait-inner { max-width: 1200px; margin: 0 auto; }
+.portrait-label { font-size: 11px; letter-spacing: .2em; color: #555555; text-transform: uppercase; font-family: sans-serif; margin-bottom: 20px; }
+.portrait-statement { font-size: 18px; color: #2a2a2a; line-height: 1.8; max-width: 900px; margin-bottom: 28px; }
+.portrait-statement em { color: #4a4a4a; font-style: normal; border-bottom: 1px dotted #c0c0c0; }
+.portrait-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.portrait-item { background: #ffffff; border: 1px solid #c8c8c8; border-radius: 12px; padding: 18px 20px; }
+.portrait-item h4 { font-size: 12px; color: #555555; margin-bottom: 8px; font-family: sans-serif; letter-spacing: .08em; }
+.portrait-item p { font-size: 13px; color: #555555; line-height: 1.7; }
+.portrait-item strong { color: #4a4a4a; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero, .section { padding-left: 20px; padding-right: 20px; }
+  .pillars-grid { grid-template-columns: 1fr 1fr; }
+  .debate-grid { grid-template-columns: 1fr; }
+  .top3-reasons { grid-template-columns: 1fr; }
+  .top3-card { grid-template-columns: 1fr; }
+  .top3-rank-col { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 16px 20px; width: 100%; }
+  .top3-content { border-left: none; border-top: 1px solid #c8c8c8; }
+  .portrait-grid { grid-template-columns: 1fr; }
+  .portrait-final { padding: 32px 20px; }
+  .outline-box { padding: 20px; }
+  .hero-title { font-size: 26px; }
+}
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    [class*="card"], [class*="row"], [class*="item"], [class*="section"] { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Teachers as Writers</div>
+  <a href="#claim">中心的主張</a>
+  <a href="#pillars">4本の柱</a>
+  <a href="#debates">論争地図</a>
+  <a href="#gaps">未解決課題</a>
+  <a href="#assumptions">暗黙の仮定</a>
+  <a href="#top3">初心者3選</a>
+  <a href="#outline">全体アウトライン</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-step">Step ⑧ — Final Structural Map</div>
+  <div class="hero-title">Teachers as Writers<br><span class="accent">研究分野 全体構造マップ</span></div>
+  <div class="hero-desc">
+    ①文献マッピングから⑦暗黙の仮定監査まで、7ステップの分析を総合した最終的な知識地図。
+    この分野が「どこから来て・何を主張し・どこで揺れ・何を知らないか」を一枚に凝縮する。
+  </div>
+  <div class="hero-breadcrumb">
+    <span class="bc-item done">① 文献マップ</span>
+    <span class="bc-item done">② 矛盾分析</span>
+    <span class="bc-item done">③ 知的系譜</span>
+    <span class="bc-item done">④ 研究ギャップ</span>
+    <span class="bc-item done">⑤ 手法比較</span>
+    <span class="bc-item done">⑥ 分野合成</span>
+    <span class="bc-item done">⑦ 仮定監査</span>
+    <span class="bc-item current">⑧ 構造マップ ◀</span>
+  </div>
+</div>
+
+<!-- ═══════════ 1. CENTRAL CLAIM ═══════════ -->
+<div class="section-divider"></div>
+<div class="section section-pad" id="claim">
+  <div class="section-label" style="color: #555555">I. 中心的主張</div>
+  <div class="section-heading">この分野が立っているコア命題</div>
+  <div class="section-sub">38本・46年間の研究が収束する「一つの主張」——その射程と限界を精確に記述する</div>
+  <div class="central-box">
+    <div class="central-label">Central Claim of the Field</div>
+    <div class="central-claim">
+      教師が<span class="key">書き手として積極的に書くこと</span>に参加するとき、
+      書くことのプロセスへの理解・書き手としてのアイデンティティ・
+      書くことへの自己効力感が高まり、それが<span class="key">書くことの指導実践を変容させる</span>。
+      この変容は、書き手のコミュニティへの参加と同僚との協働によって
+      支持・持続される。
+    </div>
+    <div class="central-body">
+      この主張はGere（1980）によってNWPの文脈で宣言され、Cremin & Oliver（2017）の
+      システマティックレビューが25年分の実証研究に確認した。
+      ただし「指導実践の変容が学習者アウトカムを向上させる」という命題の後半は、
+      Cremin et al.（2020）のRCTによって挑戦を受けており、
+      現在の分野の中心的緊張となっている。
+    </div>
+    <div class="central-verdict">⚠ 「指導変容→学習者向上」の連鎖：実証的に確認未済（2020年RCT反証）</div>
+  </div>
+</div>
+
+<!-- ═══════════ 2. PILLARS ═══════════ -->
+<div class="section-divider"></div>
+<div class="section section-pad" id="pillars">
+  <div class="section-label" style="color: #555555">II. 中心的主張を支える4本の柱</div>
+  <div class="section-heading">理論的・実証的な支柱</div>
+  <div class="section-sub">中心的主張を下から支える4つの理論的枠組みと実証的基盤。強度はそれぞれ異なる。</div>
+  <div class="pillars-grid">
+
+    <div class="pillar-card p1">
+      <div class="pillar-icon">🪪</div>
+      <div class="pillar-name">柱① アイデンティティ理論</div>
+      <div class="pillar-desc">書くことは技術ではなくアイデンティティの問題であり、教師が「書き手」として自己を位置づけることが変容の核心。Gee・Ivanic・Beechamらの社会文化理論を基盤とする。</div>
+      <div class="pillar-papers">
+        <span class="pp-tag">Cremin & Baker 2010</span>
+        <span class="pp-tag">Whitney 2008</span>
+        <span class="pp-tag">Collier et al. 2015</span>
+        <span class="pp-tag">Assemakis 2026</span>
+      </div>
+      <div class="pillar-strength">
+        <div class="pillar-strength-label">理論的強度</div>
+        <div class="strength-bar"><div class="strength-fill" style="width: 85%;background: #555555"></div></div>
+        <div class="pillar-strength-label" style="margin-top: 5px">実証的強度</div>
+        <div class="strength-bar"><div class="strength-fill" style="width: 55%;background: #555555"></div></div>
+      </div>
+    </div>
+
+    <div class="pillar-card p2">
+      <div class="pillar-icon">🫂</div>
+      <div class="pillar-name">柱② 書くコミュニティ／NWP</div>
+      <div class="pillar-desc">成長はコミュニティ・オブ・プラクティス（Wenger）の中で起きる。NWPサマーインスティテュートは40年以上この原則を実装し、米国外でも移植されてきた。</div>
+      <div class="pillar-papers">
+        <span class="pp-tag">Wood & Lieberman 2000</span>
+        <span class="pp-tag">Whitney 2008</span>
+        <span class="pp-tag">Dix & Cawkwell 2011</span>
+        <span class="pp-tag">Smith & Wrigley 2012</span>
+      </div>
+      <div class="pillar-strength">
+        <div class="pillar-strength-label">理論的強度</div>
+        <div class="strength-bar"><div class="strength-fill" style="width: 80%;background: #555555"></div></div>
+        <div class="pillar-strength-label" style="margin-top: 5px">実証的強度</div>
+        <div class="strength-bar"><div class="strength-fill" style="width: 65%;background: #555555"></div></div>
+      </div>
+    </div>
+
+    <div class="pillar-card p3">
+      <div class="pillar-icon">✒️</div>
+      <div class="pillar-name">柱③ クラフト知識</div>
+      <div class="pillar-desc">「書くことを知っていること」（craft knowledge）は「書くことを教えることを知っていること」（pedagogical knowledge）から独立した固有の専門性。Myhill et al.（2023）が明示的に提唱した分野の新フロンティア。</div>
+      <div class="pillar-papers">
+        <span class="pp-tag">Myhill et al. 2023</span>
+        <span class="pp-tag">Spiro 2007</span>
+        <span class="pp-tag">Yeo 2007</span>
+      </div>
+      <div class="pillar-strength">
+        <div class="pillar-strength-label">理論的強度</div>
+        <div class="strength-bar"><div class="strength-fill" style="width: 70%;background: #555555"></div></div>
+        <div class="pillar-strength-label" style="margin-top: 5px">実証的強度</div>
+        <div class="strength-bar"><div class="strength-fill" style="width: 25%;background: #555555"></div></div>
+      </div>
+    </div>
+
+    <div class="pillar-card p4">
+      <div class="pillar-icon">📊</div>
+      <div class="pillar-name">柱④ プロセス・ライティング</div>
+      <div class="pillar-desc">書くことを「産物」ではなく「過程」として捉える1970-80年代以来の教育的転換。教師がプロセスを経験することが指導の前提という実践的基盤を提供する。</div>
+      <div class="pillar-papers">
+        <span class="pp-tag">Grainger 2005</span>
+        <span class="pp-tag">中井 2011</span>
+        <span class="pp-tag">Graham & Sandmel 2011</span>
+        <span class="pp-tag">Watts 2007</span>
+      </div>
+      <div class="pillar-strength">
+        <div class="pillar-strength-label">理論的強度</div>
+        <div class="strength-bar"><div class="strength-fill" style="width: 75%;background: #555555"></div></div>
+        <div class="pillar-strength-label" style="margin-top: 5px">実証的強度（学習者効果）</div>
+        <div class="strength-bar"><div class="strength-fill" style="width: 50%;background: #555555"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ 3. DEBATES ═══════════ -->
+<div class="section-divider"></div>
+<div class="section section-pad" id="debates">
+  <div class="section-label" style="color: #3a3a3a">III. 議論の的 — 現在進行中の論争地図</div>
+  <div class="section-heading">6つの核心的争点</div>
+  <div class="section-sub">分野内で立場が分かれ、現時点では決着していない実質的論争。熱度の高いものほど分野の基盤に触れる。</div>
+  <div class="debate-grid">
+    <div class="debate-card d-hot">
+      <div class="debate-heat">🔴 高温 — 分野の根幹に触れる</div>
+      <div class="debate-title">教師変容→学習者アウトカム の因果連鎖は存在するか</div>
+      <div class="debate-sides"><span>質的研究群：「連鎖は記述されている」</span><br>vs.<br><span>Cremin 2020 RCT：「学習者スコアに有意差なし」</span></div>
+    </div>
+    <div class="debate-card d-hot">
+      <div class="debate-heat">🔴 高温 — 方法論的分断</div>
+      <div class="debate-title">プロセス・ライティングは苦手な書き手に効くか</div>
+      <div class="debate-sides"><span>実践的コンセンサス：「効く」</span><br>vs.<br><span>Graham & Sandmel 2011 メタ分析：「証拠が弱い」</span></div>
+    </div>
+    <div class="debate-card d-warm">
+      <div class="debate-heat">🟡 中温 — 設計原則に関わる</div>
+      <div class="debate-title">アイデンティティ先行か、実践先行か</div>
+      <div class="debate-sides"><span>Whitney 2008：「内なる自己像が変わると実践が変わる」</span><br>vs.<br><span>Locke 2014：「書く行動から後からアイデンティティが生まれる」</span></div>
+    </div>
+    <div class="debate-card d-warm">
+      <div class="debate-heat">🟡 中温 — 実践設計に直結</div>
+      <div class="debate-title">個人的な書きものを学習者と共有すべきか</div>
+      <div class="debate-sides"><span>Cremin & Baker 2010：「真正なモデルとして共有すべき」</span><br>vs.<br><span>Whitney 2009：「個人/専門の境界に緊張・リスクがある」</span></div>
+    </div>
+    <div class="debate-card d-warm">
+      <div class="debate-heat">🟡 中温 — 文化的普遍性の問題</div>
+      <div class="debate-title">NWPモデルは非英語圏でも機能するか</div>
+      <div class="debate-sides"><span>Locke NZ・Martin Finland：「移植可能」</span><br>vs.<br><span>中井 2011 Japan・非Anglophone：「文化的修正が必要・未検証」</span></div>
+    </div>
+    <div class="debate-card d-cool">
+      <div class="debate-heat">🔵 低温 — 理論的新興論点</div>
+      <div class="debate-title">クラフト知識はPDの中心に置かれるべきか</div>
+      <div class="debate-sides"><span>Myhill et al. 2023：「craft knowledgeを独立して開発せよ」</span><br>vs.<br><span>従来路線：「アイデンティティと自信が先決」</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 4. GAPS ═══════════ -->
+<div class="section-divider"></div>
+<div class="section section-pad" id="gaps">
+  <div class="section-label" style="color: #3a3a3a">IV. 未解決の課題 — 分野がまだ答えを持たない問い</div>
+  <div class="section-heading">5つの構造的空白</div>
+  <div class="section-sub">特定の論文が「最も肉薄した」研究であっても、完全には答えられていない本質的ギャップ</div>
+  <div class="gaps-list">
+    <div class="gap-row">
+      <div class="gap-num">G1</div>
+      <div class="gap-content">
+        <div class="gap-title">因果メカニズムのブラックボックス</div>
+        <div class="gap-why">教師の書き手変容がどのような認知的・行動的・関係的プロセスを経て学習者に届くのか、機序が解明されていない</div>
+        <div class="gap-method">→ 必要な手法：複数波縦断研究 + 授業観察 + 学習者データの同時収集</div>
+      </div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-num">G2</div>
+      <div class="gap-content">
+        <div class="gap-title">PD効果の長期持続性</div>
+        <div class="gap-why">3年超の追跡研究が文献中に存在しない。「効果が続いている」という主張はすべて事後的な回顧的自己報告による</div>
+        <div class="gap-method">→ 必要な手法：3年以上の縦断コホート研究、客観的指導行動観察</div>
+      </div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-num">G3</div>
+      <div class="gap-content">
+        <div class="gap-title">多様な学習者への分化した効果</div>
+        <div class="gap-why">教師の変容がすべての学習者に均等に届くとは限らない。苦手な書き手・非英語話者・特別支援が必要な学習者への効果は未検証</div>
+        <div class="gap-method">→ 必要な手法：学習者サブグループ分析を含む実験デザイン</div>
+      </div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-num">G4</div>
+      <div class="gap-content">
+        <div class="gap-title">非Anglophone文脈での妥当性</div>
+        <div class="gap-why">日本・韓国・中東・アフリカ等、英語圏外で独立した教育文化を持つ文脈での知見が事実上存在しない</div>
+        <div class="gap-method">→ 必要な手法：非英語圏での並行研究、文化比較デザイン</div>
+      </div>
+    </div>
+    <div class="gap-row">
+      <div class="gap-num">G5</div>
+      <div class="gap-content">
+        <div class="gap-title">クラフト知識の操作化</div>
+        <div class="gap-why">「クラフト知識が重要」というMyhill et al.（2023）の提言は概念的段階にとどまり、何をどう測り・どう開発するかが未定義</div>
+        <div class="gap-method">→ 必要な手法：クラフト知識の概念化・測定尺度開発・介入研究</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 5. ASSUMPTIONS ═══════════ -->
+<div class="section-divider"></div>
+<div class="section section-pad" id="assumptions">
+  <div class="section-label" style="color: #555555">V. 暗黙の仮定 — 検証されずに機能してきた前提</div>
+  <div class="section-heading">10の構造的前提（危険度順）</div>
+  <div class="section-sub">分野全体が明示せずに依拠してきた仮定。赤いほど、もし間違いなら分野への打撃が大きい。</div>
+  <div class="assumptions-strip">
+    <div class="assum-pill assum-cat"><strong>🔴 致命的</strong>書き手アイデンティティ → 優れた指導 の連鎖</div>
+    <div class="assum-pill assum-cat"><strong>🔴 致命的</strong>アイデンティティ変容 → 実践変容（先行モデル）</div>
+    <div class="assum-pill assum-cat"><strong>🔴 致命的</strong>個人変容 = 最良の介入単位</div>
+    <div class="assum-pill assum-maj"><strong>🟠 重大</strong>自己効力感 ≈ 教授の質</div>
+    <div class="assum-pill assum-maj"><strong>🟠 重大</strong>「書くこと」= 文学的・個人的ジャンル</div>
+    <div class="assum-pill assum-maj"><strong>🟠 重大</strong>書く自信がない教師 = 欠陥がある</div>
+    <div class="assum-pill assum-maj"><strong>🟠 重大</strong>自発的参加者 = 教師全体の代表</div>
+    <div class="assum-pill assum-sig"><strong>🔵 有意</strong>コミュニティは全員に肯定的</div>
+    <div class="assum-pill assum-sig"><strong>🔵 有意</strong>NWP価値観 = 文化的普遍</div>
+    <div class="assum-pill assum-sig"><strong>🔵 有意</strong>書き手発達 = 線形・累積的</div>
+  </div>
+</div>
+
+<!-- ═══════════ 6. TOP 3 ═══════════ -->
+<div class="section-divider"></div>
+<div class="section section-pad" id="top3">
+  <div class="section-label" style="color: #4a4a4a">VI. 初心者が最初に読むべき3選</div>
+  <div class="section-heading">分野への最良の入口——選定理由つき</div>
+  <div class="section-sub">「Teachers as Writers」を初めて学ぶ人が、この分野の地形全体を最短で把握できる3本。順番通りに読むことを推奨する。</div>
+
+  <div class="top3-section">
+
+    <!-- RANK 1 -->
+    <div class="top3-card">
+      <div class="top3-rank-col">
+        <div class="rank-circle rank-gold">1</div>
+        <div class="rank-why">まず読む</div>
+      </div>
+      <div class="top3-content">
+        <div class="top3-meta">Cremin, T. & Oliver, L. (2017)</div>
+        <div class="top3-title">Teachers as writers: a systematic review</div>
+        <div class="top3-claim">
+          教師の書き手アイデンティティ・態度・指導実践に関する1990〜2015年の実証研究を体系的に統合。
+          「教師は書き手としての自信が低く、しかしPD介入が変容の機会を与える」というフィールドの現状認識を提供する。
+        </div>
+        <div class="top3-why-label">なぜこの論文から始めるべきか</div>
+        <div class="top3-reasons">
+          <div class="top3-reason">
+            <h4>地図として機能する</h4>
+            <p>25年分の研究を一覧できる。この論文を読めば、どの研究者が何を主張してきたかの全体像が掴める。</p>
+          </div>
+          <div class="top3-reason">
+            <h4>分野の「通説」を確認できる</h4>
+            <p>この分野が「正しいと思っていること」の集約。その後の批判的読解の基準点になる。</p>
+          </div>
+          <div class="top3-reason">
+            <h4>二次文献として効率的</h4>
+            <p>原典38本を読まなくても、この1本で分野の主要知見・矛盾・ギャップを効率よく把握できる。</p>
+          </div>
+        </div>
+        <div class="top3-badge">
+          <span class="method-tag tag-sr">Systematic Review</span>
+          <span class="method-tag tag-prc">25年・複数研究統合</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RANK 2 -->
+    <div class="top3-card">
+      <div class="top3-rank-col">
+        <div class="rank-circle rank-silver">2</div>
+        <div class="rank-why">次に読む</div>
+      </div>
+      <div class="top3-content">
+        <div class="top3-meta">Whitney, A. E. (2008)</div>
+        <div class="top3-title">Teacher transformation in the National Writing Project</div>
+        <div class="top3-claim">
+          NWPサマーインスティテュートへの参加が、教師のアイデンティティと指導実践をどのように変容させるかを
+          エスノグラフィー的手法で記述。分野の核心概念「teacher transformation」の最も明確な実証的記述の一つ。
+        </div>
+        <div class="top3-why-label">なぜ2番目に読むべきか</div>
+        <div class="top3-reasons">
+          <div class="top3-reason">
+            <h4>理論が「生きている」姿を見せる</h4>
+            <p>アイデンティティ変容という抽象概念が、実際の教師の語りの中でどう現れるかを体験的に理解できる。</p>
+          </div>
+          <div class="top3-reason">
+            <h4>NWPモデルの内側を見せる</h4>
+            <p>分野の実践的基盤であるNWPが何をしているのかを、内側から描く。NWP研究の「標準的な記述」を体感できる。</p>
+          </div>
+          <div class="top3-reason">
+            <h4>批判的読解の練習台になる</h4>
+            <p>典型的な「変容の語り」を読んだ後で、それが選択バイアスや欠如モデルにどう依存しているかを考えられる。</p>
+          </div>
+        </div>
+        <div class="top3-badge">
+          <span class="method-tag tag-eth">Ethnography</span>
+          <span class="method-tag tag-qlt">NWP研究の典型</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RANK 3 -->
+    <div class="top3-card">
+      <div class="top3-rank-col">
+        <div class="rank-circle rank-bronze">3</div>
+        <div class="rank-why">最後に読む</div>
+      </div>
+      <div class="top3-content">
+        <div class="top3-meta">Cremin, T., Myhill, D., Eyres, I., Wilson, A., Oliver, L., & Nash, T. (2020)</div>
+        <div class="top3-title">Teachers as writers: Learning together with others</div>
+        <div class="top3-claim">
+          プロの書き手との協働PD介入をRCT + 質的研究の混合デザインで検証。
+          教師のアイデンティティ変容は確認されたが、学習者の書字スコアに有意差なし。
+          分野全体の前提に対する最も直接的な経験的挑戦。
+        </div>
+        <div class="top3-why-label">なぜ3番目（最後）に読むべきか</div>
+        <div class="top3-reasons">
+          <div class="top3-reason">
+            <h4>「前提への問いかけ」として読める</h4>
+            <p>1と2を読んだ後に読むと、「分野が信じてきたこと」と「実証的に確認されたこと」の落差が明確に見える。</p>
+          </div>
+          <div class="top3-reason">
+            <h4>方法論の最高水準を体感できる</h4>
+            <p>38本中唯一のRCT。質的記述研究と量的実験研究がなぜ異なる結論を出すかを、この1本が実演している。</p>
+          </div>
+          <div class="top3-reason">
+            <h4>次の研究課題が見える</h4>
+            <p>「因果連鎖がどこで断絶しているのか」という問いが開かれた瞬間の論文。博士論文の問いを立てる契機になる。</p>
+          </div>
+        </div>
+        <div class="top3-badge">
+          <span class="method-tag tag-rct">RCT + Mixed Methods</span>
+          <span class="method-tag tag-qlt">分野の転換点</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ 7. FULL OUTLINE ═══════════ -->
+<div class="section-divider"></div>
+<div class="section section-pad" id="outline">
+  <div class="section-label" style="color: #555555">VII. 全体アウトライン</div>
+  <div class="section-heading">分野構造の完全記述</div>
+  <div class="section-sub">上記のすべてを一枚のアウトライン形式に凝縮したリファレンス</div>
+  <div class="outline-box">
+    <h3>Teachers as Writers — Field Structure Outline</h3>
+
+    <div class="ol-block">
+      <div class="ol-l0">I. 中心的主張（Core Claim）</div>
+      <div class="ol-l1">書き手アイデンティティ発達 → 指導実践変容 → 学習者変容 <span class="ol-tag ot-debated">後半未証明</span></div>
+      <div class="ol-l1">起点：Gere 1980 / NWP宣言</div>
+      <div class="ol-l1">最大の現状：Cremin & Oliver 2017 SR が25年の研究を確認</div>
+    </div>
+
+    <div class="ol-block">
+      <div class="ol-l0">II. 4本の理論的・実証的柱（Pillars）</div>
+      <div class="ol-l1">① アイデンティティ理論（Gee・Ivanic）<span class="ol-tag ot-consensus">理論強・実証中</span></div>
+      <div class="ol-l2">書くことは技術でなくアイデンティティ。変容の核心。</div>
+      <div class="ol-l1">② 書くコミュニティ／NWP（Wenger CoP）<span class="ol-tag ot-consensus">理論強・実証中</span></div>
+      <div class="ol-l2">コミュニティでこそ成長は持続する。NWPの実践的基盤。</div>
+      <div class="ol-l1">③ クラフト知識（Myhill et al. 2023）<span class="ol-tag ot-gap">理論中・実証弱</span></div>
+      <div class="ol-l2">craft ≠ pedagogy。最新の理論的フロンティア。</div>
+      <div class="ol-l1">④ プロセス・ライティング（Graves 1983以来）<span class="ol-tag ot-debated">効果量は小〜中</span></div>
+      <div class="ol-l2">書くことは過程。ただし苦手学習者への効果は弱い（Graham & Sandmel 2011）。</div>
+    </div>
+
+    <div class="ol-block">
+      <div class="ol-l0">III. 議論の的（Active Debates）</div>
+      <div class="ol-l1">D1: 教師変容 → 学習者アウトカム（高温）<span class="ol-tag ot-debated">最重要争点</span></div>
+      <div class="ol-l1">D2: プロセス・ライティングと苦手学習者（高温）<span class="ol-tag ot-debated">実証的反証あり</span></div>
+      <div class="ol-l1">D3: アイデンティティ先行 vs. 実践先行（中温）</div>
+      <div class="ol-l1">D4: 個人的書きものの共有（中温）</div>
+      <div class="ol-l1">D5: NWPモデルの文化的普遍性（中温）<span class="ol-tag ot-gap">非英語圏データ希薄</span></div>
+      <div class="ol-l1">D6: クラフト知識 vs. アイデンティティ優先（低温）</div>
+    </div>
+
+    <div class="ol-block">
+      <div class="ol-l0">IV. 未解決課題（Research Gaps）</div>
+      <div class="ol-l1">G1: 因果メカニズムのブラックボックス <span class="ol-tag ot-gap">最優先</span></div>
+      <div class="ol-l1">G2: PD効果の長期持続性（3年超縦断研究：0本）</div>
+      <div class="ol-l1">G3: 多様な学習者への分化した効果</div>
+      <div class="ol-l1">G4: 非Anglophone文脈での妥当性</div>
+      <div class="ol-l1">G5: クラフト知識の測定・操作化</div>
+    </div>
+
+    <div class="ol-block">
+      <div class="ol-l0">V. 暗黙の仮定（Unexamined Assumptions）</div>
+      <div class="ol-l1">A1 書き手→良い教師 の因果 <span class="ol-tag ot-assum">🔴 致命的</span></div>
+      <div class="ol-l1">A2 アイデンティティ先行モデル <span class="ol-tag ot-assum">🔴 致命的</span></div>
+      <div class="ol-l1">A3 個人 = 最良の変化単位 <span class="ol-tag ot-assum">🔴 致命的</span></div>
+      <div class="ol-l1">A4 自己効力感 ≈ 教授の質 <span class="ol-tag ot-assum">🟠 重大</span></div>
+      <div class="ol-l1">A5 書くこと = 文学的ジャンルのみ <span class="ol-tag ot-assum">🟠 重大</span></div>
+      <div class="ol-l1">A6 書き手でない教師 = 欠陥（欠如モデル）<span class="ol-tag ot-assum">🟠 重大</span></div>
+      <div class="ol-l1">A7 自発的参加者 = 全体の代表 <span class="ol-tag ot-assum">🟠 重大</span></div>
+    </div>
+
+    <div class="ol-block">
+      <div class="ol-l0">VI. 分野の知識確実性スペクトル</div>
+      <div class="ol-l1">◉ 確立された事実：教師の低自己効力感 / PD短期効果 / 信念→指導観</div>
+      <div class="ol-l1">△ 広い合意（弱い証拠）：コミュニティ効果 / 変容連鎖</div>
+      <div class="ol-l1">✕ 未証明・争点：変容→学習者効果 / 長期持続 / 非英語圏</div>
+    </div>
+
+    <div class="ol-block">
+      <div class="ol-l0">VII. 初心者のための必読3選（順番通りに）</div>
+      <div class="ol-l1">① Cremin & Oliver 2017 — 25年のSR。分野の地図として読む</div>
+      <div class="ol-l1">② Whitney 2008 — 変容の典型的エスノグラフィー。分野の「語り口」を体感する</div>
+      <div class="ol-l1">③ Cremin et al. 2020 — RCT。分野の前提への最大の経験的挑戦として読む</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CLOSING PORTRAIT ═══════════ -->
+<div class="portrait-final" id="portrait">
+  <div class="portrait-inner">
+    <div class="portrait-label">Field Portrait — 最終的な分野の自画像</div>
+    <div class="portrait-statement">
+      Teachers as Writersは、<em>「教師を書き手にする」</em>という実践的ビジョンに深く根ざした分野である。
+      その信念の厚みと情熱は本物だが、<em>「それが本当に学習者に届くのか」</em>という問いに対して、
+      分野はまだ十分な答えを持っていない。
+      問いを問わなかった40年の後に、<em>何を問うかを問い直す時代</em>が来ている。
+    </div>
+    <div class="portrait-grid">
+      <div class="portrait-item">
+        <h4>分野が最もよく知っていること</h4>
+        <p>教師の<strong>書き手としての自己効力感が低い</strong>こと、そしてPD介入が<strong>短期的にそれを変えられる</strong>こと。この事実は、複数の独立研究・複数の文化で繰り返し確認されている。</p>
+      </div>
+      <div class="portrait-item">
+        <h4>分野が最も問いかけてこなかったこと</h4>
+        <p><strong>「変容した教師の教室が、学習者にとって本当に良い教室になっているのか」</strong>という最終的な問い。アイデンティティ研究に特化することで、この問いから目を背けてきた構造がある。</p>
+      </div>
+      <div class="portrait-item">
+        <h4>次の研究が向かうべき方向</h4>
+        <p>因果メカニズムの解明（G1）・長期縦断研究（G2）・非英語圏研究（G4）・クラフト知識の操作化（G5）のいずれか、あるいはその組み合わせが、<strong>分野の空白を最も埋めうる貢献</strong>になる。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const sections = ['claim','pillars','debates','gaps','assumptions','top3','outline'];
+const navLinks = document.querySelectorAll('nav a');
+function updateNav() {
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 100) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    const href = a.getAttribute('href');
+    if (href === '#' + current) a.classList.add('active');
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+navLinks.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (target) window.scrollTo({ top: target.offsetTop - 58, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>

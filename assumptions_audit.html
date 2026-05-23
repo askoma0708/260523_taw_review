@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗黙の仮定 監査報告 — Teachers as Writers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', 'Hiragino Mincho ProN', serif; background: #ffffff; color: #1a1a1a; line-height: 1.7; }
+
+  /* HERO */
+  .hero {
+    padding: 56px 40px 40px;
+    background: #f0f0f0;
+    border-bottom: 1px solid #e8e8e8;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-eyebrow { font-size: 11px; letter-spacing: .22em; color: #555555; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .hero-eyebrow: :after { content:''; flex: 1; height: 1px; background: #c1c1c1; }
+  .hero-title { font-size: 30px; font-weight: 800; color: #1a1a1a; line-height: 1.25; margin-bottom: 18px; }
+  .hero-title em { color: #555555; font-style: normal; }
+  .hero-body { font-size: 15px; color: #4a4a4a; max-width: 820px; line-height: 1.85; }
+  .hero-stats { margin-top: 28px; display: flex; gap: 20px; flex-wrap: wrap; }
+  .hstat { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 12px 20px; text-align: center; }
+  .hstat .n { font-size: 22px; font-weight: 800; }
+  .hstat .l { font-size: 11px; color: #555555; letter-spacing: .05em; margin-top: 2px; }
+  .hstat.cat { border-color: #bdbdbd; }
+  .hstat.cat .n { color: #4a4a4a; }
+  .hstat.maj { border-color: #bebebe; }
+  .hstat.maj .n { color: #4a4a4a; }
+  .hstat.sig { border-color: #bdbdbd; }
+  .hstat.sig .n { color: #4a4a4a; }
+
+  /* METHODOLOGY NOTE */
+  .method-note {
+    max-width: 1200px; margin: 0 auto; padding: 28px 40px;
+    background: #ffffff; border-bottom: 1px solid #e8e8e8;
+  }
+  .method-note p { font-size: 13px; color: #555555; line-height: 1.75; max-width: 900px; }
+  .method-note strong { color: #4a4a4a; }
+
+  /* ASSUMPTION CARDS */
+  .cards-section { max-width: 1200px; margin: 0 auto; padding: 40px 40px 0; }
+  .section-header { margin-bottom: 24px; }
+  .section-title { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: #555555; margin-bottom: 4px; }
+
+  .assumption-card {
+    background: #ffffff; border: 1px solid #e8e8e8; border-radius: 14px;
+    margin-bottom: 20px; overflow: hidden;
+    transition: border-color .2s;
+  }
+  .assumption-card: hover { border-color: #222222; }
+  .assumption-card.open { border-color: #bdbdbd; }
+
+  .card-header {
+    padding: 22px 24px; cursor: pointer;
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 16px; align-items: start;
+  }
+  .card-number-badge {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; flex-shrink: 0;
+    font-family: monospace;
+  }
+  .badge-cat { background: #ffffff; color: #4a4a4a; }
+  .badge-maj { background: #ffffff; color: #4a4a4a; }
+  .badge-sig { background: #ffffff; color: #4a4a4a; }
+  .badge-mod { background: #ffffff; color: #4a4a4a; }
+
+  .card-main { }
+  .assumption-text { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; line-height: 1.5; }
+  .assumption-paraphrase { font-size: 13px; color: #555555; line-height: 1.65; }
+
+  .severity-tag {
+    flex-shrink: 0; font-size: 11px; padding: 5px 12px; border-radius: 20px;
+    letter-spacing: .08em; font-family: sans-serif; white-space: nowrap; align-self: center;
+  }
+  .sev-cat { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+  .sev-maj { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+  .sev-sig { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+  .sev-mod { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+
+  /* EXPANDED BODY */
+  .card-body { display: none; border-top: 1px solid #e8e8e8; }
+  .card-body.visible { display: block; }
+
+  .body-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .body-left { padding: 22px 24px; border-right: 1px solid #e8e8e8; }
+  .body-right { padding: 22px 24px; }
+
+  .body-section-label { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 10px; font-family: sans-serif; }
+  .label-gray { color: #3a3a3a; }
+  .label-red { color: #3a3a3a; }
+  .label-amber { color: #555555; }
+  .label-blue { color: #555555; }
+
+  .assumption-body-text { font-size: 13px; color: #4a4a4a; line-height: 1.75; }
+
+  .evidence-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .etag {
+    font-size: 11px; padding: 3px 10px; border-radius: 20px; font-family: monospace;
+    background: #ffffff; color: #555555; border: 1px solid #e8e8e8;
+  }
+  .etag.primary { background: #ffffff; color: #4a4a4a; border-color: #e8e8e8; }
+  .etag.none { background: #ffffff; color: #4a4a4a; border-color: #e8e8e8; }
+
+  /* COLLAPSE CONSEQUENCE */
+  .collapse-box {
+    margin: 0; padding: 20px 24px;
+    border-top: 1px solid #e8e8e8;
+    background: #f0f0f0;
+  }
+  .collapse-label { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #3a3a3a; margin-bottom: 10px; font-family: sans-serif; display: flex; align-items: center; gap: 8px; }
+  .collapse-label: :before { content: '⚠'; font-size: 14px; }
+  .collapse-text { font-size: 14px; color: #2a2a2a; line-height: 1.8; max-width: 900px; }
+  .collapse-text .highlight { color: #4a4a4a; font-weight: 600; }
+  .collapse-meter { margin-top: 14px; }
+  .collapse-meter-label { font-size: 11px; color: #555555; margin-bottom: 5px; }
+  .meter-bar { height: 6px; border-radius: 3px; }
+  .meter-cat { background: #f0f0f0; }
+  .meter-maj { background: #f0f0f0; }
+  .meter-sig { background: #f0f0f0; }
+  .meter-mod { background: #f0f0f0; }
+
+  /* TOGGLE HINT */
+  .toggle-hint { font-size: 12px; color: #3a3a3a; text-align: right; margin-top: 6px; font-family: sans-serif; }
+
+  /* SYNTHESIS SECTION */
+  .synthesis { max-width: 1200px; margin: 40px auto 0; padding: 0 40px; }
+  .synth-header { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: #555555; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #e8e8e8; }
+  .synth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+  .synth-card { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 20px 22px; }
+  .synth-card h3 { font-size: 13px; color: #4a4a4a; margin-bottom: 10px; letter-spacing: .05em; }
+  .synth-card p { font-size: 13px; color: #555555; line-height: 1.75; }
+  .synth-card strong { color: #2a2a2a; }
+
+  /* DANGER RANKING */
+  .danger-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; }
+  .danger-header { font-size: 13px; letter-spacing: .15em; text-transform: uppercase; color: #555555; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #e8e8e8; }
+  .danger-row {
+    display: flex; align-items: start; gap: 16px; padding: 16px 0;
+    border-bottom: 1px solid #e8e8e8;
+  }
+  .danger-row: last-child { border-bottom: none; }
+  .danger-rank {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; font-family: monospace;
+  }
+  .rank-1 { background: #ffffff; color: #4a4a4a; }
+  .rank-2 { background: #ffffff; color: #4a4a4a; }
+  .rank-3 { background: #ffffff; color: #4a4a4a; }
+  .rank-4 { background: #ffffff; color: #4a4a4a; }
+  .rank-5 { background: #ffffff; color: #4a4a4a; }
+  .danger-text { font-size: 13px; color: #4a4a4a; line-height: 1.65; }
+  .danger-text strong { color: #2a2a2a; font-size: 14px; display: block; margin-bottom: 3px; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 32px 20px; }
+    .cards-section, .synthesis, .danger-section { padding-left: 20px; padding-right: 20px; }
+    .body-grid { grid-template-columns: 1fr; }
+    .body-left { border-right: none; border-bottom: 1px solid #e8e8e8; }
+    .synth-grid { grid-template-columns: 1fr; }
+    .card-header { grid-template-columns: auto 1fr; }
+    .severity-tag { display: none; }
+    .hero-title { font-size: 22px; }
+  }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    [class*="card"], [class*="row"], [class*="item"], [class*="section"] { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Step ⑦ — Assumption Audit</div>
+  <div class="hero-title">分野が<em>問わなかった</em>こと——<br>暗黙の仮定 監査報告</div>
+  <div class="hero-body">
+    どんな研究分野にも、研究者たちが意識せずに共有している「前提」がある。
+    それは証明されたわけではないが、もし問われたら困るような構造的な仮定だ。
+    以下は、38本の文献が言葉にせずに依拠していた仮定を発掘し、
+    「もし間違っていたら何が起きるか」を検証した監査報告である。
+    赤い仮定ほど、分野の土台に関わる。
+  </div>
+  <div class="hero-stats">
+    <div class="hstat cat"><div class="n">3</div><div class="l">致命的（分野根幹）</div></div>
+    <div class="hstat maj"><div class="n">4</div><div class="l">重大（構造的問題）</div></div>
+    <div class="hstat sig"><div class="n">3</div><div class="l">有意（盲点）</div></div>
+  </div>
+</div>
+
+<div class="method-note">
+  <p><strong>判定基準：</strong>「暗黙の仮定」とは、論文中で明示的に検証・論証されることなく、
+  議論の前提として機能しているものを指す。各仮定について、
+  ①その仮定を採用している文献群、②反証・疑問を呈している文献（あれば）、
+  ③もし仮定が誤りなら分野はどう変わるか、の三点を示す。
+  カードをクリックすると詳細が開く。</p>
+</div>
+
+<div class="cards-section">
+  <div class="section-header">
+    <div class="section-title">🔴 致命的仮定 — 間違えると分野の存在根拠が崩れる</div>
+  </div>
+
+  <!-- A1 -->
+  <div class="assumption-card" id="card-a1">
+    <div class="card-header" onclick="toggle('a1')">
+      <div class="card-number-badge badge-cat">A1</div>
+      <div class="card-main">
+        <div class="assumption-text">「教師が書き手になれば、より良い書くことの教師になる」</div>
+        <div class="assumption-paraphrase">書き手アイデンティティの発達→教授実践の向上、という因果連鎖を、ほぼ全文献が所与として扱っている</div>
+      </div>
+      <div class="severity-tag sev-cat">🔴 致命的</div>
+    </div>
+    <div class="card-body" id="body-a1">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            Gere（1980）以来のNWP思想の根幹。「教師が書き手になること」を
+            研究するという行為自体が、この仮定を前提にしている。
+            Cremin & Oliver（2017）のシステマティックレビューは「多くの文献が
+            書き手アイデンティティと指導力を直接結びつけている」と確認している。
+            Watts（2009）、Lester et al.（2025）、Locke（2014）等はこの連鎖を
+            明示的に主張しているが、機序（メカニズム）の説明はほぼない。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Gere 1980</span>
+            <span class="etag primary">Watts 2009</span>
+            <span class="etag primary">Cremin & Oliver 2017</span>
+            <span class="etag primary">Locke 2014</span>
+            <span class="etag primary">Lester et al. 2025</span>
+          </div>
+          <div style="margin-top: 14px;">
+            <div class="body-section-label label-blue">反証・疑問を呈した文献</div>
+            <div class="assumption-body-text">
+              Cremin et al.（2020）のRCTが最も直接的な問題提起。
+              教師の書き手アイデンティティ変容が確認されたにもかかわらず、
+              学習者スコアに有意差なし。因果連鎖の断絶を示唆している。
+            </div>
+            <div class="evidence-tags">
+              <span class="etag none">Cremin et al. 2020（RCT — 連鎖の断絶）</span>
+            </div>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ「仮定」のままになっているか</div>
+          <div class="assumption-body-text">
+            この連鎖を証明するには、教師の変容→具体的な指導行動の変化→
+            学習者の書く行動の変化→アウトカムの変化、という複数ステップを
+            縦断的に追跡する必要がある。そのような研究は38本中、完成していない。
+            質的研究は「変化の記述」をもって「連鎖の存在」と見なしてきたが、
+            これは論理的に別の主張である。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          <span class="highlight">分野の存在根拠が消える。</span>
+          教師が書き手になることは、個人の充実としては意味があるかもしれないが、
+          「だから教育的に価値がある」という主張の根拠が失われる。
+          40年分のPD投資は「書けるようになった教師を作ったが、書ける学習者は作らなかった」
+          という結論になりうる。分野は「教師の書き手発達」の研究から、
+          「なぜ教師の発達が学習者に届かないのか」の研究に完全に軸足を移さなければならない。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-cat" style="width: 95%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A2 -->
+  <div class="assumption-card" id="card-a2">
+    <div class="card-header" onclick="toggle('a2')">
+      <div class="card-number-badge badge-cat">A2</div>
+      <div class="card-main">
+        <div class="assumption-text">「アイデンティティが変われば、実践が変わる」（アイデンティティ先行モデル）</div>
+        <div class="assumption-paraphrase">内面の自己概念の変容が、外的な教授行動を自動的に変えるという心理学的仮定</div>
+      </div>
+      <div class="severity-tag sev-cat">🔴 致命的</div>
+    </div>
+    <div class="card-body" id="body-a2">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            Whitney（2008）、Assemakis et al.（2026）、Rubin & Land（2024）は
+            「アイデンティティ変容が先にあり、実践変容が後から来る」という時系列を
+            前提にしている。多くのPDプログラムが「書き手アイデンティティの形成」に
+            最初に集中するのも、この前提に基づく。Rothschild（2023）が
+            「writerly identityへの応答が重要だ」と主張するのも同じ。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Whitney 2008</span>
+            <span class="etag primary">Assemakis et al. 2026</span>
+            <span class="etag primary">Rubin & Land 2024</span>
+            <span class="etag primary">Rothschild 2023</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ「仮定」のままになっているか</div>
+          <div class="assumption-body-text">
+            アイデンティティと実践のどちらが先に変わるかを特定するには、
+            両者を同時並行で高頻度に測定する縦断研究が必要。
+            行動主義的観点では「実践が先でアイデンティティは後付け」という
+            逆の仮定も同等に成立しうる。この問いに答えた研究は38本中ない。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          アイデンティティ変容を目標にしたPDプログラムの設計が根本から見直される。
+          <span class="highlight">「書くことをまず経験させる」のではなく、
+          「書くことを教えさせながら実践の中でアイデンティティが育つ」
+          という設計にシフトが必要になる。</span>
+          現在のNWP型「先に書く・後で教える」というモデルは、
+          「先に教える・実践から学ぶ」という逆の設計に取って代わられるかもしれない。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-cat" style="width: 85%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A3 -->
+  <div class="assumption-card" id="card-a3">
+    <div class="card-header" onclick="toggle('a3')">
+      <div class="card-number-badge badge-cat">A3</div>
+      <div class="card-main">
+        <div class="assumption-text">「個人を変えることが、教室を変える最良の手段である」</div>
+        <div class="assumption-paraphrase">変化の単位を「個々の教師」に置くことが最も効果的なレバーであるという政策的仮定</div>
+      </div>
+      <div class="severity-tag sev-cat">🔴 致命的</div>
+    </div>
+    <div class="card-body" id="body-a3">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            38本中36本が「個人の教師」を研究・介入の単位としている。
+            学校文化・カリキュラム構造・評価制度・政策環境を
+            研究変数として扱った文献は事実上存在しない。
+            Smith & Wrigley（2012, 2016）は「教師の書くグループ」を
+            単位とするが、それでも組織・制度は所与の条件として扱われている。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">38本中36本（個人を単位）</span>
+            <span class="etag none">制度・政策を変数にした研究：0本</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ「仮定」のままになっているか</div>
+          <div class="assumption-body-text">
+            個人研究は倫理的に実施しやすく、予算も抑えられる。
+            制度変革の研究は介入規模・時間軸・変数制御が難しい。
+            しかし、これは研究の「やりやすさ」が生んだ盲点である。
+            個人をいくら変えても、標準化テストの圧力・時間割・
+            管理職の態度が変わらなければ実践は変えられないという
+            構造的現実は、分野全体で扱われていない。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          <span class="highlight">40年分のPD投資は「排水溝に注ぐ水」だった可能性がある。</span>
+          個人の教師がどれほど変容しても、テスト偏重の教育制度・
+          書く時間を奪うカリキュラム設計・管理職の無理解が変わらなければ、
+          変容した教師は孤立したまま消耗する。
+          分野は「個人PD研究」から「組織変革研究」「政策研究」へ
+          重心を移す必要があり、現在の文献群の大半は
+          「最も効かない介入レベル」を研究していたことになる。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-cat" style="width: 90%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAJOR -->
+  <div class="section-header" style="margin-top: 40px;">
+    <div class="section-title">🟠 重大仮定 — 間違えると研究の射程と解釈が根本から変わる</div>
+  </div>
+
+  <!-- A4 -->
+  <div class="assumption-card" id="card-a4">
+    <div class="card-header" onclick="toggle('a4')">
+      <div class="card-number-badge badge-maj">A4</div>
+      <div class="card-main">
+        <div class="assumption-text">「自己効力感（自信）の向上は、教授の質の向上と同義である」</div>
+        <div class="assumption-paraphrase">書くことへの自信がつくこと＝より良く書くことを教えられること、と暗黙的に同一視されている</div>
+      </div>
+      <div class="severity-tag sev-maj">🟠 重大</div>
+    </div>
+    <div class="card-body" id="body-a4">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            Dix & Cawkwell（2011）、Gardner（2014）、Athans（2022）、
+            Pritchard & Marshall（1994）等、多くの研究が「自己効力感の向上」を
+            最終アウトカムとして報告し、「指導の質の向上」への代理変数として
+            扱っている。調査票で「書くことに自信が持てるようになった」と
+            回答した教師が増えた→「プログラムは成功した」という論理構造。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Gardner 2014</span>
+            <span class="etag primary">Dix & Cawkwell 2011</span>
+            <span class="etag primary">Athans 2022</span>
+            <span class="ev-tag gray">Pritchard & Marshall 1994</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ問題か</div>
+          <div class="assumption-body-text">
+            自己効力感と実際のパフォーマンスは、心理学の知見では必ずしも
+            相関しない（Dunning-Kruger効果の逆も起きうる）。
+            自信のある教師が不適切な方法で書くことを教え続ける可能性や、
+            逆に自信はないが効果的に教える教師の存在は、
+            分野のどの論文でも検討されていない。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          分野が主要アウトカムとして使ってきた測定指標が、
+          <span class="highlight">「測りやすいが意味のないもの」だったことになる。</span>
+          「教師の自信が上がった」という報告は数十件あるが、
+          「教師の実際の指導行動が改善した」という直接観察は極めて少ない。
+          自己報告による態度変容の研究は、すべて解釈の見直しを迫られる。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-maj" style="width: 75%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A5 -->
+  <div class="assumption-card" id="card-a5">
+    <div class="card-header" onclick="toggle('a5')">
+      <div class="card-number-badge badge-maj">A5</div>
+      <div class="card-main">
+        <div class="assumption-text">「書くこと」とはもっぱら個人的・文学的・ナラティブなジャンルを意味する</div>
+        <div class="assumption-paraphrase">分野が想定する「書くこと」は、論証文・科学的レポート・実務文書・デジタルテキストをほぼ含んでいない</div>
+      </div>
+      <div class="severity-tag sev-maj">🟠 重大</div>
+    </div>
+    <div class="card-body" id="body-a5">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            Spiro（2007）、Cremin（2006）は詩・創作を中心に置く。
+            NWP型研究（Whitney 2008、2009、Alford & Early 2017）は
+            個人的ナラティブを書くことをPDの核心とする。
+            Yeo（2007）はnew literaciesに触れるが例外的。
+            38本中、論証文・説明文・学術的ライティングを
+            主要ジャンルとして扱った研究はほぼ存在しない。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Spiro 2007（詩中心）</span>
+            <span class="etag primary">Cremin 2006（創作中心）</span>
+            <span class="etag none">説明文・論証文中心の研究：1本未満</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ問題か</div>
+          <div class="assumption-body-text">
+            現実の学校教育において、学習者に求められる書くことの大半は
+            教科学習での説明・記録・論述である。
+            個人的な物語を書くことに自信を持った教師が、
+            理科のレポートや数学の記述問題の指導もできるかは
+            まったく別の問いである。研究が文学的ジャンルに偏ることで、
+            「書くことの教育」全体を代表しているかのような幻想が生じている。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          Teachers as Writersの研究知見の適用範囲は、
+          <span class="highlight">「英語・国語の創作的ライティング教師」に大幅に限定される。</span>
+          数学・理科・社会などの教科における書くことへの応用は、
+          現在の研究からはほぼ何も言えない。
+          また、デジタル・マルチモーダルな書きものを含む「新しい書くこと」への
+          示唆も極めて限定的になる。分野の主張の射程が、
+          宣言しているよりはるかに狭いことが明らかになる。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-maj" style="width: 70%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A6 -->
+  <div class="assumption-card" id="card-a6">
+    <div class="card-header" onclick="toggle('a6')">
+      <div class="card-number-badge badge-maj">A6</div>
+      <div class="card-main">
+        <div class="assumption-text">「書くことを好まない教師は、書くことを正しく教えられない」（欠如モデル）</div>
+        <div class="assumption-paraphrase">教師の書くことへの態度が否定的であることを「問題」として位置づけ、修正すべき欠如と見なす構造的前提</div>
+      </div>
+      <div class="severity-tag sev-maj">🟠 重大</div>
+    </div>
+    <div class="card-body" id="body-a6">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            Cremin & Oliver（2017）の「教師の書く自信は低い」という
+            システマティックレビューの知見は、分野全体の出発点として引用される。
+            しかし「低い自信＝修正すべき欠陥」という価値判断は、
+            論文内では所与として扱われ、根拠が示されることはない。
+            Norman & Spencer（2005）、Gardner（2014）も同様に
+            「自信がない＝問題」という枠組みを採用している。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Cremin & Oliver 2017</span>
+            <span class="etag primary">Norman & Spencer 2005</span>
+            <span class="etag primary">Gardner 2014</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ問題か</div>
+          <div class="assumption-body-text">
+            書くことに強い思い入れのない教師が、効果的な書くことの
+            指導を行っている可能性は検討されていない。
+            また「欠如モデル」は、教師を自律的な専門家ではなく
+            「満たされるべき容器」として扱うため、
+            教師の主体性とエージェンシーを構造的に損なう。
+            PDへの参加動機・抵抗感についても、
+            このフレームでは問うことができない。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          「書くことが好きでない教師でも効果的に書くことを教えられる」ことが示されれば、
+          <span class="highlight">分野が前提とする問題（教師の書き手アイデンティティの欠如）は
+          そもそも問題でなかった</span>ことになる。
+          研究の前提が教師に対する不必要な負荷を課し、
+          既存のリソースと強みを無視してきた可能性が浮上する。
+          「教師のwell-being」の観点から、分野への윤리的批判が生まれうる。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-maj" style="width: 65%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A7 -->
+  <div class="assumption-card" id="card-a7">
+    <div class="card-header" onclick="toggle('a7')">
+      <div class="card-number-badge badge-maj">A7</div>
+      <div class="card-main">
+        <div class="assumption-text">「PD研究のサンプル（自発的参加者）は、教師全体を代表している」</div>
+        <div class="assumption-paraphrase">ライティングPDに自発的に参加した教師のデータで、参加していない大多数の教師についても一般化できるという前提</div>
+      </div>
+      <div class="severity-tag sev-maj">🟠 重大</div>
+    </div>
+    <div class="card-body" id="body-a7">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            NWP研究群（Whitney 2008, Alford & Early 2017, Athans 2022等）は、
+            すべてNWPサマーインスティテュートに「自発的に申し込んだ」教師を
+            対象にしている。同様に、ライティンググループの研究（Smith & Wrigley 2012,
+            Martin et al. 2021）も参加者を研究対象とする。
+            この選択バイアスを明示的に限界として議論した論文は極めて少ない。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Whitney 2008</span>
+            <span class="etag primary">Athans 2022</span>
+            <span class="etag primary">Smith & Wrigley 2012</span>
+            <span class="etag none">選択バイアスを論じた研究：2本未満</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ問題か</div>
+          <div class="assumption-body-text">
+            ライティングPDに積極的に参加する教師は、すでに書くことへの
+            関心・開放性・時間的余裕・制度的支援を持っている可能性が高い。
+            最も支援を必要とする教師（書くことへの抵抗が強い、多忙、
+            組織文化が否定的）は研究サンプルにほぼ含まれていない。
+            分野が「効果がある」と主張するのは、もともと効果が出やすい
+            教師についてのみである可能性が高い。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          分野の知見はすべて「書くことが好きで、参加意欲のある教師」に限定される。
+          <span class="highlight">政策として全教師に展開しようとした瞬間に、
+          研究サンプル外の現実に直面し、効果が消失または逆転する可能性がある。</span>
+          分野の研究知見の外部妥当性（ecological validity）は、
+          現在想定されているよりはるかに低いかもしれない。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-maj" style="width: 72%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNIFICANT -->
+  <div class="section-header" style="margin-top: 40px;">
+    <div class="section-title">🔵 有意な仮定 — 間違えると重要な盲点が露わになる</div>
+  </div>
+
+  <!-- A8 -->
+  <div class="assumption-card" id="card-a8">
+    <div class="card-header" onclick="toggle('a8')">
+      <div class="card-number-badge badge-sig">A8</div>
+      <div class="card-main">
+        <div class="assumption-text">「書き手のコミュニティはすべての参加者に肯定的に機能する」</div>
+        <div class="assumption-paraphrase">ライティンググループ・コミュニティ・オブ・プラクティスは、参加者全員を均等に恩恵させるという前提</div>
+      </div>
+      <div class="severity-tag sev-sig">🔵 有意</div>
+    </div>
+    <div class="card-body" id="body-a8">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            Smith & Wrigley（2012, 2016）、Dix & Cawkwell（2011）、
+            Martin et al.（2021, 2022）はいずれも、書くコミュニティを
+            「変容の場」として描く。コミュニティ内の権力関係・
+            排除・同調圧力・ハラスメントを分析した文献は存在しない。
+            Wenger（CoP理論）の枠組みを無批判に適用する傾向がある。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Smith & Wrigley 2012/16</span>
+            <span class="etag primary">Dix & Cawkwell 2011</span>
+            <span class="etag none">コミュニティの負の効果を論じた研究：0本</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ問題か</div>
+          <div class="assumption-body-text">
+            書くことは個人的・感情的に脆弱な行為であり、
+            コミュニティの中での批評や共有には心理的リスクがある。
+            声の大きな参加者が場を支配する、特定の書くスタイルが
+            規範化される、マイノリティの声が抑圧される——
+            こうした可能性は分野でほぼ無視されている。
+            「コミュニティ参加が有害だった」という経験は
+            研究報告の俎上にのりにくい（出版バイアス）。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          <span class="highlight">コミュニティへの参加が一部の教師の書くことへの恐れを
+          強化し、自己効力感を損なっている</span>可能性が出てくる。
+          「書くグループを作ればよい」という政策的処方箋は、
+          グループのデザイン・ファシリテーション・安全性の確保なしには
+          逆効果になりうる。現在の「コミュニティ推奨」の文献群は、
+          条件付きの推奨に修正を迫られる。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-sig" style="width: 55%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A9 -->
+  <div class="assumption-card" id="card-a9">
+    <div class="card-header" onclick="toggle('a9')">
+      <div class="card-number-badge badge-sig">A9</div>
+      <div class="card-main">
+        <div class="assumption-text">「NWPモデルの価値観（個人の声・真正性・表現の自由）は文化的に普遍だ」</div>
+        <div class="assumption-paraphrase">1970年代アメリカの進歩主義教育思想を根に持つNWPの哲学が、すべての文化・教育制度に適用可能だという暗黙の主張</div>
+      </div>
+      <div class="severity-tag sev-sig">🔵 有意</div>
+    </div>
+    <div class="card-body" id="body-a9">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            Wood & Lieberman（2000）から始まる「NWP as best practice」の
+            言説は、その後の研究群に組み込まれている。
+            ニュージーランド版（Locke et al. 2011）・フィンランド版
+            （Martin et al. 2021/22）での適用は、文化的修正を最小限にして行われ、
+            成功として報告されている。
+            日本（中井 2011）での応用可能性は、比較検討なしに「自明」とされている。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Wood & Lieberman 2000</span>
+            <span class="etag primary">Locke et al. 2011</span>
+            <span class="etag primary">Martin et al. 2021/22</span>
+            <span class="etag none">批判的文化比較：1本以下</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ問題か</div>
+          <div class="assumption-body-text">
+            「個人の声を表現する」「真正の書きものを共有する」という価値は、
+            集団主義的文化・権威主義的教育制度・
+            パブリック・スピーキングに高い社会的リスクがある文化では、
+            異なる意味を持つ。東アジア・アフリカ・中東の教育文化での
+            適用可能性は未検証のまま、「当然適用できる」として扱われている。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          Teachers as Writers研究の知見の適用範囲は、
+          <span class="highlight">英語圏・個人主義文化圏・プログレッシブ教育が受容される教育環境
+          に限定される</span>ことになる。日本語教育・中国語教育等への応用は、
+          現在の研究群からは正当化できない。「文化に特定された研究」として
+          再位置付けが必要になる。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-sig" style="width: 50%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A10 -->
+  <div class="assumption-card" id="card-a10">
+    <div class="card-header" onclick="toggle('a10')">
+      <div class="card-number-badge badge-sig">A10</div>
+      <div class="card-main">
+        <div class="assumption-text">「教師の書き手発達は、線形・累積的な成長プロセスである」</div>
+        <div class="assumption-paraphrase">書き手アイデンティティは発展の方向に変化し、後退・揺り戻し・変容の多様なパターンは例外として扱われる</div>
+      </div>
+      <div class="severity-tag sev-sig">🔵 有意</div>
+    </div>
+    <div class="card-body" id="body-a10">
+      <div class="body-grid">
+        <div class="body-left">
+          <div class="body-section-label label-gray">この仮定を採用している証拠</div>
+          <div class="assumption-body-text">
+            ほぼすべての縦断的・プロセス記述研究が、
+            「参加前→参加後」の変化を「成長」として記述する。
+            後退・迷い・PD後の燃え尽きは報告されない
+            （または報告されても「一時的な困難」として位置づけられる）。
+            Cremin（2006）は「不確実性・不快感」に触れるが、
+            それでも最終的に「成長」の文脈で解釈される。
+          </div>
+          <div class="evidence-tags">
+            <span class="etag primary">Cremin 2006</span>
+            <span class="etag none">後退・揺り戻しを主テーマにした研究：0本</span>
+          </div>
+        </div>
+        <div class="body-right">
+          <div class="body-section-label label-gray">なぜ問題か</div>
+          <div class="assumption-body-text">
+            PDへの参加後に書くことへの関心が下がった、
+            自信が一時上がったが学校に戻ったら消えた、
+            ライティングコミュニティでの経験が否定的だった——
+            こうした経験は体系的に収集されていない。
+            「成功例の記述」に偏る出版バイアスと相まって、
+            分野全体が過度に楽観的な成長モデルを採用している可能性がある。
+          </div>
+        </div>
+      </div>
+      <div class="collapse-box">
+        <div class="collapse-label">もしこの仮定が間違っていたら</div>
+        <div class="collapse-text">
+          書き手アイデンティティの発達が<span class="highlight">非線形・螺旋的・
+          文脈依存的であるなら</span>、現在の「介入→成長」という
+          単純なモデルは修正が必要になる。
+          後退や揺り戻しを管理・活用するための知識が分野に欠如していることが明らかになり、
+          より複雑な発達モデルと長期支援の設計が求められる。
+        </div>
+        <div class="collapse-meter">
+          <div class="collapse-meter-label">分野への打撃度</div>
+          <div class="meter-bar meter-sig" style="width: 45%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SYNTHESIS -->
+<div class="synthesis" style="padding-top: 40px;">
+  <div class="synth-header">総合的含意 — この「仮定の集積」が意味すること</div>
+  <div class="synth-grid">
+    <div class="synth-card">
+      <h3>分野の「信仰告白」構造</h3>
+      <p>Teachers as Writers研究の大部分は、厳密には研究ではなく
+        <strong>「特定の信念体系の精緻化」</strong>として機能している。
+        Gere（1980）の宣言を起点に、その前提を所与とした記述的研究が積み上がっており、
+        前提そのものを問う研究は40年間ほぼ現れていない。</p>
+    </div>
+    <div class="synth-card">
+      <h3>方法論的合理性vs.認識論的問い</h3>
+      <p>各研究が採用した方法論（質的・エスノグラフィー等）は、
+        「アイデンティティ変容の記述」には適しているが、
+        <strong>「変容が効果を持つかどうか」という因果問いには答えられない。</strong>
+        方法論が問いを選んでいる（問いが方法論を選んでいない）構造がある。</p>
+    </div>
+    <div class="synth-card">
+      <h3>誰の利益のための研究か</h3>
+      <p>研究参加者（書くことが好きな教師・NWP受益者）の視点から見れば
+        分野の知見は肯定的である。しかし<strong>「最も支援が必要な教師」「学習者」
+        という視点から見ると、エビデンスはほぼ空白</strong>のままである。</p>
+    </div>
+    <div class="synth-card">
+      <h3>博士論文への示唆</h3>
+      <p>これらの仮定のうち一つでも明示的に問い直す研究は、
+        <strong>分野への実質的な貢献</strong>になる。
+        特にA1（identity→practice）、A3（個人変容）、A7（自発的参加者バイアス）の
+        検証は、現在最も求められている研究方向である。</p>
+    </div>
+  </div>
+</div>
+
+<!-- DANGER RANKING -->
+<div class="danger-section">
+  <div class="danger-header">「最も危険な仮定」ランキング — もし崩れたとき分野が最も揺らぐもの</div>
+  <div class="danger-row">
+    <div class="danger-rank rank-1">1</div>
+    <div class="danger-text">
+      <strong>A1「書き手になれば、より良い書くことの教師になる」</strong>
+      分野の存在根拠そのものへの直撃。Cremin et al.（2020）RCTがすでに問いかけを始めている、最も「爆発力のある」仮定。
+    </div>
+  </div>
+  <div class="danger-row">
+    <div class="danger-rank rank-2">2</div>
+    <div class="danger-text">
+      <strong>A3「個人を変えることが、教室を変える最良の手段」</strong>
+      もし制度・政策が変化の真のレバーなら、分野の研究設計を根本から変える必要がある。
+    </div>
+  </div>
+  <div class="danger-row">
+    <div class="danger-rank rank-3">3</div>
+    <div class="danger-text">
+      <strong>A7「PD参加者は教師全体を代表している」</strong>
+      選択バイアスの問題。「効果がある」という主張全体の外部妥当性を根底から揺さぶる。
+    </div>
+  </div>
+  <div class="danger-row">
+    <div class="danger-rank rank-4">4</div>
+    <div class="danger-text">
+      <strong>A4「自己効力感の向上＝教授の質の向上」</strong>
+      分野が主要アウトカムとして使ってきた測定指標が「代理変数に過ぎない」ことが明らかになる。
+    </div>
+  </div>
+  <div class="danger-row">
+    <div class="danger-rank rank-5">5</div>
+    <div class="danger-text">
+      <strong>A2「アイデンティティが変われば、実践が変わる」</strong>
+      PDプログラムの設計思想（先にアイデンティティ、後で実践）を根本から見直させる。
+    </div>
+  </div>
+  <div style="height: 48px"></div>
+</div>
+
+<script>
+function toggle(id) {
+  const body = document.getElementById('body-' + id);
+  const card = document.getElementById('card-' + id);
+  const isOpen = body.classList.contains('visible');
+  // close all
+  document.querySelectorAll('.card-body').forEach(b => b.classList.remove('visible'));
+  document.querySelectorAll('.assumption-card').forEach(c => c.classList.remove('open'));
+  // open if was closed
+  if (!isOpen) {
+    body.classList.add('visible');
+    card.classList.add('open');
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+</script>
+</body>
+</html>

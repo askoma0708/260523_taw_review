@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>先行研究レビュー — Teachers as Writers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia','Hiragino Mincho ProN',serif; background: #ffffff; color: #1a1a1a; line-height: 1.7; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: #ffffff;  border-bottom: 1px solid #e8e8e8; display: flex; gap: 0; overflow-x: auto; }
+  nav a { padding: 12px 20px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #3a3a3a; white-space: nowrap; border-bottom: 2px solid transparent; transition: all .2s; }
+  nav a: hover, nav a.active { color:#111; border-bottom-color: #d8d8d8; }
+
+  .hero { padding: 60px 40px 40px; background: #f0f0f0; border-bottom: 1px solid #e8e8e8; max-width: 1000px; margin: 0 auto; }
+  .hero-label { font-size: 11px; letter-spacing: .2em; color: #555555; text-transform: uppercase; margin-bottom: 12px; }
+  .hero-title { font-size: 28px; font-weight: 700; color: #1a1a1a; line-height: 1.3; margin-bottom: 16px; }
+  .hero-title span { color: #555555; }
+  .hero-sub { font-size: 14px; color: #3a3a3a; max-width: 700px; line-height: 1.8; }
+  .hero-note { margin-top: 18px; background: #ffffff; border: 1px solid #e8e8e8; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #555555; line-height: 1.7; }
+
+  /* PROSE LAYOUT */
+  .review-wrap { max-width: 860px; margin: 0 auto; padding: 60px 40px; }
+
+  .review-section { margin-bottom: 60px; }
+  .review-section-label { font-size: 11px; letter-spacing: .25em; color: #555555; text-transform: uppercase; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #e8e8e8; }
+  .review-heading { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; line-height: 1.4; }
+  .review-body p { font-size: 15px; color: #1a1a1a; line-height: 2.0; margin-bottom: 20px; text-indent: 1em; }
+  .review-body p: first-child { text-indent:0; }
+
+  .cite { font-style: normal; color: #555555; font-size: 14px; }
+
+  .cluster-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+  .cluster-a { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .cluster-b { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .cluster-c { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .cluster-d { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+
+  .key-quote { margin: 28px 0; padding: 20px 28px; border-left: 3px solid #d8d8d8; background: #ffffff; border-radius: 0 8px 8px 0; }
+  .key-quote p { font-size: 15px; color: #3a3a3a; font-style: italic; line-height: 1.85; text-indent: 0 !important; }
+  .key-quote cite { display: block; margin-top: 10px; font-size: 12px; font-family: monospace; color: #555555; font-style: normal; }
+
+  .transition-box { background: #ffffff; border-radius: 12px; padding: 24px 28px; margin: 36px 0; border: 1px solid #e8e8e8; }
+  .transition-box h3 { font-size: 14px; color: #3a3a3a; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
+  .transition-box p { font-size: 14px; color: #1a1a1a; line-height: 1.8; text-indent: 0 !important; }
+
+  .close-section { background: #f0f0f0; border: 1px solid #bdbdbd; border-radius: 16px; padding: 40px 48px; margin-top: 48px; }
+  .close-section h3 { font-size: 16px; color: #555555; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 20px; }
+  .close-section p { font-size: 15px; color: #1a1a1a; line-height: 2.0; margin-bottom: 16px; text-indent: 0; }
+
+  /* SIDEBAR / TOC */
+  .toc { background: #ffffff; border-radius: 12px; padding: 20px 22px; margin-bottom: 40px; border: 1px solid #e8e8e8; }
+  .toc h3 { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #3a3a3a; margin-bottom: 14px; }
+  .toc ol { padding-left: 18px; }
+  .toc li { font-size: 13px; color: #3a3a3a; margin-bottom: 6px; line-height: 1.5; }
+  .toc li a { color: #555555; text-decoration: none; }
+  .toc li a: hover { color:#111; }
+
+  .divider { height: 1px; background: #fafafa; max-width: 860px; margin: 0 auto; }
+
+  @media (max-width: 768px) {
+    .hero, .review-wrap { padding-left: 20px; padding-right: 20px; }
+    .close-section { padding: 24px; }
+  }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A4; margin: 18mm 20mm; }
+    nav { position: static !important;  break-after: avoid; }
+    .review-section, .key-quote, .transition-box, .close-section { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .review-heading, .review-section-label { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+    .hero-note { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#opening" class="active">開題</a>
+  <a href="#cluster-a">クラスターA：アイデンティティ</a>
+  <a href="#cluster-b">クラスターB：コミュニティ</a>
+  <a href="#cluster-c">クラスターC：エビデンス</a>
+  <a href="#cluster-d">クラスターD：新展開</a>
+  <a href="#transition">未解決の問い</a>
+  <a href="#close">締め</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Step ⑦ — Literature Review</div>
+  <div class="hero-title">先行研究レビュー<br><span>Teachers as Writers</span></div>
+  <div class="hero-sub">
+    38本・46年間（1980–2026）の研究を4つのテーマ別クラスターに整理した先行研究レビュー。
+    時系列ではなくテーマ別に構成し、未解決の問いと自分の研究の必要性で締める。
+    学術的文体。箇条書きなし。
+  </div>
+  <div class="hero-note">
+    📄 このHTMLはそのままChromeの「印刷→PDFに保存」でA4縦向きのレビュー文書として出力できます。背景のグラフィックをONにしてください。
+  </div>
+</div>
+
+<div class="review-wrap">
+
+  <div class="toc">
+    <h3>目次</h3>
+    <ol>
+      <li><a href="#opening">開題——書くことの教授という問題</a></li>
+      <li><a href="#cluster-a">クラスターA：書き手としての教師アイデンティティ</a></li>
+      <li><a href="#cluster-b">クラスターB：書くコミュニティと専門的発達</a></li>
+      <li><a href="#cluster-c">クラスターC：プロセスとアウトカムの実証研究</a></li>
+      <li><a href="#cluster-d">クラスターD：クラフト知識と批判的再検討</a></li>
+      <li><a href="#transition">移行——未解決のまま残っていること</a></li>
+      <li><a href="#close">締め——なぜいまここに研究が必要か</a></li>
+    </ol>
+  </div>
+
+  <!-- OPENING -->
+  <div id="opening" class="review-section">
+    <div class="review-section-label">Opening — Problem Statement</div>
+    <div class="review-heading">書くことの教授という問題——なぜ教師自身が書くことが問われるのか</div>
+    <div class="review-body">
+      <p>
+        書くことを教えるためには、書くことを知らなければならない。この一見自明な命題が、
+        英語圏の作文教育研究において体系的に問われるようになったのは、1980年代のプロセス・ライティング運動以降のことである。
+        Anne Gere が National Writing Project（NWP）の文脈で「教師が書き手でなければ書くことを教えることはできない」と宣言した 1980 年を起点として
+        <span class="cite">（Gere, 1980）</span>、Teachers as Writers 研究は独自の問いを展開してきた。
+        それは教師の書き手としての経験・アイデンティティ・専門性の発達を通じて、書くことの指導実践はいかに変容しうるのか、
+        という問いである。
+      </p>
+      <p>
+        この問いが40年以上にわたって継続して研究され続けてきたことには、理由がある。
+        書くことの指導が教育実践のなかで特異に困難な位置を占めているからだ。
+        多くの教師は自身が学習者だった時代に「書くことへのネガティブな経験」を蓄積しており
+        <span class="cite">（Norman &amp; Spencer, 2005; Gardner, 2014）</span>、
+        それが現在の指導観や書くことへの態度に影響を与え続けていることが繰り返し確認されている
+        <span class="cite">（Cremin &amp; Oliver, 2017）</span>。
+        Cremin と Oliver による 1990〜2015 年の系統的レビューは、
+        「教師は一般に書き手としての自己効力感が低く、書くことへのアンビバレントな感情を持っている」という
+        フィールドの基本的知見を確認した <span class="cite">（Cremin &amp; Oliver, 2017, p.270）</span>。
+        しかし同時に、この系統的レビューは「専門的発達（PD）介入が教師の態度・アイデンティティを変容させる機会を与える」
+        という証拠も確認した。この知見の蓄積と限界が、現在の研究を方向づけている。
+      </p>
+      <p>
+        本レビューは、Teachers as Writers 研究における 38 本の文献を 4 つのテーマ別クラスターに整理することで、
+        この分野が何を知っており、何を議論し、何を未解決のままにしているかを明示する。
+        時系列的な整理ではなく、問いの構造に沿った整理を試みる。
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CLUSTER A -->
+  <div id="cluster-a" class="review-section" style="padding-top: 48px;">
+    <span class="cluster-label cluster-a">Cluster A — Identity</span>
+    <div class="review-section-label">Thematic Cluster A — Writer Identity</div>
+    <div class="review-heading">書き手としての教師アイデンティティ——変容の核心にあるもの</div>
+    <div class="review-body">
+      <p>
+        Teachers as Writers 研究の最大のクラスターは、教師の書き手アイデンティティ——「自分は書き手である」
+        という自己概念の発達と変容——を中心主題とするものである。このクラスターの理論的基盤は、
+        James Gee の談話的アイデンティティ論、Holland らの figured worlds 概念、
+        および Ivanič の書くことのアイデンティティ理論にある。
+        これらの理論枠組みに共通するのは、書くことが単なる技術的行為ではなく、
+        「自分が何者であるか」を表明し構成する社会的実践であるという認識である。
+      </p>
+      <p>
+        この視点から教師の書くことを捉えることで、Whitney （2008）は NWP サマーインスティテュートへの参加が
+        教師のアイデンティティと実践をどのように変容させるかをエスノグラフィー的に記述した。
+        参加者たちは書き手としての経験を通じて、「教えることを知っている専門家」から「書くことを経験する学習者」
+        へと一時的に役割を転換し、この転換が教授実践への新たな洞察をもたらすことが示された。
+        同様の変容プロセスは、Assemakis et al. <span class="cite">（2026）</span>のオンライン PD 研究や、
+        Rothschild <span class="cite">（2023）</span>の概念的論文においても確認されている。
+      </p>
+
+      <div class="key-quote">
+        <p>
+          「書くことの授業は『闘争（struggle）』の場である。教師は書き手として脆弱な位置に置かれ、
+          その脆弱性が教室での真正な書き手モデルを可能にすると同時に、継続的な緊張の源泉ともなる。」
+        </p>
+        <cite>Cremin &amp; Baker（2010, 2014）による「書くことの闘争」概念</cite>
+      </div>
+
+      <p>
+        Cremin と Baker は、この変容が単純な「成長の物語」ではなく、複雑な葛藤と「ためらい」を含む継続的プロセスであることを
+        詳細なケーススタディによって示した <span class="cite">（Cremin &amp; Baker, 2010, 2014）</span>。
+        教師は書き手として自分を表現することと、教師として専門的権威を維持することの間で持続的に緊張し、
+        この緊張が指導実践の変容の動因となると同時に抑制力ともなる。
+        Collier et al. <span class="cite">（2015）</span>は初等教員養成課程の文脈で同様の緊張を確認し、
+        「書き手アイデンティティの交渉」が教師教育における重要な発達課題であることを示した。
+      </p>
+      <p>
+        このクラスターが40年間積み重ねてきた貢献は、「教師が書き手として変容する」という現象を
+        豊かに記述し理論化したことにある。
+        しかしその限界は、変容の記述が主として自発的参加者の自己報告に依拠し、
+        変容しなかった教師や変容の障害となる条件についての証拠が乏しい点にある。
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CLUSTER B -->
+  <div id="cluster-b" class="review-section" style="padding-top: 48px;">
+    <span class="cluster-label cluster-b">Cluster B — Community</span>
+    <div class="review-section-label">Thematic Cluster B — Writing Community &amp; PD</div>
+    <div class="review-heading">書くコミュニティと専門的発達——変容を可能にする条件</div>
+    <div class="review-body">
+      <p>
+        書き手アイデンティティの変容がいかなる社会的条件のもとで生じるかを問うクラスターは、
+        Etienne Wenger の実践共同体（Communities of Practice）論を理論的基盤として、
+        書くコミュニティへの参加を変容の核心的機制として位置づける。
+        このクラスターの中心的テーゼは、「孤立した個人的な書き実践では教師変容は持続しない」というものであり、
+        コミュニティの中での書くことの共有・フィードバック・対話が変容の条件であるとされる。
+      </p>
+      <p>
+        この観点からの最も影響力の高い研究は、NWP（National Writing Project）モデルに関するものである。
+        Wood と Lieberman <span class="cite">（2000）</span>は NWP のアプローチを
+        「教師を書き手として処遇するPDモデル」として体系的に記述し、
+        教師が書き手・学習者・教育実践者の三役を同時に担う構造が変容を促進することを示した。
+        このモデルの影響力は米国を超えて英国・ニュージーランド・フィンランドへと拡張され、
+        Smith と Wrigley <span class="cite">（2012, 2016）</span>の英国での書くグループ研究、
+        Locke et al. <span class="cite">（2011）</span>のニュージーランドへの NWP アダプト研究、
+        Martin et al. <span class="cite">（2021, 2022）</span>のフィンランドでの教師創作グループ研究が
+        それぞれの文脈でコミュニティの効果を確認している。
+      </p>
+      <p>
+        Dix と Cawkwell <span class="cite">（2011）</span>のピア応答研究は、書くことのコミュニティにおける
+        相互フィードバックの機制を詳細に分析し、教師の書き手としての成長がピア関係の質に大きく依存することを示した。
+        Cremin et al. <span class="cite">（2020）</span>のランダム化比較試験（RCT）は、
+        この文脈においてプロの書き手との協働という「外部からの書き手との接触」もまた、
+        教師の変容を促進する強力な条件であることを実験的に確認した。
+      </p>
+      <p>
+        このクラスターが問い続けているひとつの論点は、NWP モデルの文化的普遍性である。
+        Locke et al. <span class="cite">（2011）</span>はニュージーランドでの実施において
+        「書くことの概念変化は確認されたが、教授実践への効果には不確実性がある」と結論し、
+        文化的・制度的文脈が成果を左右することを示唆した。
+        日本の文脈では中井 <span class="cite">（2011）</span>が書くことの学びにおける文化的差異を論じており、
+        NWP モデルの非英語圏への適用可能性は依然として未解明の問いとして残されている。
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CLUSTER C -->
+  <div id="cluster-c" class="review-section" style="padding-top: 48px;">
+    <span class="cluster-label cluster-c">Cluster C — Evidence</span>
+    <div class="review-section-label">Thematic Cluster C — Process, Outcomes &amp; Empirical Evidence</div>
+    <div class="review-heading">プロセスとアウトカムの実証研究——何が証明され、何が証明されていないか</div>
+    <div class="review-body">
+      <p>
+        1970〜80年代のプロセス・ライティング運動以降、書くことを「産物」ではなく「過程」として捉える
+        教育的転換が作文教育の基盤となった。この転換の教育的効果を実証することは、
+        Teachers as Writers 研究の重要な課題のひとつである。
+        Graham と Sandmel <span class="cite">（2011）</span>の 29 研究メタ分析は、
+        過程的書き指導が書くことの質に限定的な改善をもたらすことを確認しつつも、
+        書くことが苦手な学習者への効果は統計的に確認されないことを示した。
+        この知見は「書き手である教師が書くプロセスを教える」というアプローチの普遍的有効性に対する
+        重要な留保として機能している。
+      </p>
+
+      <div class="key-quote">
+        <p>
+          「ランダム化比較試験において、プロの書き手との協働 PD 介入は教師のアイデンティティと
+          実践を有意に変容させた。しかし、学習者の書字スコアに統計的有意差は確認されなかった。」
+        </p>
+        <cite>Cremin et al.（2020, p.55）——Teachers as Writers 分野唯一の RCT による逆説的知見</cite>
+      </div>
+
+      <p>
+        Cremin et al. <span class="cite">（2020）</span>の RCT は、この分野において現在まで唯一の
+        ランダム化比較試験として、特異な位置を占める。
+        研究は複数の英国学校を対象に、プロの書き手との協働 PD プログラムの効果を測定した。
+        結果は二分された——教師レベルでは有意な変容が確認されたにもかかわらず、
+        学習者の書字パフォーマンスには統計的に有意な改善が検出されなかった。
+        この「逆説的結果」は、分野全体が40年間所与としてきた
+        「教師変容→学習者向上」という因果連鎖の実証的基盤を問い直す契機となっている。
+        Cremin et al. 自身は、観察期間（1年間）の短さが生徒への効果を捉えるには不十分であった可能性と、
+        変容のメカニズムがより複雑であることを認めている。
+      </p>
+      <p>
+        Pritchard と Marshall <span class="cite">（1994）</span>の段階的スタッフ開発モデル評価は、
+        より古い世代の研究として、ロールアウト型PD介入の効果を検証している。
+        Gardner <span class="cite">（2014）</span>の混合手法研究は、初等教員養成課程の学生教師の
+        書くことへの自己観の変化を縦断的に追い、PD 終了時点での変容を確認しているが、
+        長期的持続については証拠を提供していない。
+        このクラスター全体を通じて、3年以上の縦断的追跡研究が存在しないという構造的空白は、
+        変容の長期的効果に関する主張を根拠薄弱なものにしている。
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CLUSTER D -->
+  <div id="cluster-d" class="review-section" style="padding-top: 48px;">
+    <span class="cluster-label cluster-d">Cluster D — New Frontiers</span>
+    <div class="review-section-label">Thematic Cluster D — Craft Knowledge &amp; Critical Reorientation</div>
+    <div class="review-heading">クラフト知識と批判的再検討——フィールドの新たなフロンティア</div>
+    <div class="review-body">
+      <p>
+        2020年代に入り、Teachers as Writers 研究に二つの新しい方向性が現れている。
+        ひとつは、書くことの「クラフト知識（craft knowledge）」を独立した専門的知識領域として
+        概念化しようとする動きであり、もうひとつはこの分野全体の道具主義的（instrumentalist）な
+        方向性に対する批判的再検討である。
+      </p>
+      <p>
+        Myhill, Cremin, Oliver <span class="cite">（2023）</span>は Shulman の教科内容知識（Subject Content Knowledge）
+        論を参照しながら、書くことの指導には「クラフト知識」と呼ぶべき固有の知識領域が存在し、
+        それは書き手としての経験から得られるペダゴジー知識とは独立して開発される必要があると主張した。
+        クラフト知識とはテクストをいかに形作るか——文章の構造、語の選択、リズム、ジャンルの慣習——という
+        技法的・構造的理解であり、良い書き手であることと、書くことを良く教えられることは同義ではないという
+        認識の精緻化である。この提言は、「とにかく書かせれば教師は変わる」という分野の暗黙の前提に
+        知識論的な問いを突きつける点で、方法論的に重要な転換点を示している。
+      </p>
+      <p>
+        一方 Rubin と Land <span class="cite">（2024）</span>は、Critical Studies in Education に掲載した論文において、
+        Teachers as Writers 研究全体が「書くことをペダゴジー改善の手段として位置づける」道具主義的な
+        フレームから抜け出せていないことを批判し、書くことの「ヒューマナイジング（humanising）」の可能性
+        ——書くことが教師という存在を人間として豊かにするという内在的価値——を論じた。
+        この視点はフレイレ的批判的教育学の系譜に連なり、測定可能なアウトカムでは捉えられない
+        書くことの意義を問う上で示唆的である。
+      </p>
+      <p>
+        これら二つの方向性——クラフト知識論と道具主義批判——は、方向こそ異なるが、
+        いずれも Teachers as Writers 研究の既存フレームへの再検討を求める点で共鳴している。
+        Myhill et al. は「何をどう知るか」という認識論的問いから、Rubin &amp; Land は
+        「なぜ書くことが重要か」という倫理的問いから、それぞれアプローチしている。
+        この二つの問いが接続されるとき、フィールドは次の理論的展開へと向かう可能性がある。
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TRANSITION -->
+  <div id="transition" class="review-section" style="padding-top: 48px;">
+    <div class="review-section-label">Transition — Unresolved Questions</div>
+    <div class="review-heading">未解決のまま残っていること</div>
+
+    <div class="transition-box">
+      <h3>🔴 分野の中心的未解決問題</h3>
+      <p>
+        教師の書き手としての変容が、どのような認知的・行動的・関係的プロセスを経て、
+        どのタイムラインで、どのような条件のもとで学習者の書くアウトカムに届くのか——
+        この因果のメカニズムは、Gere（1980）以来40年以上にわたって前提とされてきたにもかかわらず、
+        いまだ実証的に解明されていない。
+      </p>
+    </div>
+
+    <div class="review-body">
+      <p>
+        上述の 4 クラスターの整理を通じて明らかになることは、Teachers as Writers 研究が多大な蓄積を持ちながらも、
+        いくつかの重要な問いを未解決のまま残していることである。
+        第一に、教師変容の長期的持続性という問いがある。38 本の文献中、3 年を超える縦断的追跡研究は存在せず、
+        「変容が続いている」という主張はすべて事後的な回顧的自己報告に基づいている。
+        第二に、変容の差異化という問いがある。現存する研究の大多数は自発的参加者・英語圏・
+        初等および英語教科という限定されたサンプルに基づいており、異なる文化的背景・学校段階・
+        教科を持つ教師への一般化可能性は未検証のままである。
+      </p>
+      <p>
+        第三の、そして最も根本的な問いは、因果連鎖の中間メカニズムである。
+        Cremin et al. <span class="cite">（2020）</span>の RCT が示した「教師は変わったが生徒は変わらなかった」
+        という逆説は、「教師変容が学習者アウトカムに届くためには、何がどう変わる必要があるのか」という
+        問いを開いた。この問いに答えるためには、教師変容・授業行動の変化・学習者変容の三者を
+        同時に、縦断的に、独立した手法で測定する研究デザインが必要であるが、
+        そのような研究は現存していない。
+      </p>
+      <p>
+        クラフト知識 <span class="cite">（Myhill et al., 2023）</span>という概念は、
+        この問いに対する一つの方向性を示している。
+        もし教師変容が学習者に届くためにはクラフト知識の明示的な発達が必要であるとすれば、
+        現在の PD プログラムの多くは書き手アイデンティティの発達に集中するあまり、
+        クラフト知識の開発を十分に組み込んでいない可能性がある。
+        しかしこの仮説はいまだ概念的段階にとどまり、実証的検証を待っている。
+      </p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CLOSE -->
+  <div id="close" class="review-section" style="padding-top: 48px;">
+    <div class="review-section-label">Close — Positioning the Present Study</div>
+    <div class="review-heading">締め——なぜいまここに研究が必要か</div>
+
+    <div class="close-section">
+      <p>
+        Teachers as Writers 研究は、40年間の蓄積によって「書き手としての教師変容が起きる」という
+        現象を豊かに記述し、その条件（コミュニティ・PD・書き手経験）を特定してきた。
+        この蓄積は、書くことの指導を改善しようとするあらゆる実践的試みにとって不可欠な基盤である。
+      </p>
+      <p>
+        しかし同時に、この分野は複数の構造的空白を抱えている。
+        因果連鎖のメカニズムは未解明であり、変容の長期的持続は未確認であり、
+        非英語圏文脈への適用可能性は未検証であり、クラフト知識の概念は実証化を待っている。
+        Cremin et al. <span class="cite">（2020）</span>の RCT は、この空白を「現在のアプローチでは
+        十分ではない可能性がある」という形で可視化した。
+      </p>
+      <p>
+        本研究は、Teachers as Writers 研究のこの地点——「変容は確認されたが、そのメカニズムと
+        条件と意義は未解明である」という地点——から出発する。
+        具体的には、〔研究者自身の研究テーマをここに記述〕。
+        この問いに答えることは、分野が40年間問い続けてきた根本的な問いに対する、
+        より精密な応答を可能にするものである。
+      </p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

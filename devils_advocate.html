@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>デビルズ・アドボケイト — Teachers as Writers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia','Hiragino Mincho ProN',serif; background: #ffffff; color: #1a1a1a; line-height: 1.7; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: #ffffff;  border-bottom: 1px solid #e8e8e8; display: flex; gap: 0; overflow-x: auto; }
+  nav a { padding: 12px 20px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #3a3a3a; white-space: nowrap; border-bottom: 2px solid transparent; transition: all .2s; }
+  nav a: hover, nav a.active { color:#111; border-bottom-color: #c0c0c0; }
+
+  .hero { padding: 60px 40px 40px; background: #f0f0f0; border-bottom: 1px solid #e8e8e8; max-width: 1200px; margin: 0 auto; }
+  .hero-label { font-size: 11px; letter-spacing: .2em; color: #3a3a3a; text-transform: uppercase; margin-bottom: 12px; }
+  .hero-title { font-size: 32px; font-weight: 700; color: #1a1a1a; line-height: 1.2; margin-bottom: 16px; }
+  .hero-title span { color: #3a3a3a; }
+  .hero-sub { font-size: 15px; color: #3a3a3a; max-width: 800px; line-height: 1.8; }
+  .caution { margin-top: 20px; background: #ffffff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #555555; line-height: 1.7; max-width: 800px; }
+
+  .claim-section { max-width: 1200px; margin: 0 auto; padding: 40px 40px 0; }
+  .claim-box { background: #f0f0f0; border: 1px solid #c8c8c8; border-radius: 20px; padding: 40px 48px; position: relative; overflow: hidden; margin-bottom: 48px; }
+  .claim-box: :before { content:'"'; position: absolute; left: -10px; top: -20px; font-size: 300px; font-weight: 900; color: #3a3a3a; opacity: .04; line-height: 1; pointer-events: none; }
+  .claim-label { font-size: 11px; letter-spacing: .25em; color: #555555; text-transform: uppercase; margin-bottom: 16px; }
+  .claim-text { font-size: 22px; font-weight: 700; color: #1a1a1a; line-height: 1.5; margin-bottom: 16px; max-width: 820px; }
+  .claim-basis { font-size: 14px; color: #3a3a3a; line-height: 1.8; max-width: 800px; }
+  .claim-ev { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .ev-tag { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-family: monospace; background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+
+  .section-wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px 0; }
+  .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid #e8e8e8; }
+  .section-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .section-title { font-size: 20px; font-weight: 700; color: #1a1a1a; }
+  .section-desc { font-size: 13px; color: #3a3a3a; margin-top: 2px; }
+
+  /* COUNTER ARGS */
+  .counter-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(360px,1fr)); gap: 18px; margin-bottom: 48px; }
+  .counter-card { background: #ffffff; border-radius: 14px; padding: 22px 24px; border: 1px solid #e8e8e8; position: relative; overflow: hidden; }
+  .counter-card: :before { content:''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: #f0f0f0; }
+  .counter-num { position: absolute; top: 16px; right: 18px; font-size: 36px; font-weight: 900; opacity: .07; color: #555555; font-family: monospace; }
+  .counter-type { font-size: 11px; font-family: monospace; color: #555555; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+  .counter-title { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 10px; line-height: 1.5; }
+  .counter-body { font-size: 13px; color: #3a3a3a; line-height: 1.7; margin-bottom: 14px; }
+  .counter-source { font-size: 12px; font-family: monospace; color: #3a3a3a; margin-top: 8px; }
+  .counter-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .ctag { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-family: monospace; background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .ctag-orange { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .ctag-yellow { background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; }
+
+  /* VERDICT */
+  .verdict-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; }
+  .verdict-outer { background: #ffffff; border-radius: 16px; border: 1px solid #e8e8e8; padding: 36px 40px; }
+  .verdict-label { font-size: 11px; letter-spacing: .2em; color: #3a3a3a; text-transform: uppercase; margin-bottom: 20px; }
+  .verdict-title { font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 16px; }
+  .verdict-body { font-size: 14px; color: #1a1a1a; line-height: 1.85; max-width: 880px; margin-bottom: 24px; }
+  .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .verdict-col { }
+  .verdict-col h4 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e8e8e8; }
+  .verdict-col.pro h4 { color: #555555; }
+  .verdict-col.con h4 { color: #555555; }
+  .verdict-item { font-size: 13px; color: #3a3a3a; padding: 8px 0; border-bottom: 1px solid #e8e8e8; line-height: 1.6; }
+  .verdict-item: last-child { border-bottom:none; }
+  .verdict-item: :before { margin-right:8px; }
+  .verdict-col.pro .verdict-item: :before { content:'✓'; color: #555555; }
+  .verdict-col.con .verdict-item: :before { content:'✗'; color: #555555; }
+
+  .divider { height: 1px; background: #fafafa; max-width: 1200px; margin: 0 auto 0; }
+
+  @media (max-width: 768px) {
+    .hero, .claim-section, .section-wrap, .verdict-section { padding-left: 20px; padding-right: 20px; }
+    .claim-box { padding: 24px; }
+    .counter-grid { grid-template-columns: 1fr; }
+    .verdict-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    .counter-card, .verdict-outer, .claim-box, .verdict-item, .achilles-item { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#claim" class="active">① 最強の主張</a>
+  <a href="#counter">② 反証・反論</a>
+  <a href="#methods">③ 方法論的弱点</a>
+  <a href="#assumptions">④ 未検証の仮定</a>
+  <a href="#verdict">⑤ 査読者の評決</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Step ⑧ — Devil's Advocate</div>
+  <div class="hero-title">Teachers as Writers<br><span>最強の主張への最強の反論</span></div>
+  <div class="hero-sub">
+    この分野のコンセンサスとして最も強固な主張を取り上げ、共有された論文内の反証・方法論的弱点・未検証の仮定を用いて
+    「査読者がコンセンサスを却下するために使うであろう論拠」を構築する。
+  </div>
+  <div class="caution">
+    ⚠️ このページは批判的思考の演習である。以下に示す反論は、コンセンサスを否定するものではなく、
+    「コンセンサスがどこまで証明されており、どこから先は信仰にとどまっているか」を精緻化するための分析的試みである。
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: TARGET CLAIM -->
+<div id="claim" class="claim-section">
+  <div style="padding-top: 40px;margin-bottom: 0;">
+    <div class="section-header">
+      <div class="section-icon" style="background: #ffffff">🎯</div>
+      <div>
+        <div class="section-title">① 標的とする「最強のコンセンサス」</div>
+        <div class="section-desc">38本中36本以上が暗黙または明示的に共有する、この分野の核心的主張</div>
+      </div>
+    </div>
+
+    <div class="claim-box">
+      <div class="claim-label">The Strongest Claim in the Literature</div>
+      <div class="claim-text">
+        「教師が書き手として積極的に書くことに参加するとき、書き手アイデンティティが発達し、
+        書くことへの自己効力感が高まり、それが書くことの指導実践を変容させる。
+        この変容は、最終的に学習者の書く力の向上につながる。」
+      </div>
+      <div class="claim-basis">
+        この主張はGere (1980) によって宣言され、Cremin &amp; Oliver (2017) のシステマティックレビューが
+        25年間の研究でその前半（教師変容まで）を確認した。分野全体の「存在理由」として機能している。
+      </div>
+      <div class="claim-ev">
+        <span class="ev-tag">Gere 1980 — 創始宣言</span>
+        <span class="ev-tag">Cremin &amp; Oliver 2017 SR</span>
+        <span class="ev-tag">Whitney 2008</span>
+        <span class="ev-tag">Wood &amp; Lieberman 2000</span>
+        <span class="ev-tag">36本+ が依拠</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: COUNTER EVIDENCE -->
+<div id="counter" class="section-wrap" style="padding-top: 40px;">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">⚔️</div>
+    <div>
+      <div class="section-title">② 反証——共有した論文内に存在する直接的反証</div>
+      <div class="section-desc">コンセンサスに挑戦する実証的根拠。セット内に存在する「都合の悪いデータ」</div>
+    </div>
+  </div>
+
+  <div class="counter-grid">
+
+    <div class="counter-card">
+      <div class="counter-num">1</div>
+      <div class="counter-type">💣 最強の反証 — RCT直接否定</div>
+      <div class="counter-title">「教師が変容しても、学習者のスコアは上がらなかった」</div>
+      <div class="counter-body">
+        Cremin et al. (2020) のランダム化比較試験（RCT）は、プロ作家との協働PD介入後、
+        教師のアイデンティティ・実践の変容は確認されたにもかかわらず、
+        学習者の書字スコアに統計的に有意な改善は見られなかったと報告した。
+        これはコンセンサスの後半部分「→学習者の書く力向上」を現時点で最も直接的に否定する実証データである。
+      </div>
+      <div class="counter-source">Cremin, T., Myhill, D., Eyres, I., Wilson, A., Oliver, L., &amp; Nash, T. (2020)</div>
+      <div class="counter-tags">
+        <span class="ctag">RCT・最高水準の証拠</span>
+        <span class="ctag">学習者アウトカム否定</span>
+        <span class="ctag-yellow">観察期間1年の限界あり</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">2</div>
+      <div class="counter-type">📊 メタ分析的反証</div>
+      <div class="counter-title">「過程的書き指導の効果は、苦手な書き手には限定的」</div>
+      <div class="counter-body">
+        Graham &amp; Sandmel (2011) の29研究メタ分析は、教師が書き手経験から実装する「過程的書き指導」が
+        動機づけの向上において限定的な効果しか持たず、特に書くことが苦手な学習者への
+        効果は統計的に確認されないことを示した。
+        コンセンサスが前提とする「過程的指導→全学習者の向上」という普遍主義を直接否定する。
+      </div>
+      <div class="counter-source">Graham, S., &amp; Sandmel, K. (2011). The process writing approach: A meta-analysis</div>
+      <div class="counter-tags">
+        <span class="ctag">29研究統合・メタ分析</span>
+        <span class="ctag">苦手な書き手に効果なし</span>
+        <span class="ctag-yellow">過程的指導の定義不統一</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">3</div>
+      <div class="counter-type">🌍 文化的反証</div>
+      <div class="counter-title">「NZでの移植では、実践への効果に「不確実性」が残った」</div>
+      <div class="counter-body">
+        Locke et al. (2011) はニュージーランドでのNWPモデル実施において、
+        教師の「書きに関する概念の変化」は認められたが、教授実践への具体的な変容については
+        「不確実性がある」と自ら結論付けた。
+        NWP研究が普遍的に主張する「変容の連鎖」が英米圏を外れると揺らぐことを示している。
+      </div>
+      <div class="counter-source">Locke, T., Whitehead, D., Dix, S., &amp; Cawkwell, G. (2011)</div>
+      <div class="counter-tags">
+        <span class="ctag">非英米圏での限界</span>
+        <span class="ctag-orange">文化的適応の問題</span>
+        <span class="ctag-yellow">自己批判的結論</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">4</div>
+      <div class="counter-type">🔍 アイデンティティ研究内からの反証</div>
+      <div class="counter-title">「変容は常に統合ではなく、持続的な葛藤・闘争である」</div>
+      <div class="counter-body">
+        Cremin &amp; Baker (2010, 2014) は、書くことの授業における教師の書き手ポジショニングを追跡し、
+        「変容」が一方向的な成長ではなく、継続的な「闘争（struggle）」と「ためらい」によって特徴づけられることを示した。
+        これはNWP系研究が描く「変容の成功物語」に対する、同じアイデンティティ研究内からの修正的反証である。
+      </div>
+      <div class="counter-source">Cremin, T., &amp; Baker, S. (2010, 2014)</div>
+      <div class="counter-tags">
+        <span class="ctag">同分野内からの異議</span>
+        <span class="ctag-yellow">変容の複雑性を指摘</span>
+        <span class="ctag-orange">事例数の限界あり</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: METHODOLOGICAL WEAKNESSES -->
+<div id="methods" class="section-wrap" style="padding-top: 40px;">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">🔬</div>
+    <div>
+      <div class="section-title">③ 方法論的弱点——コンセンサスを支える研究の構造的欠陥</div>
+      <div class="section-desc">「証拠があるように見えるが、その証拠の質は何を証明できるか」という問い</div>
+    </div>
+  </div>
+
+  <div class="counter-grid">
+
+    <div class="counter-card">
+      <div class="counter-num">W1</div>
+      <div class="counter-type">⚠️ 選択バイアス</div>
+      <div class="counter-title">すべての研究は「変容した人」しか見ていない</div>
+      <div class="counter-body">
+        Whitney (2008)、Athans (2022)、Alford &amp; Early (2017) など主要論文の多くは、
+        NWPへの自発的参加者——すなわちすでに書くことに意欲的な教師——を対象としている。
+        「変容しなかった教師」「脱落した教師」「書くことへの抵抗感が消えなかった教師」のデータは
+        38本の文献中に事実上存在しない。これは出版バイアスと選択バイアスの二重構造を作っている。
+      </div>
+      <div class="counter-tags">
+        <span class="ctag">36本以上が同じバイアスを持つ</span>
+        <span class="ctag">否定的事例が存在しない</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">W2</div>
+      <div class="counter-type">⚠️ 自己報告の限界</div>
+      <div class="counter-title">「変容した」という語りは変容の証拠ではない</div>
+      <div class="counter-body">
+        分野の大多数（約32本）は教師の自己報告・インタビュー・反省的記述を主要データとしている。
+        「書き手として成長した気がする」「指導が変わった気がする」という語りは、
+        実際の授業行動の変化や学習者への影響を証明しない。
+        人は経験後に「変容の物語」を構成する傾向があり（事後的合理化）、
+        これが質的研究全体を体系的に楽観方向へ歪めている。
+      </div>
+      <div class="counter-tags">
+        <span class="ctag">32本が自己報告に依拠</span>
+        <span class="ctag-yellow">事後的合理化のリスク</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">W3</div>
+      <div class="counter-type">⚠️ 因果関係の未検証</div>
+      <div class="counter-title">「教師変容→指導変容→学習者向上」の連鎖は一度も証明されていない</div>
+      <div class="counter-body">
+        Cremin &amp; Oliver (2017) SR自体が「多くの研究が書き手アイデンティティと指導力を結びつけているが、
+        因果関係の証拠は限定的」と認めている。
+        38本の文献中、教師変容・指導行動の変化・学習者アウトカムの三者を
+        同時に、縦断的に、独立した手法で測定した研究は存在しない。
+        コンセンサスは「相関の記述」の積み重ねであり、因果の実証ではない。
+      </div>
+      <div class="counter-source">Cremin &amp; Oliver (2017)自身が認める限界</div>
+      <div class="counter-tags">
+        <span class="ctag">因果未証明 — 38本で1本もない</span>
+        <span class="ctag-orange">SRが自ら認める弱点</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">W4</div>
+      <div class="counter-type">⚠️ 観察期間の問題</div>
+      <div class="counter-title">3年以上の追跡研究がゼロ</div>
+      <div class="counter-body">
+        38本の文献中、PD後3年以上の長期追跡を実施した研究は存在しない。
+        ほとんどの研究はPD終了直後または半年以内の自己評価を「効果の証拠」として報告している。
+        「変容が持続した」という主張はすべて短期観察または回顧的自己報告に基づいており、
+        長期的定着の証拠は存在しない。
+      </div>
+      <div class="counter-tags">
+        <span class="ctag">3年超追跡：0本</span>
+        <span class="ctag">長期持続性は未証明</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: UNTESTED ASSUMPTIONS -->
+<div id="assumptions" class="section-wrap" style="padding-top: 40px;">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">🕳️</div>
+    <div>
+      <div class="section-title">④ 著者たちが検証しなかった仮定——コンセンサスの「暗い地下室」</div>
+      <div class="section-desc">コンセンサスが依拠しているが、どの論文も明示的に検証していない前提</div>
+    </div>
+  </div>
+
+  <div class="counter-grid">
+
+    <div class="counter-card">
+      <div class="counter-num">A1</div>
+      <div class="counter-type">🔴 致命的仮定</div>
+      <div class="counter-title">「書き手アイデンティティが変われば、実際の授業行動が変わる」</div>
+      <div class="counter-body">
+        ほぼすべての研究が「アイデンティティの変化」を「実践の変化」の代理指標として扱っているが、
+        内面の自己概念の変容が教室での具体的行動を自動的に変えるという心理学的仮定は
+        38本中どこでも検証されていない。
+        心理学の「態度—行動ギャップ」研究（Ajzen 1991 等）はこの連鎖が自明でないことを示している。
+      </div>
+      <div class="counter-tags">
+        <span class="ctag">38本中検証ゼロ</span>
+        <span class="ctag-yellow">態度—行動ギャップ研究との乖離</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">A2</div>
+      <div class="counter-type">🔴 致命的仮定</div>
+      <div class="counter-title">「個人を変えることが教室を変える最善手段である」</div>
+      <div class="counter-body">
+        38本中36本が「個々の教師」を研究・介入の単位としている。
+        しかし学校文化・カリキュラム制約・評価制度・管理職の姿勢・クラスサイズ等の
+        構造的条件を研究変数として扱った文献は事実上存在しない。
+        「いくら教師が変容しても、制度が変わらなければ教室は変わらない」という可能性は
+        この分野によってほぼ完全に無視されている。
+      </div>
+      <div class="counter-tags">
+        <span class="ctag">個人変容モデルへの過度な依存</span>
+        <span class="ctag-orange">制度的条件を完全に無視</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">A3</div>
+      <div class="counter-type">🟠 重大仮定</div>
+      <div class="counter-title">「NWPモデルの価値観は文化的に普遍である」</div>
+      <div class="counter-body">
+        NWP系研究（Wood &amp; Lieberman 2000, Whitney 2008, Athans 2022）は
+        「個人的ナラティブを書き、それを共有し、書き手として処遇される」という価値観が
+        すべての文化・制度的文脈で有効であると暗黙に仮定している。
+        しかし日本（中井 2011）を含む非英語圏では、この価値観が文化的に馴染まない可能性がある。
+        この仮定が崩れると、NWP系研究の大部分は「英語圏限定の知見」になる。
+      </div>
+      <div class="counter-tags">
+        <span class="ctag">NWP研究群に広く共有</span>
+        <span class="ctag-yellow">中井 2011 が唯一の反証例</span>
+      </div>
+    </div>
+
+    <div class="counter-card">
+      <div class="counter-num">A4</div>
+      <div class="counter-type">🟠 重大仮定</div>
+      <div class="counter-title">「書き手自信（自己効力感）の向上＝教授の質の向上」</div>
+      <div class="counter-body">
+        Athans (2022)、Gardner (2014)、Pritchard &amp; Marshall (1994) 等、多くの研究が
+        「書くことに自信が持てるようになった」という自己報告を最終アウトカムとし、
+        「教授の質が上がった」と同一視している。
+        しかし自信があることと実際に効果的に教えられることは別物である。
+        「自信過剰（Dunning-Kruger効果）」の可能性すら排除されていない。
+      </div>
+      <div class="counter-tags">
+        <span class="ctag">自己効力感≠指導効果</span>
+        <span class="ctag-yellow">多数の研究が同じ誤りを犯している</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 5: VERDICT -->
+<div id="verdict" class="verdict-section" style="padding-top: 40px;">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">⚖️</div>
+    <div>
+      <div class="section-title">⑤ 査読者の評決——このコンセンサスを却下するための論拠</div>
+      <div class="section-desc">批判的な査読者が「このコンセンサスは証明されていない」と判断する根拠の総括</div>
+    </div>
+  </div>
+
+  <div class="verdict-outer">
+    <div class="verdict-label">Peer Reviewer's Summary Verdict</div>
+    <div class="verdict-title">「このコンセンサスの前半（教師変容まで）は記述的に確認されているが、後半（→学習者向上）は実証的に未証明である。そして前半でさえ、方法論的な制約によってその範囲と解釈は大幅に限定される。」</div>
+    <div class="verdict-body">
+      Teachers as Writers 研究が40年間積み上げてきた「証拠」は、
+      実際には「自発的参加者・自己報告・短期観察・英米圏・出版バイアス」という
+      5つの構造的フィルターを通過した知見の集積である。
+      Cremin et al. (2020) RCTはこのフィルターを外して検証した唯一の研究であり、
+      「因果連鎖の後半が成立しない可能性」を示した。
+      これは分野全体を無効化するものではなく、「何が示されており、何が示されていないか」を
+      より精確に記述することを要求するものである。
+    </div>
+
+    <div class="verdict-grid">
+      <div class="verdict-col pro">
+        <h4>✓ 証明されていること（守れる部分）</h4>
+        <div class="verdict-item">集中的なPD参加後、教師が「書き手としてのアイデンティティ変化」を自己報告する</div>
+        <div class="verdict-item">NWP型コミュニティへの参加後、教師の書くことへの態度・自己効力感が短期的に向上する</div>
+        <div class="verdict-item">書くことのコミュニティ参加が教師の書く行動・書くことへの理解を豊かにする</div>
+        <div class="verdict-item">一部の教師において、自己報告レベルでの教授実践の変化が起きる</div>
+      </div>
+      <div class="verdict-col con">
+        <h4>✗ 証明されていないこと（攻撃できる部分）</h4>
+        <div class="verdict-item">教師変容が「すべての」または「大多数の」教師に起きること（選択バイアス）</div>
+        <div class="verdict-item">アイデンティティ変化が実際の授業行動の変化を引き起こすこと（態度—行動ギャップ）</div>
+        <div class="verdict-item">変容が3年以上持続すること（長期追跡研究ゼロ）</div>
+        <div class="verdict-item">教師変容が学習者の書く力・アウトカムを向上させること（RCT直接否定）</div>
+        <div class="verdict-item">NWPモデルが非英語圏・非自発的参加者にも有効であること</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

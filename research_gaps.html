@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers as Writers ― 未解決の研究ギャップ TOP5</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; background: #ffffff; color: #1a1a1a; font-size: 14px; line-height: 1.7; }
+.page { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 1.4em; font-weight: bold; color: #1a1a1a; margin-bottom: 4px; }
+.subtitle { font-size: 0.82em; color: #555555; margin-bottom: 24px; }
+
+/* Summary band */
+.summary-band { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 28px; }
+.summary-card { background: white; border-radius: 10px; padding: 14px 12px; text-align: center; box-shadow: 0 2px 10px #e8e8e8; cursor: pointer; transition: transform .15s, box-shadow .15s; border-top: 4px solid; }
+.summary-card: hover { transform: translateY(-2px); box-shadow: 0 6px 18px #e8e8e8; }
+.summary-card .num { font-size: 2em; font-weight: 900; margin-bottom: 3px; }
+.summary-card .name { font-size: 11.5px; font-weight: bold; line-height: 1.4; color: #3a3a3a; }
+.summary-card .keyword { font-size: 10px; color: #555555; margin-top: 4px; }
+
+/* Gap cards */
+.gap-card { background: white; border-radius: 12px; box-shadow: 0 2px 16px #e8e8e8; margin-bottom: 28px; overflow: hidden; border-left: 6px solid; }
+.gap-header { padding: 20px 22px 14px; border-bottom: 1px solid #e8e8e8; }
+.gap-number { display: inline-block; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 20px; color: white; margin-bottom: 8px; }
+.gap-title { font-size: 1.2em; font-weight: bold; color: #1a1a1a; margin-bottom: 5px; }
+.gap-title-en { font-size: 0.82em; color: #555555; }
+.gap-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.gap-section { padding: 18px 22px; border-right: 1px solid #e8e8e8; }
+.gap-section: last-child { border-right: none; }
+.gap-section: nth-child(3), .gap-section:nth-child(4) { border-top: 1px solid #f1f5f9; }
+.section-label { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+.section-content { font-size: 13px; line-height: 1.75; color: #3a3a3a; }
+.closest-badge { display: inline-flex; align-items: center; gap: 5px; background: #ffffff; border: 1px solid #e8e8e8; border-radius: 6px; padding: 4px 10px; margin: 3px 2px; font-size: 12px; font-weight: 600; }
+.closest-badge.primary { border-color: currentColor; }
+.why-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin: 2px 3px; font-weight: 600; }
+.method-pill { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.method-icon { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+.method-text { font-size: 13px; line-height: 1.6; color: #3a3a3a; }
+.full-width { grid-column: 1 / -1; }
+.implication-banner { padding: 12px 22px; font-size: 13px; line-height: 1.7; border-top: 1px solid #e8e8e8; }
+.implication-banner strong { font-weight: 700; }
+cite { font-style: italic; color: #555555; font-size: 12px; }
+.gap-body-single { padding: 18px 22px; }
+
+/* Gap-specific colors */
+.g1 { border-color: #c0c0c0; } .g1 .gap-number { background: #e2e2e2; } .g1 .num { color: #3a3a3a; } .g1 { border-top-color: #c0c0c0 !important; }
+.g2 { border-color: #c0c0c0; } .g2 .gap-number { background: #ffffff; } .g2 .num { color: #3a3a3a; } .g2 { border-top-color: #c0c0c0 !important; }
+.g3 { border-color: #c0c0c0; } .g3 .gap-number { background: #e2e2e2; } .g3 .num { color: #3a3a3a; } .g3 { border-top-color: #c0c0c0 !important; }
+.g4 { border-color: #d8d8d8; } .g4 .gap-number { background: #eeeeee; } .g4 .num { color: #555555; } .g4 { border-top-color: #d8d8d8 !important; }
+.g5 { border-color: #c0c0c0; } .g5 .gap-number { background: #ffffff; } .g5 .num { color: #3a3a3a; } .g5 { border-top-color: #c0c0c0 !important; }
+
+.g1 .section-label { color: #3a3a3a; } .g2 .section-label { color: #3a3a3a; } .g3 .section-label { color: #3a3a3a; }
+.g4 .section-label { color: #555555; } .g5 .section-label { color: #3a3a3a; }
+.g1 .why-tag { background: #ffffff; color: #3a3a3a; }
+.g2 .why-tag { background: #ffffff; color: #3a3a3a; }
+.g3 .why-tag { background: #ffffff; color: #3a3a3a; }
+.g4 .why-tag { background: #ffffff; color: #3a3a3a; }
+.g5 .why-tag { background: #ffffff; color: #3a3a3a; }
+.g1 .method-icon { background: #ffffff; color: #3a3a3a; }
+.g2 .method-icon { background: #ffffff; color: #3a3a3a; }
+.g3 .method-icon { background: #ffffff; color: #3a3a3a; }
+.g4 .method-icon { background: #ffffff; color: #3a3a3a; }
+.g5 .method-icon { background: #ffffff; color: #3a3a3a; }
+.g1 .implication-banner { background: #ffffff; }
+.g2 .implication-banner { background: #ffffff; }
+.g3 .implication-banner { background: #ffffff; }
+.g4 .implication-banner { background: #ffffff; }
+.g5 .implication-banner { background: #ffffff; }
+.g1 .closest-badge { color: #3a3a3a; }
+.g2 .closest-badge { color: #3a3a3a; }
+.g3 .closest-badge { color: #3a3a3a; }
+.g4 .closest-badge { color: #555555; }
+.g5 .closest-badge { color: #3a3a3a; }
+
+/* Closing table */
+.matrix { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; box-shadow: 0 2px 16px #e8e8e8; overflow: hidden; margin-top: 28px; }
+.matrix thead tr { background: #ffffff; color: white; }
+.matrix th { padding: 11px 14px; font-size: 12px; font-weight: 600; text-align: left; }
+.matrix td { padding: 11px 14px; font-size: 12px; border-bottom: 1px solid #e8e8e8; vertical-align: top; line-height: 1.5; }
+.matrix tr: last-child td { border-bottom: none; }
+.matrix tr: hover td { background: #f8faff; }
+.tag { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 10px; margin: 1px; }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    [class*="card"], [class*="row"], [class*="item"], [class*="section"] { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Teachers as Writers ― 誰もまだ完全に答えを出せていない研究ギャップ TOP5</h1>
+<p class="subtitle">38文献の体系的分析に基づく博士論文リサーチ・アジェンダ ／ なぜギャップがあるか・最も肉薄した文献・填補に必要な手法</p>
+
+<!-- Summary Band -->
+<div class="summary-band">
+  <div class="summary-card g1" onclick="document.getElementById('g1').scrollIntoView({behavior:'smooth'})">
+    <div class="num">G1</div>
+    <div class="name">因果メカニズムの<br>「ブラックボックス」</div>
+    <div class="keyword">教師変容→生徒成果の連鎖</div>
+  </div>
+  <div class="summary-card g2" onclick="document.getElementById('g2').scrollIntoView({behavior:'smooth'})">
+    <div class="num">G2</div>
+    <div class="name">アイデンティティの<br>長期的持続性</div>
+    <div class="keyword">PD後・日常復帰後の軌跡</div>
+  </div>
+  <div class="summary-card g3" onclick="document.getElementById('g3').scrollIntoView({behavior:'smooth'})">
+    <div class="num">G3</div>
+    <div class="name">多様な学習者への<br>差異化効果</div>
+    <div class="keyword">苦手・ELL・特別支援</div>
+  </div>
+  <div class="summary-card g4" onclick="document.getElementById('g4').scrollIntoView({behavior:'smooth'})">
+    <div class="num">G4</div>
+    <div class="name">非英語圏・非欧米での<br>文化的妥当性</div>
+    <div class="keyword">日本・アジア・グローバル</div>
+  </div>
+  <div class="summary-card g5" onclick="document.getElementById('g5').scrollIntoView({behavior:'smooth'})">
+    <div class="num">G5</div>
+    <div class="name">クラフト知識の<br>教育実践への転換</div>
+    <div class="keyword">概念→カリキュラム設計</div>
+  </div>
+</div>
+
+<!-- ============================================================ GAP 1 -->
+<div class="gap-card g1" id="g1">
+  <div class="gap-header">
+    <div class="gap-number">GAP 1</div>
+    <div class="gap-title">「教師変容 → 生徒成果」のブラックボックス問題</div>
+    <div class="gap-title-en">The Black-Box Problem: Causal Mechanism between Teacher Identity Change and Student Writing Outcomes</div>
+  </div>
+  <div class="gap-body">
+    <div class="gap-section">
+      <div class="section-label">📌 ギャップの内容</div>
+      <div class="section-content">
+        「教師がライター・アイデンティティを持つ → 書き指導が改善される → 生徒の書く力が向上する」というこの分野の根本的な因果連鎖は、<strong>実証的に検証されたことが一度もない</strong>。<br><br>
+        何が変わることで（＝メカニズム）、どの条件のもとで（＝モデレーター）、どのタイムラインで（＝時間的構造）、生徒成果に影響するのかは、38本の文献中どれも答えていない。既存研究は「変容が起きた」という記述にとどまり、なぜ起きるのか・どの要素が効くのかの因果モデルが存在しない。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🔍 なぜこのギャップが存在するか</div>
+      <div class="section-content">
+        <span class="why-tag">手法的限界</span> 分野の主流が質的・自己報告研究。因果推論に必要な対照群・盲検・長期追跡が設計されていない。<br>
+        <span class="why-tag">出版バイアス</span> 「変容した」事例だけが投稿・採択されやすい。変容しなかった事例や成果が出なかった研究は刊行されにくい。<br>
+        <span class="why-tag">測定困難</span> 書く力の成長は短期的に測定しにくく、RCTのような実験期間（多くは1〜2年）では効果が現れない可能性がある。<br>
+        <span class="why-tag">因果連鎖の複雑さ</span> 教師変容→授業変化→生徒変容の間には多くの媒介変数（学校文化・カリキュラム圧力・クラス規模など）が存在し、制御が困難。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🎯 最も肉薄した文献</div>
+      <div class="section-content">
+        <div class="closest-badge primary">Cremin et al. (2020) ★最接近</div><br>
+        TAWプロジェクトでRCTを実施し「アイデンティティ変容あり、生徒成果変化なし」という不一致を実証した唯一の研究。ただし<strong>「なぜ成果が出なかったのか」というメカニズムの説明がない</strong>。介入期間（1年）が短すぎた可能性・授業観察データの不足を著者自身が限界として認めている。<br><br>
+        <div class="closest-badge">Whitney (2008)</div> NWP変容の質的記述として最も詳細だが、生徒成果への連鎖は追跡されていない。<br><br>
+        <div class="closest-badge">Graham & Sandmel (2011)</div> 過程的書き指導のメタ分析として「何が効かないか」を示したが、「何が効くか・なぜか」は未検討。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🧪 填補に必要な研究手法</div>
+      <div class="section-content">
+        <div class="method-pill"><div class="method-icon">①</div><div class="method-text"><strong>混合手法・縦断研究（3〜5年）</strong>：介入→授業実践変化→生徒成果の時系列データを収集。質的観察（授業録画・インタビュー）と量的成果測定（書く力の外部評価）を組み合わせる。</div></div>
+        <div class="method-pill"><div class="method-icon">②</div><div class="method-text"><strong>プロセス・ アウトカム分析</strong>：「何が変わった」（書く指示の質・フィードバック頻度・教師の語り掛け）を媒介変数として測定し、成果への経路をモデル化する（SEM：構造方程式モデリング）。</div></div>
+        <div class="method-pill"><div class="method-icon">③</div><div class="method-text"><strong>授業内マイクロ分析</strong>：Cremin & Baker (2014)のマルチモーダル手法を拡張し、教師のライター・ポジショニングが授業内で生徒のライティング行動にどう波及するかをリアルタイム分析。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="implication-banner g1">
+    💡 <strong>博士論文への含意：</strong>「教師変容と生徒成果をつなぐ媒介変数を特定すること」がこの分野で最も求められている研究貢献。RCTと質的プロセス分析を組み合わせた混合手法設計が有望。
+  </div>
+</div>
+
+<!-- ============================================================ GAP 2 -->
+<div class="gap-card g2" id="g2">
+  <div class="gap-header">
+    <div class="gap-number">GAP 2</div>
+    <div class="gap-title">ライター・アイデンティティの長期的持続性と「退行」の問題</div>
+    <div class="gap-title-en">Long-Term Sustainability of Teacher-Writer Identity After Professional Development</div>
+  </div>
+  <div class="gap-body">
+    <div class="gap-section">
+      <div class="section-label">📌 ギャップの内容</div>
+      <div class="section-content">
+        NWPサマーインスティテュート、書くグループ、TAWプロジェクトなどへの参加中はアイデンティティ変容が記録される。しかし、<strong>教師がその支持的環境を離れ、日常の学校現場に戻った後、そのアイデンティティはどうなるのか</strong>が全くわかっていない。<br><br>
+        「変容した直後」を切り取った写真のような研究ばかりで、その後の軌跡を追った動画のような研究が存在しない。特に日本のような孤立的な教室文化では、変容の後退（regress）が起きやすいと考えられるが、その過程は未知数。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🔍 なぜこのギャップが存在するか</div>
+      <div class="section-content">
+        <span class="why-tag">研究資金の構造</span> PDプログラム（NWP等）は「プログラム評価」として研究費が付くが、プログラム終了後の追跡には資金が出ない。<br>
+        <span class="why-tag">研究設計の困難</span> 縦断研究は時間・コストが高く、特にPD終了後に参加者を追跡し続けることは困難。<br>
+        <span class="why-tag">出版インセンティブ</span> 「変容した」物語の方が、「変容が薄れた」物語より論文として採択されやすい。<br>
+        <span class="why-tag">理論の楽観主義</span> NWP・CoP理論は変容を肯定的に描く傾向があり、退行・喪失のプロセスを概念化する枠組みが発達していない。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🎯 最も肉薄した文献</div>
+      <div class="section-content">
+        <div class="closest-badge primary">Cremin et al. (2020) ★最接近</div><br>
+        TAWプロジェクトの1年後フォローアップ観察データが部分的に含まれており、「維持されているものとそうでないもの」の片鱗を示す。ただし系統的な長期追跡ではない。<br><br>
+        <div class="closest-badge">Smith & Wrigley (2012, 2016)</div> 書くグループの「継続条件」を扱い、何が持続を支えるかを示す。しかし最大でも2〜3年のデータ。<br><br>
+        <div class="closest-badge">Locke et al. (2011)</div> NZ-NWP参加後の効果について「実践への効果に不確実性がある」と慎重に述べ、持続性問題を唯一明示的に言語化している。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🧪 填補に必要な研究手法</div>
+      <div class="section-content">
+        <div class="method-pill"><div class="method-icon">①</div><div class="method-text"><strong>ライフヒストリー・インタビュー（縦断）</strong>：PD参加から3年・5年・10年後に同一参加者に半構造化インタビューを実施。アイデンティティの変化・維持・退行の軌跡を追う。</div></div>
+        <div class="method-pill"><div class="method-icon">②</div><div class="method-text"><strong>ダイアリー・スタディ</strong>：参加者に月次の書き実践日誌をつけてもらい、書く頻度・種類・感情的反応を長期間追跡（デジタルプラットフォーム活用で低負担化）。</div></div>
+        <div class="method-pill"><div class="method-icon">③</div><div class="method-text"><strong>パネル研究 + インタビュー混合</strong>：NWP/書くグループ卒業生コホートを構築し、3〜5年の間に複数時点で量的調査（自己効力感スケール）＋インタビューを実施。退行の予測因子を特定。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="implication-banner g2">
+    💡 <strong>博士論文への含意：</strong>「変容後の軌跡」というテーマは、方法論的には縦断インタビューで到達可能。特に日本の文脈（集団文化・時間的制約・孤立した教室）での検証は国際的新規性が高い。
+  </div>
+</div>
+
+<!-- ============================================================ GAP 3 -->
+<div class="gap-card g3" id="g3">
+  <div class="gap-header">
+    <div class="gap-number">GAP 3</div>
+    <div class="gap-title">多様な学習者への差異化効果——「書き手としての教師」は全員に効くのか</div>
+    <div class="gap-title-en">Differentiated Effects: Does Teacher-as-Writer Benefit All Learners, Including Struggling Writers and ELLs?</div>
+  </div>
+  <div class="gap-body">
+    <div class="gap-section">
+      <div class="section-label">📌 ギャップの内容</div>
+      <div class="section-content">
+        分野全体が「書き手としての教師の実践は生徒の書く力を高める」という普遍主義的仮定を共有しているが、<strong>どの生徒に対してどの条件で効くのかを検証した研究がほぼ存在しない</strong>。<br><br>
+        特に看過されているのは：①書くことが著しく苦手な生徒（struggling writers）、②英語学習者・外国語話者（ELL/EFL）、③特別支援を必要とする生徒、④社会経済的に不利な環境の生徒。これらの生徒こそ書き指導の質が最も重要な層であるにも関わらず、研究の射程外に置かれている。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🔍 なぜこのギャップが存在するか</div>
+      <div class="section-content">
+        <span class="why-tag">研究パラダイムの断絶</span> Teachers as writers研究（英語教育・創作教育系）と特別支援教育・ELL研究はほぼ独立した研究コミュニティを形成し、相互引用が起きていない。<br>
+        <span class="why-tag">サンプリング偏向</span> 研究が多い学校は意欲的な中高等学校・大学院生・NWP参加希望者など、書くことに前向きな集団。最も支援が必要な層が研究から系統的に排除されている。<br>
+        <span class="why-tag">測定の複雑さ</span> 多様な学習者のサブグループ分析には大きなサンプルサイズが必要で、小規模質的研究では不可能。<br>
+        <span class="why-tag">普遍主義的イデオロギー</span> NWP・過程的書き指導運動は「全員に書く権利がある」という民主主義的理念を持つが、これが「全員に同じ効果がある」という経験的主張に混同されてきた。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🎯 最も肉薄した文献</div>
+      <div class="section-content">
+        <div class="closest-badge primary">Graham & Sandmel (2011) ★最接近</div><br>
+        メタ分析のサブグループ分析で「苦手な書き手には過程的指導の効果がない」という最も重要な知見を示した唯一の研究。ただし、<strong>「なぜ効かないか」も「代替手法は何か」も回答していない</strong>。また、この知見が teachers as writers コミュニティに十分取り込まれていない。<br><br>
+        <div class="closest-badge">Cremin & Oliver (2017)</div> 系統的レビューでサンプルの偏り（多くが意欲的教師のみ対象）を限界として明示。ギャップを同定しているが、填補していない。<br><br>
+        <div class="closest-badge">中井悠加 (2011)</div> 日本語文脈での書く学び促進研究として、異なる学習者ニーズへの目を向けるが、比較研究ではない。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🧪 填補に必要な研究手法</div>
+      <div class="section-content">
+        <div class="method-pill"><div class="method-icon">①</div><div class="method-text"><strong>比較ケーススタディ（意図的サンプリング）</strong>：苦手な書き手が多い学級・学校を意図的に選び、「書き手としての教師」実践がその生徒にどう影響するか深く記述する。</div></div>
+        <div class="method-pill"><div class="method-icon">②</div><div class="method-text"><strong>サブグループ分析付きRCT</strong>：学習者特性（書き能力・言語背景・特別支援の有無）を事前測定し、効果の調整変数として分析に組み込む。</div></div>
+        <div class="method-pill"><div class="method-icon">③</div><div class="method-text"><strong>インクルーシブ教育との学際研究</strong>：特別支援教育・ELL研究者との共同研究体制を構築し、書き指導の差異化効果を多角的に検証する。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="implication-banner g3">
+    💡 <strong>博士論文への含意：</strong>日本の教育文脈（外国語としての日本語学習者・学習困難を持つ書き手）でのteachers as writers研究は国際的に前例がほぼなく、独自の貢献が可能。「誰にとっての teachers as writers か」という公平性の問いを中心に据えられる。
+  </div>
+</div>
+
+<!-- ============================================================ GAP 4 -->
+<div class="gap-card g4" id="g4">
+  <div class="gap-header">
+    <div class="gap-number">GAP 4</div>
+    <div class="gap-title">非英語圏・非欧米文化における「書き手としての教師」概念の文化的妥当性</div>
+    <div class="gap-title-en">Cross-Cultural Validity of the Teacher-as-Writer Construct Beyond Anglophone Contexts</div>
+  </div>
+  <div class="gap-body">
+    <div class="gap-section">
+      <div class="section-label">📌 ギャップの内容</div>
+      <div class="section-content">
+        38本の文献のうち、英語圏（英・米・NZ・オーストラリア）が35本以上を占める。フィンランド研究（Martin et al. 2021/2022）が辛うじて欧米外の視点を提供しているが、日本・東アジア・南米・アフリカでの研究はほぼ皆無。<br><br>
+        この問題は単なる地理的偏りではない。「書き手として個人の声を表現する」「個人の書き作品を公開・共有する」「書き指導を自分の書き実践に結びつける」という概念は、<strong>いずれも特定の西洋的個人主義・書き文化の前提に埋め込まれており</strong>、集団的書き文化・規範的書き教育・第二言語書き教育が支配的な文脈でどう機能するかは未検証。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🔍 なぜこのギャップが存在するか</div>
+      <div class="section-content">
+        <span class="why-tag">NWPの起源</span> この分野はNWP（1970年代・米国）を起源とし、研究者コミュニティも英語圏に集中。非英語圏研究者がアクセスしにくい学術文化が形成されている。<br>
+        <span class="why-tag">言語・翻訳の壁</span> 非英語圏の研究（日本語・中国語・スペイン語等）は英語圏の研究者には見えにくく、この分野の知識基盤に組み込まれていない。<br>
+        <span class="why-tag">概念の非翻訳性</span> 「書き手アイデンティティ」「書き手の声」といった概念が他言語・文化に直接翻訳できるかどうか自体が問われていない。<br>
+        <span class="why-tag">カリキュラム文化の差異</span> 国によって書き教育のカリキュラム的位置づけが大きく異なり、比較が難しい。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🎯 最も肉薄した文献</div>
+      <div class="section-content">
+        <div class="closest-badge primary">Martin et al. (2021, 2022) ★最接近（非英語圏）</div><br>
+        フィンランドの余暇的創作書きコミュニティ研究として、英語圏とは異なる福祉国家・書き文化の文脈での教師の書き手発達を記述した唯一の研究群。ただし比較研究ではなく、フィンランド固有性の分析も限定的。<br><br>
+        <div class="closest-badge">Locke et al. (2011)</div> NZという英語圏だが非米国文脈でNWPを適用し、文化的適応の問題を示す。「米国NWP vs NZ実施」の差異が文脈依存性の証拠を提供。<br><br>
+        <div class="closest-badge">中井悠加 (2011)</div> 日本語文献として唯一コーパスに含まれるが、international比較の枠組みはない。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🧪 填補に必要な研究手法</div>
+      <div class="section-content">
+        <div class="method-pill"><div class="method-icon">①</div><div class="method-text"><strong>比較エスノグラフィー</strong>：異なる書き文化圏（例：英国・日本・ブラジル）の教師の書きグループを同時進行で観察・比較し、文化的差異を記述する。</div></div>
+        <div class="method-pill"><div class="method-icon">②</div><div class="method-text"><strong>概念の文化的翻訳研究</strong>：「書き手アイデンティティ」「クラフト知識」等の概念が日本語・中国語・スペイン語文脈でどう理解・再解釈されるかを探る概念検証研究（コンセプト・マッピング）。</div></div>
+        <div class="method-pill"><div class="method-icon">③</div><div class="method-text"><strong>日本文脈適応研究</strong>：NWP型PDを日本の教員研修文化（校内研修・授業研究）と組み合わせ、文化的適応版を設計・実施・評価するアクション・リサーチ。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="implication-banner g4">
+    💡 <strong>博士論文への含意：</strong>日本の研究者にとって最も独自性が高いギャップ。「日本文脈でのteachers as writers」というテーマは、英語圏で全くカバーされていない新規領域であり、国際誌への投稿において際立った貢献となりうる。
+  </div>
+</div>
+
+<!-- ============================================================ GAP 5 -->
+<div class="gap-card g5" id="g5">
+  <div class="gap-header">
+    <div class="gap-number">GAP 5</div>
+    <div class="gap-title">クラフト知識の教師教育・カリキュラムへの具体的転換——「何を・どう教えるか」が未回答</div>
+    <div class="gap-title-en">Operationalizing Craft Knowledge: What Does It Look Like in Teacher Education Curriculum and Classroom Practice?</div>
+  </div>
+  <div class="gap-body">
+    <div class="gap-section">
+      <div class="section-label">📌 ギャップの内容</div>
+      <div class="section-content">
+        Myhill et al. (2023) によるクラフト知識の5次元フレームワーク（書くプロセス・テクスト構造・言語選択・著者性・読者と書き手の関係）は、概念的に極めて精緻だが、<strong>それを実際の教師教育プログラムやシラバスにどう落とし込むか、誰がどのように教えるか、どう評価するかについて、一切の実践的詳細が示されていない</strong>。<br><br>
+        「教師はクラフト知識を持つべき」という診断は出たが、処方箋は未記述。この概念が登場したのが2023年と最近であるため、実践への転換研究が時間的に追いついていない。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🔍 なぜこのギャップが存在するか</div>
+      <div class="section-content">
+        <span class="why-tag">概念の新しさ</span> Myhill et al. (2023) の論文は発表からわずか3年。実践への適用・評価を行う時間が物理的にない。<br>
+        <span class="why-tag">理論-実践の分断</span> 「クラフト知識とは何か」（理論研究）と「クラフト知識をどう教えるか」（実践研究）は異なる研究者群・ジャーナルに分かれており、接続が起きていない。<br>
+        <span class="why-tag">教師教育カリキュラム研究の独立性</span> 書き教育のカリキュラム設計・Teacher Education研究は、identity研究とは別コミュニティを形成しており、Myhill et al.の成果がそちらに届いていない。<br>
+        <span class="why-tag">暗黙知の言語化困難</span> プロの作家が持つクラフト知識の多くは暗黙知であり、それを明示的な教育コンテンツに変換すること自体が困難な作業。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🎯 最も肉薄した文献</div>
+      <div class="section-content">
+        <div class="closest-badge primary">Myhill et al. (2023) ★最接近（but 理論に留まる）</div><br>
+        クラフト知識の5次元フレームワーク自体が最先端だが、「このフレームワークを教師教育でどう使うか」は明示されていない。フレームワーク提示論文という性格上、実装研究は「今後の課題」として残されている。<br><br>
+        <div class="closest-badge">Locke (2014)</div> 「教師書き手の実践発達」として最も具体的な書き手発達プログラムを示しているが、クラフト知識フレームワーク登場以前の著作であり、Myhill et al.との統合がない。<br><br>
+        <div class="closest-badge">Cremin et al. (2020)</div> TAWプロジェクトで「専門作家との協働」という実践モデルを試みているが、クラフト知識の系統的評価は未実施。
+      </div>
+    </div>
+    <div class="gap-section">
+      <div class="section-label">🧪 填補に必要な研究手法</div>
+      <div class="section-content">
+        <div class="method-pill"><div class="method-icon">①</div><div class="method-text"><strong>デザイン・ベースト・リサーチ（DBR）</strong>：クラフト知識フレームワークをもとにした教師教育プログラムを設計→実施→評価→改訂のサイクルで繰り返す。理論と実践の協働的改善。</div></div>
+        <div class="method-pill"><div class="method-icon">②</div><div class="method-text"><strong>専門作家・研究者・教師の協働設計研究</strong>：プロ作家の暗黙的クラフト知識を「知識溶出インタビュー（knowledge elicitation）」で顕在化させ、教育コンテンツに変換するプロセスを研究する。</div></div>
+        <div class="method-pill"><div class="method-icon">③</div><div class="method-text"><strong>カリキュラム分析＋準実験研究</strong>：クラフト知識要素を「あり」「なし」の2条件の教師教育コースを比較し、修了後の教師実践・生徒成果の差を測定する準実験デザイン。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="implication-banner g5">
+    💡 <strong>博士論文への含意：</strong>Myhill et al. (2023) のフレームワークをもとに「日本語文脈でのクラフト知識教師教育プログラムの設計と評価」をテーマにしたDBR研究は、G4（文化的妥当性）との組み合わせで国際的に独創的な貢献となりうる。
+  </div>
+</div>
+
+<!-- ============================================================ SYNTHESIS MATRIX -->
+<h2 style="font-size: 1.1em; font-weight: bold; margin-top: 32px; margin-bottom: 10px; color: #1a1a1a;">📊 リサーチ・ギャップ統合マトリクス</h2>
+<table class="matrix">
+  <thead>
+    <tr>
+      <th style="width: 4%">#</th>
+      <th style="width: 18%">ギャップ</th>
+      <th style="width: 20%">最も肉薄した文献</th>
+      <th style="width: 18%">なぜ未解決か（主因）</th>
+      <th style="width: 20%">填補に必要な手法</th>
+      <th style="width: 20%">博士論文として扱うなら</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="font-weight: bold;color: #3a3a3a">G1</td>
+      <td>教師変容→生徒成果の<br>因果メカニズム</td>
+      <td><span class="tag" style="background: #ffffff;color: #3a3a3a">Cremin et al. 2020 (RCT)</span><br><span class="tag" style="background: #ffffff;color: #3a3a3a">Graham & Sandmel 2011</span></td>
+      <td>質的研究優位・因果推論設計の欠如</td>
+      <td>混合手法縦断 + SEM媒介分析</td>
+      <td>実験的介入研究または縦断混合手法。医学系の媒介分析手法を応用。</td>
+    </tr>
+    <tr>
+      <td style="font-weight: bold;color: #3a3a3a">G2</td>
+      <td>アイデンティティの<br>長期的持続性</td>
+      <td><span class="tag" style="background: #ffffff;color: #3a3a3a">Cremin et al. 2020</span><br><span class="tag" style="background: #ffffff;color: #3a3a3a">Locke et al. 2011</span></td>
+      <td>研究資金構造・出版バイアス</td>
+      <td>3〜5年縦断インタビュー + ダイアリー研究</td>
+      <td>日本の教師5〜10名への3年間の縦断ライフヒストリー研究として実現可能。</td>
+    </tr>
+    <tr>
+      <td style="font-weight: bold;color: #3a3a3a">G3</td>
+      <td>多様な学習者への<br>差異化効果</td>
+      <td><span class="tag" style="background: #ffffff;color: #3a3a3a">Graham & Sandmel 2011</span><br><span class="tag" style="background: #ffffff;color: #3a3a3a">Cremin & Oliver 2017</span></td>
+      <td>研究パラダイムの断絶・サンプリング偏向</td>
+      <td>比較ケーススタディ + 学際研究</td>
+      <td>インクルーシブ教育・特別支援と書き教育の学際領域。日本では先行研究ゼロ。</td>
+    </tr>
+    <tr>
+      <td style="font-weight: bold;color: #555555">G4</td>
+      <td>非英語圏・非欧米での<br>文化的妥当性</td>
+      <td><span class="tag" style="background: #ffffff;color: #3a3a3a">Martin et al. 2021/22</span><br><span class="tag" style="background: #ffffff;color: #3a3a3a">中井 2011</span></td>
+      <td>研究コミュニティの英語圏偏在</td>
+      <td>比較エスノグラフィー + 概念翻訳研究</td>
+      <td>日本の研究者にとって最も達成可能・国際的に独自性が高い。</td>
+    </tr>
+    <tr>
+      <td style="font-weight: bold;color: #3a3a3a">G5</td>
+      <td>クラフト知識の<br>実践への転換</td>
+      <td><span class="tag" style="background: #ffffff;color: #3a3a3a">Myhill et al. 2023</span><br><span class="tag" style="background: #ffffff;color: #3a3a3a">Locke 2014</span></td>
+      <td>概念の新しさ・理論-実践分断</td>
+      <td>デザイン・ベースト・リサーチ (DBR)</td>
+      <td>G4と組み合わせ「日本版クラフト知識PDプログラムの設計と評価」として展開可能。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p style="font-size: 11px;color: #3a3a3a;margin-top: 16px;text-align: right">作成日：2026年3月 ／ 対象文献：38件 ／ 博士論文リサーチ・アジェンダ用資料</p>
+</div>
+</body>
+</html>

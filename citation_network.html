@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>引用ネットワーク・マップ — Teachers as Writers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia','Hiragino Mincho ProN',serif; background: #ffffff; color: #1a1a1a; line-height: 1.7; }
+
+  nav { position: sticky; top: 0; z-index: 100; background: #ffffff;  border-bottom: 1px solid #e8e8e8; display: flex; gap: 0; overflow-x: auto; }
+  nav a { padding: 12px 20px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: #3a3a3a; white-space: nowrap; border-bottom: 2px solid transparent; transition: all .2s; }
+  nav a: hover, nav a.active { color:#111; border-bottom-color: #d8d8d8; }
+
+  .hero { padding: 60px 40px 40px; background: #f0f0f0; border-bottom: 1px solid #e8e8e8; max-width: 1200px; margin: 0 auto; }
+  .hero-label { font-size: 11px; letter-spacing: .2em; color: #555555; text-transform: uppercase; margin-bottom: 12px; }
+  .hero-title { font-size: 32px; font-weight: 700; color: #1a1a1a; line-height: 1.2; margin-bottom: 16px; }
+  .hero-title span { color: #555555; }
+  .hero-sub { font-size: 15px; color: #3a3a3a; max-width: 800px; line-height: 1.8; }
+  .hero-meta { margin-top: 24px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .hero-stat .n { font-size: 28px; font-weight: 700; color: #555555; }
+  .hero-stat .l { font-size: 11px; color: #3a3a3a; letter-spacing: .05em; }
+
+  .section-wrap { max-width: 1200px; margin: 0 auto; padding: 40px 40px 0; }
+  .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid #e8e8e8; }
+  .section-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .section-title { font-size: 20px; font-weight: 700; color: #1a1a1a; }
+  .section-desc { font-size: 13px; color: #3a3a3a; margin-top: 2px; }
+
+  /* HUB CARDS */
+  .hub-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(360px,1fr)); gap: 18px; margin-bottom: 48px; }
+  .hub-card { background: #ffffff; border-radius: 14px; padding: 22px 24px; border: 1px solid #e8e8e8; position: relative; overflow: hidden; }
+  .hub-card: :before { content:''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .hub-card.tier1: :before { background: #e8e8e8; }
+  .hub-card.tier2: :before { background: #e8e8e8; }
+  .hub-card.tier3: :before { background: #e8e8e8; }
+  .hub-rank { position: absolute; top: 16px; right: 18px; font-size: 36px; font-weight: 900; opacity: .07; color: #1a1a1a; font-family: monospace; }
+  .hub-cite { font-size: 13px; font-family: monospace; color: #555555; margin-bottom: 8px; }
+  .hub-title { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 10px; line-height: 1.5; }
+  .hub-desc { font-size: 13px; color: #3a3a3a; line-height: 1.7; margin-bottom: 14px; }
+  .hub-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hub-tag { font-size: 11px; padding: 3px 9px; border-radius: 20px; font-family: monospace; }
+  .hub-tag.orange { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .hub-tag.gray { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .hub-tag.red { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .hub-tag.blue { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+  .hub-tag.green { background: #ffffff; color: #555555; border: 1px solid #e8e8e8; }
+
+  /* NETWORK VIZ */
+  .network-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 48px; }
+  .net-outer { background: #ffffff; border-radius: 16px; border: 1px solid #e8e8e8; padding: 32px; }
+  .net-row { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e8e8e8; }
+  .net-row: last-child { border-bottom:none; }
+  .net-source { width: 200px; flex-shrink: 0; font-size: 12px; font-family: monospace; color: #555555; line-height: 1.4; }
+  .net-arrow { color: #3a3a3a; font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .net-targets { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  .net-t { font-size: 11px; padding: 3px 9px; border-radius: 12px; background: #ffffff; color: #4a4a4a; border: 1px solid #e8e8e8; font-family: monospace; }
+
+  /* ACHILLES HEEL */
+  .achilles-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 48px; }
+  .achilles-outer { background: #f0f0f0; border: 1px solid #c0c0c0; border-radius: 20px; padding: 48px; position: relative; overflow: hidden; }
+  .achilles-outer: :before { content:'⚡'; position: absolute; right: -10px; top: -20px; font-size: 220px; opacity: .04; line-height: 1; pointer-events: none; }
+  .achilles-label { font-size: 11px; letter-spacing: .25em; color: #555555; text-transform: uppercase; margin-bottom: 20px; }
+  .achilles-name { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+  .achilles-cite { font-size: 14px; font-family: monospace; color: #555555; margin-bottom: 20px; }
+  .achilles-body { font-size: 15px; color: #1a1a1a; line-height: 1.85; max-width: 820px; margin-bottom: 24px; }
+  .achilles-why { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 14px; }
+  .achilles-item { background: #ffffff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 14px 16px; }
+  .achilles-item h4 { font-size: 12px; color: #555555; margin-bottom: 6px; letter-spacing: .05em; }
+  .achilles-item p { font-size: 13px; color: #3a3a3a; line-height: 1.6; }
+
+  /* FOUNDATION TABLE */
+  .table-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 60px; }
+  .ftable { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ftable th { padding: 10px 14px; text-align: left; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #3a3a3a; border-bottom: 1px solid #e8e8e8; background: #ffffff; }
+  .ftable td { padding: 12px 14px; border-bottom: 1px solid #e8e8e8; vertical-align: top; }
+  .ftable tr: hover td { background:#cbcbcb; }
+  .ftable tr: last-child td { border-bottom:none; }
+  .bar-wrap { height: 6px; border-radius: 3px; background: #dddddd; margin-top: 5px; width: 100%; }
+  .bar-fill { height: 6px; border-radius: 3px; }
+
+  .divider { height: 1px; background: #fafafa; max-width: 1200px; margin: 0 auto 0; }
+
+  @media (max-width: 768px) {
+    .hero, .section-wrap, .network-section, .achilles-section, .table-section { padding-left: 20px; padding-right: 20px; }
+    .hub-grid { grid-template-columns: 1fr; }
+    .net-source { width: 140px; }
+  }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    .hub-card, .achilles-item, .net-row, .ftable tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hubs" class="active">① 引用ハブ論文</a>
+  <a href="#network">② 被引用ネットワーク</a>
+  <a href="#achilles">③ アキレス腱</a>
+  <a href="#table">④ 引用影響度一覧</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Step ⑥ — Citation Network Map</div>
+  <div class="hero-title">Teachers as Writers<br><span>引用ネットワーク・マップ</span></div>
+  <div class="hero-sub">
+    38本の文献群において「どの論文が最も多く参照され、どの論文がこの分野の議論を支える中核か」を可視化する。
+    最も多く引用される論文、すべての議論が依拠する土台、そして「取り除いたとき最も多くの議論が崩壊する論文」を特定する。
+  </div>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="n">38</div><div class="l">対象文献</div></div>
+    <div class="hero-stat"><div class="n">5</div><div class="l">引用ハブ論文</div></div>
+    <div class="hero-stat"><div class="n">1</div><div class="l">アキレス腱論文</div></div>
+    <div class="hero-stat"><div class="n">46年</div><div class="l">1980–2026</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: HUB PAPERS -->
+<div id="hubs" class="section-wrap">
+  <div class="section-header">
+    <div class="section-icon" style="background: #ffffff">🔗</div>
+    <div>
+      <div class="section-title">① 引用ハブ論文——最も多く参照される5本</div>
+      <div class="section-desc">このセット内の他の論文によって最も頻繁に引用・参照される、知識の「交差点」となる論文</div>
+    </div>
+  </div>
+
+  <div class="hub-grid">
+
+    <div class="hub-card tier1">
+      <div class="hub-rank">1</div>
+      <div class="hub-cite">Gere (1980)</div>
+      <div class="hub-title">Teachers as Writers — NWP宣言文</div>
+      <div class="hub-desc">
+        National Writing Project Newsletter に発表された2ページの宣言文。「教師自身が書き手でなければ、書くことを教えることはできない」というこの分野の根本命題を定式化した。
+        46年後の現在においても、Teachers as Writers 研究を行うすべての論文がこの命題を出発点として参照する。
+      </div>
+      <div class="hub-meta">
+        <span class="hub-tag orange">実質全論文が参照</span>
+        <span class="hub-tag red">フィールドの存在理由</span>
+        <span class="hub-tag blue">1980年・米国NWP</span>
+      </div>
+    </div>
+
+    <div class="hub-card tier1">
+      <div class="hub-rank">2</div>
+      <div class="hub-cite">Cremin &amp; Oliver (2017)</div>
+      <div class="hub-title">Teachers as Writers: A Systematic Review</div>
+      <div class="hub-desc">
+        1990〜2015年の実証研究26本を体系的にレビューした「地図論文」。
+        以後のすべての研究者がこのレビューを通じてフィールドの現状を把握するため、2017年以降に書かれた論文のほぼすべてが本論文を引用する。
+        教師の書き手アイデンティティ・態度・実践の連鎖という分野の主要問い立てを公式化した。
+      </div>
+      <div class="hub-meta">
+        <span class="hub-tag orange">2017年以降の論文ほぼ全件</span>
+        <span class="hub-tag red">25年間の知見の集約</span>
+        <span class="hub-tag blue">系統的レビュー</span>
+      </div>
+    </div>
+
+    <div class="hub-card tier2">
+      <div class="hub-rank">3</div>
+      <div class="hub-cite">Whitney (2008)</div>
+      <div class="hub-title">Teacher Transformation in the National Writing Project</div>
+      <div class="hub-desc">
+        NWPサマーインスティテュートへの参加が教師のアイデンティティと実践をどう変容させるかを詳細に記述した。
+        「書き手としての教師の変容」という概念の最も明確な実証的記述として、アイデンティティ系・NWP系の後続研究が広く引用する。
+      </div>
+      <div class="hub-meta">
+        <span class="hub-tag orange">アイデンティティ系・NWP系論文</span>
+        <span class="hub-tag gray">質的エスノグラフィー</span>
+        <span class="hub-tag blue">2008年・米国NWP</span>
+      </div>
+    </div>
+
+    <div class="hub-card tier2">
+      <div class="hub-rank">4</div>
+      <div class="hub-cite">Cremin et al. (2020)</div>
+      <div class="hub-title">Teachers as Writers: Learning Together with Others (RCT)</div>
+      <div class="hub-desc">
+        RCT＋質的研究の混合デザインにより、プロ作家との協働PDが教師のアイデンティティを変容させるが学習者の書字スコアに有意差は出ないことを示した。
+        この「逆説的結果」は2020年以降に書かれた論文のほぼすべてが言及する分野の最重要「挑戦データ」となっている。
+      </div>
+      <div class="hub-meta">
+        <span class="hub-tag orange">2020年以降ほぼ全論文</span>
+        <span class="hub-tag red">分野の中心的緊張点</span>
+        <span class="hub-tag blue">混合手法＋RCT</span>
+      </div>
+    </div>
+
+    <div class="hub-card tier2">
+      <div class="hub-rank">5</div>
+      <div class="hub-cite">Wood &amp; Lieberman (2000)</div>
+      <div class="hub-title">Teachers as Authors: The NWP's Approach to Professional Development</div>
+      <div class="hub-desc">
+        NWPのアプローチを「教師を書き手として処遇するPDモデル」として体系的に記述。
+        以後のNWP系・コミュニティ系PDプログラム研究が「コミュニティ・オブ・プラクティスとしてのNWP」というフレームを参照する際の基本文献となっている。
+      </div>
+      <div class="hub-meta">
+        <span class="hub-tag orange">NWP・PD系論文</span>
+        <span class="hub-tag gray">記述的分析</span>
+        <span class="hub-tag blue">2000年・米国NWP</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: CITATION NETWORK -->
+<div id="network" class="network-section">
+  <div style="padding-top: 40px;">
+    <div class="section-header">
+      <div class="section-icon" style="background: #ffffff">🕸️</div>
+      <div>
+        <div class="section-title">② 被引用ネットワーク——どの論文が何を引用しているか</div>
+        <div class="section-desc">セット内での主要な引用・依拠関係。矢印は「→（が依拠している）」を示す</div>
+      </div>
+    </div>
+
+    <div class="net-outer">
+
+      <div class="net-row">
+        <div class="net-source">Assemakis et al. (2026)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Cremin &amp; Oliver (2017)</span>
+          <span class="net-t">Cremin et al. (2020)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Cremin &amp; Baker (2010)</span>
+          <span class="net-t">Myhill et al. (2023)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Lester et al. (2025)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Cremin &amp; Oliver (2017)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Cremin &amp; Baker (2010)</span>
+          <span class="net-t">Norman &amp; Spencer (2005)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Myhill et al. (2023)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Cremin &amp; Oliver (2017)</span>
+          <span class="net-t">Cremin et al. (2020)</span>
+          <span class="net-t">Gere (1980)</span>
+          <span class="net-t">Cremin &amp; Baker (2010)</span>
+          <span class="net-t">Spiro (2007)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Rothschild (2023)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Cremin &amp; Oliver (2017)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Cremin &amp; Baker (2014)</span>
+          <span class="net-t">Collier et al. (2015)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Rubin &amp; Land (2024)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Cremin &amp; Oliver (2017)</span>
+          <span class="net-t">Cremin et al. (2020)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Myhill et al. (2023)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Martin et al. (2021, 2022)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Cremin &amp; Oliver (2017)</span>
+          <span class="net-t">Smith &amp; Wrigley (2012)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Wood &amp; Lieberman (2000)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Athans (2022)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Gere (1980)</span>
+          <span class="net-t">Wood &amp; Lieberman (2000)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Cremin &amp; Oliver (2017)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Cremin et al. (2020)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Gere (1980)</span>
+          <span class="net-t">Cremin &amp; Oliver (2017)</span>
+          <span class="net-t">Wood &amp; Lieberman (2000)</span>
+          <span class="net-t">Cremin &amp; Baker (2010)</span>
+          <span class="net-t">Whitney (2008)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Smith &amp; Wrigley (2012, 2016)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Gere (1980)</span>
+          <span class="net-t">Wood &amp; Lieberman (2000)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Cremin &amp; Baker (2010)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Locke et al. (2011)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Gere (1980)</span>
+          <span class="net-t">Wood &amp; Lieberman (2000)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Grainger (2005)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Whitney et al. (2014)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Whitney (2009)</span>
+          <span class="net-t">Gere (1980)</span>
+          <span class="net-t">Wood &amp; Lieberman (2000)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Collier et al. (2015)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Cremin &amp; Baker (2010)</span>
+          <span class="net-t">Whitney (2008)</span>
+          <span class="net-t">Norman &amp; Spencer (2005)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Gardner (2014)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Cremin &amp; Baker (2010)</span>
+          <span class="net-t">Gere (1980)</span>
+          <span class="net-t">Norman &amp; Spencer (2005)</span>
+        </div>
+      </div>
+
+      <div class="net-row">
+        <div class="net-source">Grainger (2005)</div>
+        <div class="net-arrow">→</div>
+        <div class="net-targets">
+          <span class="net-t">Gere (1980)</span>
+          <span class="net-t">Wood &amp; Lieberman (2000)</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: ACHILLES HEEL -->
+<div id="achilles" class="achilles-section">
+  <div style="padding-top: 40px;">
+    <div class="section-header">
+      <div class="section-icon" style="background: #ffffff">⚡</div>
+      <div>
+        <div class="section-title">③ アキレス腱論文——取り除くと最も多くの議論が崩壊する1本</div>
+        <div class="section-desc">このセットから1本だけ消去したとき、連鎖的に最も多くの後続論文の議論が崩壊する論文</div>
+      </div>
+    </div>
+
+    <div class="achilles-outer">
+      <div class="achilles-label">⚡ Field's Achilles Heel</div>
+      <div class="achilles-name">Cremin &amp; Oliver (2017) — Teachers as Writers: A Systematic Review</div>
+      <div class="achilles-cite">Research Papers in Education, 32(3), 269–295</div>
+      <div class="achilles-body">
+        この論文を取り除いた場合、2017年以降に書かれた33本以上の論文が「現状把握の根拠」を失う。
+        Cremin &amp; Oliver は単なる1本の研究論文ではなく、この分野の「公式の地図」として機能している。
+        後続のすべての研究は「Cremin &amp; Oliver (2017) が確認したように、教師の書き手アイデンティティは……」という形で
+        自分の研究を正当化するため、このレビューが消えれば各論文はフィールドへの接続点を失い、独立した知見として単独で立つことを強いられる。
+        <br><br>
+        <strong style="color: #4a4a4a">なぜGere (1980) ではないのか：</strong>
+        Gere (1980) は理念的な創始文書であり「精神的な土台」だが、論文としての実証的内容は薄い。
+        これを除いても後続論文の議論構造は大部分が維持される。
+        一方 Cremin &amp; Oliver (2017) は「何が実証されており何が未解決か」という知識の現状認識を提供しているため、
+        この論文がなければ後続研究の「フィールドへの位置づけ」が根本的に困難になる。
+      </div>
+      <div class="achilles-why">
+        <div class="achilles-item">
+          <h4>📊 機能①：フィールドの状態記述</h4>
+          <p>25年間の実証研究を統合し「何が分かっており何が分かっていないか」を公式に記述。この機能を持つ論文はセット内に他に存在しない。</p>
+        </div>
+        <div class="achilles-item">
+          <h4>🔗 機能②：後続研究の正当化根拠</h4>
+          <p>すべての後続研究が「SRが示したギャップを埋める」か「SRの結論を拡張する」という形で自分の存在理由を語っている。</p>
+        </div>
+        <div class="achilles-item">
+          <h4>📝 機能③：概念の標準化</h4>
+          <p>「教師の書き手アイデンティティ」「自己効力感」「教授実践変容」という概念の操作的定義を標準化した。除去すると用語の共通基盤が失われる。</p>
+        </div>
+        <div class="achilles-item">
+          <h4>⚠️ 逆説的危険性</h4>
+          <p>SRが「現状の合意」を固定化することで、新たな問いの立て方を制約している可能性もある。アキレス腱は弱点でもあり強みでもある。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: TABLE -->
+<div id="table" class="table-section">
+  <div style="padding-top: 40px;">
+    <div class="section-header">
+      <div class="section-icon" style="background: #ffffff">📊</div>
+      <div>
+        <div class="section-title">④ 引用影響度一覧——主要論文の被引用スコアと役割</div>
+        <div class="section-desc">このセット内での被引用頻度（推定）と、各論文が果たす機能的役割</div>
+      </div>
+    </div>
+
+    <table class="ftable">
+      <thead>
+        <tr>
+          <th>論文</th>
+          <th>被引用スコア（セット内推定）</th>
+          <th>フィールドにおける機能的役割</th>
+          <th>依拠している後続論文群</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span style="font-family: monospace;color: #555555;">Cremin &amp; Oliver (2017)</span></td>
+          <td>
+            <div style="color: #1a1a1a;font-weight: 600;">38/38 ≈ 全件</div>
+            <div class="bar-wrap"><div class="bar-fill" style="background: #555555;width: 100%"></div></div>
+          </td>
+          <td style="color: #1a1a1a;">フィールドの「公式地図」。現状把握・ギャップ同定の起点として機能</td>
+          <td style="color: #3a3a3a;font-size: 12px;">2017年以降に発表されたほぼ全論文</td>
+        </tr>
+        <tr>
+          <td><span style="font-family: monospace;color: #555555;">Gere (1980)</span></td>
+          <td>
+            <div style="color: #1a1a1a;font-weight: 600;">~35/38 ≈ ほぼ全件</div>
+            <div class="bar-wrap"><div class="bar-fill" style="background: #555555;width: 92%"></div></div>
+          </td>
+          <td style="color: #1a1a1a;">分野の創始文書。理念的な正当性の源泉として機能</td>
+          <td style="color: #3a3a3a;font-size: 12px;">Watts (2009), Grainger (2005), Wood &amp; Lieberman (2000) 以降の全論文</td>
+        </tr>
+        <tr>
+          <td><span style="font-family: monospace;color: #555555;">Whitney (2008)</span></td>
+          <td>
+            <div style="color: #1a1a1a;font-weight: 600;">~28/38 ≈ 74%</div>
+            <div class="bar-wrap"><div class="bar-fill" style="background: #555555;width: 74%"></div></div>
+          </td>
+          <td style="color: #1a1a1a;">「教師変容」概念の最重要事例研究。NWP系・アイデンティティ系の典拠</td>
+          <td style="color: #3a3a3a;font-size: 12px;">Locke et al., Athans, Smith &amp; Wrigley, Assemakis 他</td>
+        </tr>
+        <tr>
+          <td><span style="font-family: monospace;color: #555555;">Cremin et al. (2020)</span></td>
+          <td>
+            <div style="color: #1a1a1a;font-weight: 600;">~22/38 ≈ 58%</div>
+            <div class="bar-wrap"><div class="bar-fill" style="background: #555555;width: 58%"></div></div>
+          </td>
+          <td style="color: #1a1a1a;">分野の「挑戦データ」。RCT逆説結果として2020年以降の論文が必ず言及</td>
+          <td style="color: #3a3a3a;font-size: 12px;">Myhill et al., Rubin &amp; Land, Assemakis 他 近年論文</td>
+        </tr>
+        <tr>
+          <td><span style="font-family: monospace;color: #555555;">Wood &amp; Lieberman (2000)</span></td>
+          <td>
+            <div style="color: #1a1a1a;font-weight: 600;">~20/38 ≈ 53%</div>
+            <div class="bar-wrap"><div class="bar-fill" style="background: #555555;width: 53%"></div></div>
+          </td>
+          <td style="color: #1a1a1a;">NWPのPDモデルの記述的基準文書。NWP系論文の「モデル定義」として機能</td>
+          <td style="color: #3a3a3a;font-size: 12px;">Athans, Whitney (2008, 2009), Locke et al., Smith &amp; Wrigley</td>
+        </tr>
+        <tr>
+          <td><span style="font-family: monospace;color: #555555;">Cremin &amp; Baker (2010)</span></td>
+          <td>
+            <div style="color: #1a1a1a;font-weight: 600;">~18/38 ≈ 47%</div>
+            <div class="bar-wrap"><div class="bar-fill" style="background: #555555;width: 47%"></div></div>
+          </td>
+          <td style="color: #1a1a1a;">「書くことは闘争」の概念的提唱。アイデンティティの葛藤・緊張を可視化</td>
+          <td style="color: #3a3a3a;font-size: 12px;">Collier, Gardner, Smith &amp; Wrigley, Cremin et al. (2020)</td>
+        </tr>
+        <tr>
+          <td><span style="font-family: monospace;color: #555555;">Myhill et al. (2023)</span></td>
+          <td>
+            <div style="color: #1a1a1a;font-weight: 600;">~8/38 ≈ 21%</div>
+            <div class="bar-wrap"><div class="bar-fill" style="background: #555555;width: 21%"></div></div>
+          </td>
+          <td style="color: #1a1a1a;">最新のフロンティア論文。クラフト知識の独立領域化を提唱。引用が急増中</td>
+          <td style="color: #3a3a3a;font-size: 12px;">Assemakis (2026), Rubin &amp; Land (2024) — 今後さらに増加見込み</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

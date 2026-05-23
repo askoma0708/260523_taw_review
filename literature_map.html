@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers as Writers ― 文献ランドスケープマップ</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; background: #ffffff; color: #1a1a1a; }
+.page { max-width: 1280px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 1.4em; font-weight: bold; text-align: center; color: #1a1a1a; margin-bottom: 4px; }
+.subtitle { font-size: 0.85em; text-align: center; color: #3a3a3a; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: 1fr 320px; gap: 16px; align-items: start; }
+.map-wrap { background: white; border-radius: 12px; box-shadow: 0 2px 16px #e8e8e8; padding: 16px; position: relative; }
+svg#map { display: block; width: 100%; height: auto; }
+.side { display: flex; flex-direction: column; gap: 12px; }
+.card { background: white; border-radius: 10px; box-shadow: 0 2px 12px #e8e8e8; padding: 16px; }
+.card h2 { font-size: 1em; font-weight: bold; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid #e8e8e8; color: #1a1a1a; }
+.legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.legend-row { display: flex; align-items: flex-start; gap: 8px; }
+.legend-box { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+.legend-text strong { display: block; font-size: 12px; }
+.legend-text span { color: #3a3a3a; font-size: 11px; line-height: 1.4; }
+.contr-item { padding: 8px 10px; border-radius: 6px; margin-bottom: 8px; font-size: 12px; line-height: 1.5; }
+.contr-item.strong { background: #ffffff; border-left: 3px solid #c0c0c0; }
+.contr-item.moderate { background: #ffffff; border-left: 3px solid #d8d8d8; }
+.contr-badge { display: inline-block; font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 10px; margin-bottom: 4px; }
+.contr-badge.strong { background: #eeeeee; color: white; }
+.contr-badge.moderate { background: #eeeeee; color: white; }
+#detail { min-height: 100px; }
+#detail .empty { color: #3a3a3a; font-size: 13px; font-style: italic; }
+#detail .title { font-size: 13px; font-weight: bold; color: #1a1a1a; margin-bottom: 4px; line-height: 1.4; }
+#detail .meta { font-size: 11px; color: #3a3a3a; margin-bottom: 8px; }
+#detail .claim { font-size: 12px; color: #1a1a1a; line-height: 1.6; }
+#detail .framework { font-size: 11px; color: #3a3a3a; margin-top: 6px; font-style: italic; }
+#detail .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+#detail .tag { background: #ffffff; color: #3a3a3a; font-size: 10px; padding: 2px 7px; border-radius: 10px; }
+.section-break { margin-top: 16px; }
+.cluster-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+.cluster-table th { background: #ffffff; padding: 7px 10px; text-align: left; font-size: 11px; color: #3a3a3a; border-bottom: 1px solid #e8e8e8; }
+.cluster-table td { padding: 6px 10px; border-bottom: 1px solid #c8c8c8; vertical-align: top; line-height: 1.4; }
+.cluster-table tr: hover td { background: #f9f9f9; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.all-papers { background: white; border-radius: 12px; box-shadow: 0 2px 16px #e8e8e8; padding: 16px; margin-top: 16px; }
+.all-papers h2 { font-size: 1em; font-weight: bold; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid #e8e8e8; }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    [class*="card"], [class*="row"], [class*="item"], [class*="section"] { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Teachers as Writers ― 文献ランドスケープマップ</h1>
+  <p class="subtitle">縦軸：理論的／概念的 ↔ 実証的／実践的　／　横軸：個人のアイデンティティ焦点 ↔ 社会的・集合的実践焦点</p>
+
+  <div class="grid">
+    <!-- MAP -->
+    <div class="map-wrap">
+      <svg id="map" viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#666"/>
+          </marker>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.15"/>
+          </filter>
+        </defs>
+
+        <!-- AXIS LABELS -->
+        <text x="450" y="18" text-anchor="middle" font-size="11" fill="#666" font-style="italic">▲ 理論的・概念的</text>
+        <text x="450" y="630" text-anchor="middle" font-size="11" fill="#666" font-style="italic">▼ 実証的・実践的</text>
+        <text x="10" y="325" text-anchor="middle" font-size="11" fill="#666" font-style="italic" transform="rotate(-90, 10, 325)">個人のアイデンティティ焦点 ◀</text>
+        <text x="890" y="325" text-anchor="middle" font-size="11" fill="#666" font-style="italic" transform="rotate(90, 890, 325)">▶ 社会的・集合的実践焦点</text>
+
+        <!-- AXIS LINES -->
+        <line x1="50" y1="320" x2="850" y2="320" stroke="#ddd" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="450" y1="30" x2="450" y2="610" stroke="#ddd" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- CLUSTER A: Identity Theory (top-left) -->
+        <rect x="55" y="32" width="380" height="270" rx="10" fill="#dbeafe" fill-opacity="0.5" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="72" y="50" font-size="13" font-weight="bold" fill="#1d4ed8">A: ライター／教師アイデンティティ論</text>
+        <text x="72" y="63" font-size="10" fill="#3b82f6">共通仮定：教師の書き手としてのアイデンティティが教授実践の核</text>
+
+        <!-- CLUSTER C: Communities (top-right) -->
+        <rect x="465" y="32" width="375" height="270" rx="10" fill="#ede9fe" fill-opacity="0.5" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="482" y="50" font-size="13" font-weight="bold" fill="#5b21b6">C: 書くコミュニティ・実践共同体論</text>
+        <text x="482" y="63" font-size="10" fill="#7c3aed">共通仮定：コミュニティ参加が書き手としての教師を形成する</text>
+
+        <!-- CLUSTER B: NWP (bottom-left) -->
+        <rect x="55" y="330" width="375" height="250" rx="10" fill="#d1fae5" fill-opacity="0.5" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="72" y="348" font-size="13" font-weight="bold" fill="#065f46">B: NWP型・専門的発達プログラム</text>
+        <text x="72" y="361" font-size="10" fill="#059669">共通仮定：構造化PD（とくにNWP）が教師変容の鍵</text>
+
+        <!-- CLUSTER D: Craft Knowledge (bottom-right upper) -->
+        <rect x="465" y="330" width="375" height="170" rx="10" fill="#fef3c7" fill-opacity="0.5" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="482" y="348" font-size="13" font-weight="bold" fill="#92400e">D: クラフト知識・教科内容知識論</text>
+        <text x="482" y="361" font-size="10" fill="#d97706">共通仮定：書くことの技法的知識は教育的知識とは別個</text>
+
+        <!-- CLUSTER E: Outcomes (bottom-right lower) -->
+        <rect x="465" y="512" width="375" height="88" rx="10" fill="#fee2e2" fill-opacity="0.5" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="482" y="530" font-size="13" font-weight="bold" fill="#991b1b">E: 教育成果・学習効果</text>
+        <text x="482" y="543" font-size="10" fill="#dc2626">共通仮定：過程重視の書き指導が学習成果を向上させる</text>
+
+        <!-- OVERVIEW center -->
+        <ellipse cx="450" cy="315" rx="55" ry="22" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+        <text x="450" y="312" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">OVERVIEW</text>
+        <text x="450" y="323" text-anchor="middle" font-size="9" fill="#475569">Cremin &amp; Oliver</text>
+        <text x="450" y="333" text-anchor="middle" font-size="9" fill="#475569">2017</text>
+
+        <!-- CONTRADICTION LINES -->
+        <!-- C1: Cremin et al.2020 ←→ Whitney 2008 (strong) -->
+        <line x1="547" y1="220" x2="212" y2="448" stroke="#e53e3e" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.7"/>
+        <!-- C2: Graham&Sandmel ←→ Most NWP papers (wood 2000, alford 2017) -->
+        <line x1="538" y1="543" x2="210" y2="373" stroke="#e53e3e" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.7"/>
+        <!-- C3: Cremin et al.2020 ←→ Graham&Sandmel (both challenge outcomes) -->
+        <line x1="538" y1="543" x2="547" y2="220" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6"/>
+        <!-- C4: Cremin&Baker 2010 ←→ Smith&Wrigley 2012 (individual vs social) -->
+        <line x1="200" y1="82" x2="519" y2="82" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.55"/>
+
+        <!-- EVOLUTION ARROWS (NWP lineage) -->
+        <line x1="91" y1="380" x2="198" y2="380" stroke="#059669" stroke-width="1.5" stroke-opacity="0.5" marker-end="url(#arrow)"/>
+        <line x1="225" y1="380" x2="338" y2="390" stroke="#059669" stroke-width="1.5" stroke-opacity="0.5" marker-end="url(#arrow)"/>
+        <!-- Cremin body of work lineage -->
+        <line x1="88" y1="87" x2="183" y2="87" stroke="#3b82f6" stroke-width="1.2" stroke-opacity="0.45" marker-end="url(#arrow)"/>
+        <line x1="210" y1="87" x2="297" y2="87" stroke="#3b82f6" stroke-width="1.2" stroke-opacity="0.45" marker-end="url(#arrow)"/>
+        <!-- Cremin 2010→2020 -->
+        <line x1="204" y1="96" x2="553" y2="212" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+
+        <!-- === PAPER NODES === -->
+        <!-- Cluster A: Identity (blue) -->
+        <!-- Cremin 2006 -->
+        <circle cx="88" cy="87" r="9" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="cremin-2006" cursor="pointer"/>
+        <text x="88" y="105" text-anchor="middle" font-size="8.5" fill="#1d4ed8" font-weight="bold" pointer-events="none">Cremin</text>
+        <text x="88" y="114" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2006</text>
+        <!-- Cremin & Baker 2010 -->
+        <circle cx="200" cy="87" r="9" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="cremin-baker-2010" cursor="pointer"/>
+        <text x="200" y="105" text-anchor="middle" font-size="8.5" fill="#1d4ed8" font-weight="bold" pointer-events="none">C&amp;B</text>
+        <text x="200" y="114" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2010</text>
+        <!-- Cremin & Baker 2014 -->
+        <circle cx="308" cy="87" r="9" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="cremin-baker-2014" cursor="pointer"/>
+        <text x="308" y="105" text-anchor="middle" font-size="8.5" fill="#1d4ed8" font-weight="bold" pointer-events="none">C&amp;B</text>
+        <text x="308" y="114" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2014</text>
+        <!-- Collier 2015 -->
+        <circle cx="108" cy="160" r="8" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="collier-etal-2015" cursor="pointer"/>
+        <text x="108" y="176" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Collier</text>
+        <text x="108" y="185" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2015</text>
+        <!-- Gardner 2014 -->
+        <circle cx="220" cy="155" r="8" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="gardner-2014" cursor="pointer"/>
+        <text x="220" y="171" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Gardner</text>
+        <text x="220" y="180" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2014</text>
+        <!-- Norman & Spencer 2005 -->
+        <circle cx="355" cy="145" r="8" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="norman-spencer-2005" cursor="pointer"/>
+        <text x="355" y="161" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Norman&amp;</text>
+        <text x="355" y="170" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Sp.2005</text>
+        <!-- Assemakis 2026 -->
+        <circle cx="98" cy="235" r="8" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="assemakis-etal-2026" cursor="pointer"/>
+        <text x="98" y="251" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Assemakis</text>
+        <text x="98" y="260" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2026</text>
+        <!-- Lester 2025 -->
+        <circle cx="218" cy="248" r="8" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="lester-etal-2025" cursor="pointer"/>
+        <text x="218" y="264" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Lester</text>
+        <text x="218" y="273" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2025</text>
+        <!-- Rothschild 2023 -->
+        <circle cx="130" cy="277" r="8" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="rothschild-2023" cursor="pointer"/>
+        <text x="130" y="293" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Rothsch.</text>
+        <text x="130" y="302" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2023</text>
+        <!-- Rubin & Land 2024 -->
+        <circle cx="348" cy="265" r="8" fill="#3b82f6" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="rubin-land-2024" cursor="pointer"/>
+        <text x="348" y="281" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Rubin&amp;</text>
+        <text x="348" y="290" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Land 2024</text>
+        <!-- Whitney 2009 (bridge A↔B) -->
+        <circle cx="258" cy="285" r="8" fill="#3b82f6" stroke="#059669" stroke-width="2.5" filter="url(#shadow)" class="node" data-id="whitney-2009" cursor="pointer"/>
+        <text x="258" y="301" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">Whitney</text>
+        <text x="258" y="310" text-anchor="middle" font-size="8" fill="#1d4ed8" pointer-events="none">2009</text>
+
+        <!-- Cluster C: Communities (purple) -->
+        <!-- Smith & Wrigley 2012 -->
+        <circle cx="519" cy="82" r="9" fill="#7c3aed" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="smith-wrigley-2012" cursor="pointer"/>
+        <text x="519" y="100" text-anchor="middle" font-size="8.5" fill="#5b21b6" font-weight="bold" pointer-events="none">Smith&amp;W</text>
+        <text x="519" y="109" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">2012</text>
+        <!-- Smith & Wrigley 2016 -->
+        <circle cx="628" cy="82" r="8" fill="#7c3aed" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="smith-wrigley-2016" cursor="pointer"/>
+        <text x="628" y="100" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">Smith&amp;W</text>
+        <text x="628" y="109" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">2016</text>
+        <!-- Arrow between them -->
+        <line x1="529" y1="82" x2="617" y2="82" stroke="#7c3aed" stroke-width="1.2" stroke-opacity="0.5" marker-end="url(#arrow)"/>
+        <!-- Dix & Cawkwell 2011 -->
+        <circle cx="501" cy="155" r="8" fill="#7c3aed" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="dix-cawkwell-2011" cursor="pointer"/>
+        <text x="501" y="171" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">Dix&amp;Caw</text>
+        <text x="501" y="180" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">2011</text>
+        <!-- Grainger 2005 -->
+        <circle cx="618" cy="147" r="8" fill="#7c3aed" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="grainger-2005" cursor="pointer"/>
+        <text x="618" y="163" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">Grainger</text>
+        <text x="618" y="172" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">2005</text>
+        <!-- Martin 2021 -->
+        <circle cx="728" cy="110" r="8" fill="#7c3aed" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="martin-etal-2021" cursor="pointer"/>
+        <text x="728" y="126" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">Martin</text>
+        <text x="728" y="135" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">2021</text>
+        <!-- Martin 2022 -->
+        <circle cx="818" cy="147" r="8" fill="#7c3aed" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="martin-etal-2022a" cursor="pointer"/>
+        <text x="818" y="163" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">Martin</text>
+        <text x="818" y="172" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">2022</text>
+        <!-- Arrow Martin 2021→2022 -->
+        <line x1="738" y1="118" x2="808" y2="139" stroke="#7c3aed" stroke-width="1" stroke-opacity="0.45" marker-end="url(#arrow)"/>
+        <!-- Cremin et al. 2020 -->
+        <circle cx="547" cy="220" r="10" fill="#7c3aed" stroke="#e53e3e" stroke-width="2.5" filter="url(#shadow)" class="node" data-id="cremin-etal-2020" cursor="pointer"/>
+        <text x="547" y="238" text-anchor="middle" font-size="8.5" fill="#5b21b6" font-weight="bold" pointer-events="none">Cremin</text>
+        <text x="547" y="247" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">et al.2020</text>
+        <!-- Domaille 2006 -->
+        <circle cx="782" cy="235" r="8" fill="#7c3aed" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="domaille-edwards-2006" cursor="pointer"/>
+        <text x="782" y="251" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">Domaille</text>
+        <text x="782" y="260" text-anchor="middle" font-size="8" fill="#5b21b6" pointer-events="none">2006</text>
+
+        <!-- Cluster B: NWP (green) -->
+        <!-- Gere 1980 -->
+        <circle cx="91" cy="380" r="9" fill="#059669" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="gere-1980" cursor="pointer"/>
+        <text x="91" y="397" text-anchor="middle" font-size="8.5" fill="#065f46" font-weight="bold" pointer-events="none">Gere</text>
+        <text x="91" y="406" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">1980</text>
+        <!-- Wood & Lieberman 2000 -->
+        <circle cx="210" cy="380" r="9" fill="#059669" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="wood-lieberman-2000" cursor="pointer"/>
+        <text x="210" y="397" text-anchor="middle" font-size="8.5" fill="#065f46" font-weight="bold" pointer-events="none">Wood&amp;L</text>
+        <text x="210" y="406" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">2000</text>
+        <!-- Pritchard & Marshall 1994 -->
+        <circle cx="98" cy="455" r="8" fill="#059669" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="pritchard-marshall-1994" cursor="pointer"/>
+        <text x="98" y="471" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">Pritchard</text>
+        <text x="98" y="480" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">1994</text>
+        <!-- Whitney 2008 -->
+        <circle cx="212" cy="448" r="9" fill="#059669" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="whitney-2008" cursor="pointer"/>
+        <text x="212" y="464" text-anchor="middle" font-size="8.5" fill="#065f46" font-weight="bold" pointer-events="none">Whitney</text>
+        <text x="212" y="473" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">2008</text>
+        <!-- Athans 2022 -->
+        <circle cx="108" cy="540" r="8" fill="#059669" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="athans-2022" cursor="pointer"/>
+        <text x="108" y="556" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">Athans</text>
+        <text x="108" y="565" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">2022</text>
+        <!-- Alford & Early 2017 -->
+        <circle cx="290" cy="498" r="8" fill="#059669" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="alford-early-2017" cursor="pointer"/>
+        <text x="290" y="514" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">Alford&amp;</text>
+        <text x="290" y="523" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">Early 2017</text>
+        <!-- Locke et al. 2011 -->
+        <circle cx="368" cy="425" r="8" fill="#059669" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="locke-etal-2011" cursor="pointer"/>
+        <text x="368" y="441" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">Locke</text>
+        <text x="368" y="450" text-anchor="middle" font-size="8" fill="#065f46" pointer-events="none">et al.2011</text>
+
+        <!-- Cluster D: Craft (orange) -->
+        <!-- Myhill 2023 -->
+        <circle cx="510" cy="373" r="10" fill="#d97706" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="myhill-etal-2023" cursor="pointer"/>
+        <text x="510" y="391" text-anchor="middle" font-size="8.5" fill="#92400e" font-weight="bold" pointer-events="none">Myhill</text>
+        <text x="510" y="400" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">et al.2023</text>
+        <!-- Locke 2014 -->
+        <circle cx="608" cy="383" r="8" fill="#d97706" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="locke-2014" cursor="pointer"/>
+        <text x="608" y="399" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">Locke</text>
+        <text x="608" y="408" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">2014</text>
+        <!-- Watts 2007 -->
+        <circle cx="710" cy="373" r="8" fill="#d97706" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="watts-2007" cursor="pointer"/>
+        <text x="710" y="389" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">Watts</text>
+        <text x="710" y="398" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">2007</text>
+        <!-- Watts 2009 -->
+        <circle cx="815" cy="373" r="8" fill="#d97706" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="watts-2009" cursor="pointer"/>
+        <text x="815" y="389" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">Watts</text>
+        <text x="815" y="398" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">2009</text>
+        <!-- Spiro 2007 -->
+        <circle cx="498" cy="458" r="8" fill="#d97706" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="spiro-2007" cursor="pointer"/>
+        <text x="498" y="474" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">Spiro</text>
+        <text x="498" y="483" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">2007</text>
+        <!-- Yeo 2007 -->
+        <circle cx="614" cy="460" r="8" fill="#d97706" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="yeo-2007" cursor="pointer"/>
+        <text x="614" y="476" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">Yeo</text>
+        <text x="614" y="485" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">2007</text>
+        <!-- Sigvardsson 2019 -->
+        <circle cx="725" cy="460" r="8" fill="#d97706" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="sigvardsson-2019" cursor="pointer"/>
+        <text x="725" y="476" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">Sigvardss.</text>
+        <text x="725" y="485" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">2019</text>
+        <!-- Horner 2010 (bridge B-D) -->
+        <circle cx="838" cy="455" r="8" fill="#d97706" stroke="#059669" stroke-width="2.5" filter="url(#shadow)" class="node" data-id="horner-2010" cursor="pointer"/>
+        <text x="838" y="471" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">Horner</text>
+        <text x="838" y="480" text-anchor="middle" font-size="8" fill="#92400e" pointer-events="none">2010</text>
+
+        <!-- Cluster E: Outcomes (red) -->
+        <!-- Graham & Sandmel 2011 -->
+        <circle cx="538" cy="553" r="11" fill="#dc2626" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="graham-sandmel-2011" cursor="pointer"/>
+        <text x="538" y="571" text-anchor="middle" font-size="8.5" fill="#991b1b" font-weight="bold" pointer-events="none">Graham</text>
+        <text x="538" y="580" text-anchor="middle" font-size="8" fill="#991b1b" pointer-events="none">&amp;Sand.2011</text>
+        <!-- Whitney et al. 2014 -->
+        <circle cx="672" cy="553" r="8" fill="#dc2626" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="whitney-etal-2014" cursor="pointer"/>
+        <text x="672" y="569" text-anchor="middle" font-size="8" fill="#991b1b" pointer-events="none">Whitney</text>
+        <text x="672" y="578" text-anchor="middle" font-size="8" fill="#991b1b" pointer-events="none">et al.2014</text>
+        <!-- Nakai 2011 -->
+        <circle cx="800" cy="553" r="8" fill="#dc2626" stroke="white" stroke-width="2" filter="url(#shadow)" class="node" data-id="nakai-2011" cursor="pointer"/>
+        <text x="800" y="569" text-anchor="middle" font-size="8" fill="#991b1b" pointer-events="none">中井</text>
+        <text x="800" y="578" text-anchor="middle" font-size="8" fill="#991b1b" pointer-events="none">2011</text>
+
+        <!-- CONTRADICTION LABELS -->
+        <text x="345" y="210" font-size="9" fill="#e53e3e" font-weight="bold">⚠ C1</text>
+        <text x="490" y="395" font-size="9" fill="#e53e3e" font-weight="bold">⚠ C2</text>
+        <text x="545" y="395" font-size="9" fill="#d97706" font-weight="bold">C3</text>
+        <text x="345" y="78" font-size="9" fill="#d97706" font-weight="bold">C4</text>
+      </svg>
+
+      <!-- MAP FOOTER NOTE -->
+      <p style="font-size: 10px; color: #3a3a3a; margin-top: 8px; text-align: center;">
+        ● 各ノードをクリックすると詳細表示　⚠ 赤の破線 = 強い矛盾　橙の破線 = 中程度の対立　→ = 思想的継承・発展
+        <br>二重ストローク = 複数クラスタにまたがる文献
+      </p>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="side">
+      <!-- Detail card -->
+      <div class="card" id="detail">
+        <h2>📄 論文詳細</h2>
+        <p class="empty">マップ上の論文をクリックすると詳細が表示されます</p>
+      </div>
+
+      <!-- Legend -->
+      <div class="card">
+        <h2>🗂 クラスタ凡例</h2>
+        <div class="legend">
+          <div class="legend-row">
+            <div class="legend-box" style="background: #eeeeee;"></div>
+            <div class="legend-text"><strong>A アイデンティティ論</strong><span>教師の書き手としての自己認識・葛藤に焦点</span></div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-box" style="background: #e2e2e2;"></div>
+            <div class="legend-text"><strong>C コミュニティ・CoP論</strong><span>書くグループ・実践共同体の変容力に焦点</span></div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-box" style="background: #ffffff;"></div>
+            <div class="legend-text"><strong>B NWP型PD論</strong><span>構造化プログラム（とくにNWP）の効果</span></div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-box" style="background: #eeeeee;"></div>
+            <div class="legend-text"><strong>D クラフト知識論</strong><span>教科内容知識・技法的知識に焦点</span></div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-box" style="background: #e2e2e2;"></div>
+            <div class="legend-text"><strong>E 教育成果・実証</strong><span>学習者成果・教授効果の実証研究</span></div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-box" style="background: #eeeeee;"></div>
+            <div class="legend-text"><strong>Overview 系統的レビュー</strong><span>Cremin &amp; Oliver (2017) ― 分野全体を俯瞰</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contradictions -->
+      <div class="card">
+        <h2>⚠ 矛盾・論争ポイント</h2>
+        <div class="contr-item strong">
+          <span class="contr-badge strong">C1 強い矛盾</span><br>
+          <strong>Cremin et al.(2020) vs. NWP論全般</strong><br>
+          「教師のライターアイデンティティは変容したが、生徒の書く力は向上しなかった」(Cremin et al.2020) ← 多くのNWP研究が暗黙に前提する「教師変容→生徒成果」因果を直接否定
+        </div>
+        <div class="contr-item strong">
+          <span class="contr-badge strong">C2 強い矛盾</span><br>
+          <strong>Graham &amp; Sandmel(2011) vs. 過程重視指導の効果仮定</strong><br>
+          メタ分析で「過程的書き指導の効果は限定的、苦手な書き手には効果なし」→ B・Cクラスタの共通仮定を実証的に疑問視
+        </div>
+        <div class="contr-item moderate">
+          <span class="contr-badge moderate">C3 中程度の対立</span><br>
+          <strong>個人アイデンティティ焦点(A) vs. 社会的変容焦点(B・C)</strong><br>
+          Cremin &amp; Baker は「闘争」を個人内側の情動・主体性の問題と見る。一方NWP・CoP論は変容の主要機制を集合的実践に置く
+        </div>
+        <div class="contr-item moderate">
+          <span class="contr-badge moderate">C4 中程度の対立</span><br>
+          <strong>Myhill et al.(2023)の「クラフト知識」 vs. 初期研究の暗黙的前提</strong><br>
+          初期研究は「書くことへの参加 ≒ 指導できる」と暗黙に仮定。Myhill et al. はクラフト知識を教育的知識から切り離して再概念化
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL TABLE -->
+  <div class="all-papers">
+    <h2>📋 全文献リスト（クラスタ別・主要な主張）</h2>
+    <table class="cluster-table">
+      <thead>
+        <tr>
+          <th>クラスタ</th>
+          <th>著者・年</th>
+          <th>主要な主張（1文）</th>
+          <th>注</th>
+        </tr>
+      </thead>
+      <tbody id="paper-table">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TOOLTIP -->
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const PAPERS = {
+  'cremin-2006': { authors:'Cremin, T.', year:2006, cluster:'A', title:'Creativity, uncertainty and discomfort: teachers as writers', claim:'教師が書き手として不確かさやリスクに向き合うことが、創造的な書き指導を可能にする。', framework:'教師の書き手としての発達と創造的教授の関係を研究', tags:['アイデンティティ','創造性','不確かさ','情動'] },
+  'cremin-baker-2010': { authors:'Cremin, T. & Baker, S.', year:2010, cluster:'A', title:'Exploring teacher-writer identities in the classroom: Conceptualising the struggle', claim:'書く授業は「闘争」の場であり、情動的関与・真正性・主体性という個人内要因が教師の書き手ポジショニングを大きく左右する。', framework:'ケーススタディ：アイデンティティのポジショニング理論', tags:['アイデンティティ','主体性','情動','ポジショニング'] },
+  'cremin-baker-2014': { authors:'Cremin, T. & Baker, S.', year:2014, cluster:'A', title:'Exploring the discursively constructed identities of a teacher-writer teaching writing', claim:'教師が意図した書き手ポジションと生徒が認識するポジションの間には継続的なズレがあり、マルチモーダルな方法論が必要。', framework:'マルチモーダル談話分析', tags:['談話分析','アイデンティティ','マルチモーダル'] },
+  'collier-etal-2015': { authors:'Collier et al.', year:2015, cluster:'A', title:'The negotiation and development of writing teacher identities in elementary education', claim:'教員候補者の書き教師アイデンティティは、ロールモデル・過去経験・個人／専門的アイデンティティ間の緊張によって形成される。', framework:'社会文化的視点、初等教育Teacher Ed', tags:['Teacher Ed','アイデンティティ形成','社会文化'] },
+  'gardner-2014': { authors:'Gardner, P.', year:2014, cluster:'A', title:"Becoming a teacher of writing: Primary student teachers reviewing their relationship with writing", claim:'書くプロセスへの明示的参加と自己省察を通じて、学生教師の書き手としての自己効力感は高められる。', framework:'コホート研究（量質混合）', tags:['学生教師','自己効力感','省察'] },
+  'norman-spencer-2005': { authors:'Norman, K.A. & Spencer, B.H.', year:2005, cluster:'A', title:'Our lives as writers: Examining preservice teachers\' experiences and beliefs', claim:'教員候補者の書き指導観は自分自身の書く経験と信念によって形成されており、それが指導概念に直結している。', framework:'学前期教師の信念研究', tags:['信念','学前期教師','書く経験'] },
+  'assemakis-etal-2026': { authors:'Assemakis et al.', year:2026, cluster:'A', title:'A shift in writer identity: teacher reflections on how their sense of self as writers informs practice', claim:'批判的情動省察を伴う協働的な書き活動への持続的参加が、書き手アイデンティティと教授実践の変容を生む。', framework:'民族誌的位置づけ、批判的情動省察理論', tags:['アイデンティティ変容','省察','協働','最新'] },
+  'lester-etal-2025': { authors:'Lester et al.', year:2025, cluster:'A', title:'We write because we care: Developing your writerly identity', claim:'教師が書き手アイデンティティを発展させる動機の核には、生徒への「ケア」という情動的コミットメントがある。', framework:'実践ガイド／情動的・専門的次元', tags:['writerly identity','ケア','情動'] },
+  'rothschild-2023': { authors:'Rothschild', year:2023, cluster:'A', title:'Responding to writerly identity', claim:'教師の新興書き手アイデンティティを承認し応答することが、書き指導への自信形成を支える。', framework:'書き手アイデンティティの承認・応答プロセス', tags:['writerly identity','承認','自信'] },
+  'rubin-land-2024': { authors:'Rubin, J.C. & Land, C.L.', year:2024, cluster:'A', title:'Beyond pedagogy', claim:'教師が書き手として発達することは、教授技法を超えた包括的な専門的・個人的成長を包む。', framework:'教師の書き手発達の拡張的概念化', tags:['専門的成長','Beyond pedagogy'] },
+  'whitney-2009': { authors:'Whitney, A.E.', year:2009, cluster:'A', title:'Writer, teacher, person: Tensions between personal and professional writing in a NWP summer institute', claim:'個人的書き手アイデンティティと専門家としての役割の間の緊張が、NWPインスティテュートを通じて統合される。', framework:'エスノグラフィー、NWP夏期インスティテュート', tags:['NWP','アイデンティティ統合','緊張','橋渡し的文献'], bridge:'B' },
+
+  'smith-wrigley-2012': { authors:'Smith, J. & Wrigley, S.', year:2012, cluster:'C', title:"What has writing ever done for us?: The power of teachers' writing groups", claim:'教師の書くグループへの参加は、自信を高め教授実践を変える変容的経験をもたらす。', framework:'教師の書くグループの実践研究', tags:['書くグループ','変容','専門的共同体'] },
+  'smith-wrigley-2016': { authors:'Smith, J. & Wrigley, S.', year:2016, cluster:'C', title:"Introducing teachers' writing groups", claim:"教師の書くグループは、教師が書き手として発達し互いの成長を支え合うための構造化された空間を提供する。", framework:'実践的手引き・書くグループ運営', tags:['書くグループ','CoP','実践ガイド'] },
+  'dix-cawkwell-2011': { authors:'Dix, S. & Cawkwell, G.', year:2011, cluster:'C', title:'The influence of peer group response: Building a teacher and student expertise in the writing classroom', claim:'書くワークショップにおけるピア応答が教師の専門的アイデンティティと自己効力感を変容させ、授業実践に転移する。', framework:'実践共同体、NWPモデル、ニュージーランド', tags:['ピア応答','CoP','自己効力感','NZ'] },
+  'grainger-2005': { authors:'Grainger, T.', year:2005, cluster:'C', title:'Teachers as writers: learning together', claim:'教師と学生教師は自分のレベルで実際に書き、プロセスを省察する機会を持つことで書き指導の質が高まる。', framework:'2年間の実践研究（アンケート・観察・インタビュー）', tags:['省察','authentic modelling','書くプロセス'] },
+  'martin-etal-2021': { authors:'Martin, A. et al.', year:2021, cluster:'C', title:"Narratives of professional development in a teachers' creative writing group", claim:'教師の創作書きグループへの参加は、情動的・専門的成長を支える省察的語りを生む。', framework:'ナラティブ分析、フィンランド', tags:['ナラティブ','創作書き','専門的発達'] },
+  'martin-etal-2022a': { authors:'Martin, A. et al.', year:2022, cluster:'C', title:'Teachers as writing students: Narratives of professional development in a leisure-time creative writing community', claim:'余暇の創作書きコミュニティに生徒として参加することで、教師の専門的アイデンティティが変容し書き指導への関与が深まる。', framework:'ナラティブ分析、余暇的創作共同体', tags:['創作共同体','余暇','アイデンティティ変容','フィンランド'] },
+  'cremin-etal-2020': { authors:'Cremin, T. et al.', year:2020, cluster:'C', title:'Teachers as writers: Learning together with others', claim:'専門的作家との協働を通じて教師の書き手アイデンティティは大きく変容したが、生徒の書く力の向上は見られなかった。', framework:'質的観察 + RCT（混合手法）', tags:['⚠矛盾C1','RCT','アイデンティティ変容','成果なし'] },
+  'domaille-edwards-2006': { authors:'Domaille, K. & Edwards, J.', year:2006, cluster:'C', title:'Partnerships for learning: extending knowledge and understanding of creative writing processes in the ITT year', claim:'創作書きプロセスへの直接参加と経験教師とのパートナーシップが、初任者教師の教科知識と専門的発達を強化する。', framework:'PGCE英語コース内の授業開発プロジェクト', tags:['ITT','創作書き','パートナーシップ'] },
+
+  'gere-1980': { authors:'Gere, A.', year:1980, cluster:'B', title:'Teachers as writers', claim:'教師は書き手のアイデンティティを持ち書くプロセスをモデル示すことで、書き指導を効果的に行うべきである。', framework:'NWP創設期の基礎的論考', tags:['NWP起源','書き手モデル','基礎論文'] },
+  'wood-lieberman-2000': { authors:'Wood, D.R. & Lieberman, A.', year:2000, cluster:'B', title:"Teachers as authors: the National Writing Project's approach to professional development", claim:'教師を「著者」として位置づけるNWPの専門的発達モデルは、教師自身の書く経験に根ざした効果的なアプローチを提供する。', framework:'NWPの専門的発達原理の分析', tags:['NWP','Teachers as authors','PD原理'] },
+  'pritchard-marshall-1994': { authors:'Pritchard, R.J. & Marshall, J.C.', year:1994, cluster:'B', title:'Evaluation of a tired model for staff development in writing', claim:'教師を書き手として発達させることを重視するスタッフ開発モデルは、自信と書き指導実践の両方を向上させる。', framework:'PD評価研究（早期実証研究）', tags:['PD評価','自信向上','初期研究'] },
+  'whitney-2008': { authors:'Whitney, A.', year:2008, cluster:'B', title:'Teacher transformation in the National Writing Project', claim:'NWPインスティテュートへの参加は、教師の書き手アイデンティティと書き指導実践に顕著な変容をもたらす。', framework:'NWP変容効果の実証研究', tags:['NWP','教師変容','アイデンティティ','PD'] },
+  'athans-2022': { authors:'Athans, K.', year:2022, cluster:'B', title:'The mystique of the National Writing Project', claim:'NWP参加者全員が自己効力感を発達させ、大多数が書き手アイデンティティと教授実践に変容的変化を経験した。', framework:'解釈的現象学的分析（自己効力感理論）', tags:['NWP','自己効力感','IPA','変容'] },
+  'alford-early-2017': { authors:'Alford, K. & Early, J.S.', year:2017, cluster:'B', title:'Take time to write!: A teacher\'s story of writing within a community of teacher writers', claim:'NWP夏期インスティテュートへの参加は書く実践と教授法の両方を変容させ、書くことへの投資が書き指導を改善する。', framework:'ELA教師のケーススタディ（NWP ASI）', tags:['NWP','書くコミュニティ','事例研究'] },
+  'locke-etal-2011': { authors:'Locke, T. et al.', year:2011, cluster:'B', title:"New Zealand teachers respond to the 'national writing project' experience", claim:'書き中心のPDへの関与は書きに対する教師の概念と教授実践の変化をもたらすが、実践への影響には不確実性も残る。', framework:'NZにおけるNWPアダプトモデルの記録', tags:['NWP','NZ','PD','実践変容の限界'] },
+
+  'myhill-etal-2023': { authors:'Myhill, D., Cremin, T. & Oliver, L.', year:2023, cluster:'D', title:'Writing as a craft: Re-considering teacher subject content knowledge for teaching writing', claim:'「書きをいかに形作るか」というクラフト知識は書き教授の核心であり、教育的知識とは別個に概念化される必要がある。', framework:'クラフト知識と教科内容知識の理論的再検討', tags:['クラフト知識','subject knowledge','教科内容知識'] },
+  'locke-2014': { authors:'Locke, T.', year:2014, cluster:'D', title:'Developing writing teachers: practical ways for teacher-writers to transform their classroom practice', claim:'教師は書き手として意図的に参加し自身の作文プロセスを省察することで、教室の書き実践を変容させられる。', framework:'教師の書き手発達のための実践的リソース', tags:['実践変容','書き手発達','省察'] },
+  'watts-2007': { authors:'Watts, J.H.', year:2007, cluster:'D', title:'Writing teachers become writers: teachers plan writing instruction based on their own development as writers', claim:'教師の専門的書き手としての発達は、書き指導の計画と授業構成に直接影響を与える。', framework:'書き手発達と指導計画の関係分析', tags:['指導計画','書き手発達','クラフト'] },
+  'watts-2009': { authors:'Watts, J.H.', year:2009, cluster:'D', title:'In my view: Teachers as writers', claim:'書き手アイデンティティを持つことで、教師は書くプロセスへの理解を深め書き指導を改善できる。', framework:'意見論文・提言', tags:['書き手アイデンティティ','指導改善','提言'] },
+  'spiro-2007': { authors:'Spiro, J.', year:2007, cluster:'D', title:'Teaching poetry: writing poetry — teaching as a writer', claim:'詩を自ら書く教師は詩のクラフトへの深い理解と効果的な教授実践を発達させる。', framework:'詩の書きと詩の教授の関係研究', tags:['詩教育','クラフト','teacher as writer'] },
+  'yeo-2007': { authors:'Yeo, M.', year:2007, cluster:'D', title:"New literacies, alternative texts: Teachers' conceptualisations of composition and literacy", claim:'教師の書き手としての構成・リテラシー概念が、彼らの教授実践と生徒への書く機会を形作る。', framework:'教師の個人的概念と指導実践の関係', tags:['リテラシー','構成概念','新しいリテラシー'] },
+  'sigvardsson-2019': { authors:'Sigvardsson, A.', year:2019, cluster:'D', title:"Don't Fear Poetry! Secondary teachers' key strategies for engaging pupils", claim:'詩に自信を持つ教師は、中等生徒が詩への不安を克服するための効果的な方略を活用できる。', framework:'教師の詩指導方略研究、スウェーデン', tags:['詩教育','教師の自信','中等教育','スウェーデン'] },
+  'horner-2010': { authors:'Horner, S.', year:2010, cluster:'D', title:'Magic dust that lasts: Writers in School', claim:'作家招聘プログラムは教師の書き指導アプローチに持続的かつ変容的な影響を与える。', framework:'Writers in School事業報告', tags:['作家招聘','PD','持続的変化','橋渡し的文献'], bridge:'B' },
+
+  'graham-sandmel-2011': { authors:'Graham, S. & Sandmel, K.', year:2011, cluster:'E', title:'The process writing approach: A meta-analysis', claim:'過程的書き指導は書きの質に限定的な改善をもたらすにとどまり、モチベーション向上や苦手な書き手への効果は確認されない。', framework:'メタ分析（29の実験・準実験研究）', tags:['⚠矛盾C2','メタ分析','過程的書き指導','効果限定的'] },
+  'whitney-etal-2014': { authors:'Whitney, A.E. et al.', year:2014, cluster:'E', title:"Understanding teachers' writing: authority in talk and texts", claim:'教室文脈における書き教師のオーソリティは、自身の書き実践と談話的実践を通じて構築される。', framework:'オーソリティの談話分析的構築', tags:['オーソリティ','談話分析','書き実践'] },
+  'nakai-2011': { authors:'中井悠加', year:2011, cluster:'E', title:'書くことの学びをどう促すのか', claim:'教師が自身の書くプロセスを理解することで、生徒の書く学びを効果的に支援できる。', framework:'書くことの学習促進研究（日本語文献）', tags:['日本語文献','書くプロセス','学習支援'] },
+
+  'cremin-oliver-2017': { authors:'Cremin, T. & Oliver, L.', year:2017, cluster:'Overview', title:'Teachers as writers: a systematic review', claim:'教師は書きへの狭い概念と低い自信・ネガティブな書き歴を持つが、PDプログラムは態度と自己認識の再形成を可能にする。', framework:'系統的文献レビュー（1990–2015）', tags:['系統的レビュー','Overview','分野全体'] }
+};
+
+const CLUSTER_COLORS = { A:'#3b82f6', B:'#059669', C:'#7c3aed', D:'#d97706', E:'#dc2626', Overview:'#64748b' };
+const CLUSTER_NAMES = { A:'A アイデンティティ論', B:'B NWP型PD論', C:'C コミュニティ・CoP論', D:'D クラフト知識論', E:'E 教育成果・実証', Overview:'Overview' };
+
+// Build table
+const tbody = document.getElementById('paper-table');
+const order = ['Overview','A','C','B','D','E'];
+order.forEach(cl => {
+  Object.entries(PAPERS).filter(([,p]) => p.cluster === cl).sort((a,b)=>a[1].year-b[1].year).forEach(([id,p]) => {
+    const tr = document.createElement('tr');
+    const flags = (p.tags||[]).filter(t=>t.startsWith('⚠')).map(t=>`<span style="color: #555555;font-weight: bold;font-size: 11px">${t}</span>`).join(' ');
+    const bridge = p.bridge ? `<span style="color: #3a3a3a;font-size: 11px">🔗 クラスタ${p.bridge}と橋渡し</span>` : '';
+    tr.innerHTML = `
+      <td><span class="dot" style="background: ${CLUSTER_COLORS[cl]}"></span>${CLUSTER_NAMES[cl]}</td>
+      <td style="white-space: nowrap">${p.authors}<br><small style="color: #3a3a3a">${p.year}</small></td>
+      <td>${p.claim} ${flags} ${bridge}</td>
+      <td>${(p.tags||[]).filter(t=>!t.startsWith('⚠')).map(t=>`<span style="font-size: 10px;background: #ffffff;padding: 1px 5px;border-radius: 8px;color: #3a3a3a">${t}</span>`).join(' ')}</td>
+    `;
+    tr.style.cursor = 'pointer';
+    tr.addEventListener('click', () => showDetail(id));
+    tbody.appendChild(tr);
+  });
+});
+
+// Node interactions
+function showDetail(id) {
+  const p = PAPERS[id];
+  if (!p) return;
+  const detail = document.getElementById('detail');
+  detail.innerHTML = `
+    <h2>📄 論文詳細</h2>
+    <div class="title">${p.title}</div>
+    <div class="meta">${p.authors} (${p.year}) ― <span style="color: ${CLUSTER_COLORS[p.cluster]};font-weight: bold">${CLUSTER_NAMES[p.cluster]}</span></div>
+    <div class="claim"><strong>主要な主張：</strong>${p.claim}</div>
+    <div class="framework"><strong>方法論・枠組み：</strong>${p.framework}</div>
+    <div class="tags">${(p.tags||[]).map(t=>`<span class="tag" style="${t.startsWith('⚠')?'background: #fde8e8;color: #3a3a3a;': ''}">${t}</span>`).join('')}</div>
+  `;
+  // Highlight node
+  document.querySelectorAll('.node').forEach(n => {
+    n.setAttribute('opacity', n.dataset.id === id ? '1' : '0.5');
+    if (n.dataset.id === id) { n.setAttribute('r', parseFloat(n.getAttribute('r')) + 2); }
+  });
+  setTimeout(() => {
+    document.querySelectorAll('.node').forEach(n => {
+      n.setAttribute('opacity','1');
+      const baseR = {'cremin-etal-2020':10,'graham-sandmel-2011':11,'myhill-etal-2023':10,'cremin-oliver-2017':0};
+      const origR = {'cremin-2006':9,'cremin-baker-2010':9,'cremin-baker-2014':9,'collier-etal-2015':8,'gardner-2014':8,'norman-spencer-2005':8,'assemakis-etal-2026':8,'lester-etal-2025':8,'rothschild-2023':8,'rubin-land-2024':8,'whitney-2009':8,'smith-wrigley-2012':9,'smith-wrigley-2016':8,'dix-cawkwell-2011':8,'grainger-2005':8,'martin-etal-2021':8,'martin-etal-2022a':8,'cremin-etal-2020':10,'domaille-edwards-2006':8,'gere-1980':9,'wood-lieberman-2000':9,'pritchard-marshall-1994':8,'whitney-2008':9,'athans-2022':8,'alford-early-2017':8,'locke-etal-2011':8,'myhill-etal-2023':10,'locke-2014':8,'watts-2007':8,'watts-2009':8,'spiro-2007':8,'yeo-2007':8,'sigvardsson-2019':8,'horner-2010':8,'graham-sandmel-2011':11,'whitney-etal-2014':8,'nakai-2011':8};
+      if (origR[n.dataset.id]) n.setAttribute('r', origR[n.dataset.id]);
+    });
+  }, 1500);
+}
+
+document.querySelectorAll('.node').forEach(node => {
+  node.addEventListener('click', function() {
+    showDetail(this.dataset.id);
+  });
+  node.addEventListener('mouseenter', function(e) {
+    const p = PAPERS[this.dataset.id];
+    if (!p) return;
+    const tt = document.getElementById('tooltip');
+    tt.innerHTML = `<strong>${p.authors} (${p.year})</strong><br>${p.title}<br><span style="opacity: 0.8;font-size: 11px">${p.claim.substring(0,80)}…</span>`;
+    tt.style.display = 'block';
+    tt.style.left = (e.clientX + 12) + 'px';
+    tt.style.top = (e.clientY - 10) + 'px';
+  });
+  node.addEventListener('mousemove', function(e) {
+    const tt = document.getElementById('tooltip');
+    tt.style.left = (e.clientX + 12) + 'px';
+    tt.style.top = (e.clientY - 10) + 'px';
+  });
+  node.addEventListener('mouseleave', function() {
+    document.getElementById('tooltip').style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>

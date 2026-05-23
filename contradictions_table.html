@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teachers as Writers ― 主張の矛盾・論争マトリクス</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; background: #ffffff; color: #1a1a1a; font-size: 14px; }
+.page { max-width: 1400px; margin: 0 auto; padding: 24px 20px; }
+h1 { font-size: 1.35em; font-weight: bold; color: #1a1a1a; margin-bottom: 4px; }
+.subtitle { font-size: 0.85em; color: #3a3a3a; margin-bottom: 20px; }
+
+/* Filter buttons */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.filter-btn { padding: 5px 14px; border-radius: 20px; border: 1px solid #e8e8e8; background: white; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.filter-btn.active { color: white; border-color: transparent; }
+.filter-btn.all.active { background: #ebebeb; }
+.filter-btn.strong.active { background: #e2e2e2; }
+.filter-btn.moderate.active { background: #eeeeee; }
+.filter-btn.minor.active { background: #eeeeee; }
+
+/* TABLE */
+.table-wrap { background: white; border-radius: 12px; box-shadow: 0 2px 16px #e8e8e8; overflow: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: #ffffff; color: white; }
+thead th { padding: 12px 14px; text-align: left; font-size: 12px; font-weight: 600; white-space: nowrap; }
+tbody tr { border-bottom: 1px solid #c8c8c8; transition: background 0.15s; }
+tbody tr: hover { background: #f8faff; }
+tbody tr.hidden { display: none; }
+td { padding: 14px 14px; vertical-align: top; line-height: 1.6; font-size: 13px; }
+td: first-child { width: 36px; text-align: center; font-weight: bold; color: #555555; font-size: 12px; }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; white-space: nowrap; }
+.badge.strong { background: #ffffff; color: #3a3a3a; border: 1px solid #d8d8d8; }
+.badge.moderate { background: #ffffff; color: #3a3a3a; border: 1px solid #e8e8e8; }
+.badge.minor { background: #ffffff; color: #3a3a3a; border: 1px solid #d8d8d8; }
+
+.claim-box { background: #ffffff; border-left: 3px solid #c8c8c8; padding: 8px 10px; border-radius: 0 6px 6px 0; margin-bottom: 6px; }
+.claim-box.sideA { border-left-color: #c0c0c0; }
+.claim-box.sideB { border-left-color: #c0c0c0; }
+.claim-label { font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+.sideA .claim-label { color: #3a3a3a; }
+.sideB .claim-label { color: #3a3a3a; }
+.cite { font-size: 11px; color: #555555; font-style: italic; }
+
+.reason-box { font-size: 12.5px; line-height: 1.7; }
+.reason-tag { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 10px; margin-right: 4px; margin-bottom: 3px; font-weight: 600; }
+.reason-tag.method { background: #ffffff; color: #3a3a3a; }
+.reason-tag.data { background: #ffffff; color: #3a3a3a; }
+.reason-tag.context { background: #ffffff; color: #3a3a3a; }
+.reason-tag.theory { background: #ffffff; color: #3a3a3a; }
+.reason-tag.era { background: #ffffff; color: #3a3a3a; }
+
+.implication { font-size: 12px; color: #3a3a3a; background: #ffffff; border: 1px solid #e8e8e8; padding: 8px 10px; border-radius: 6px; margin-top: 4px; }
+.implication: :before { content: '💡 '; }
+
+.topic-head { font-weight: bold; color: #1a1a1a; margin-bottom: 6px; font-size: 13.5px; }
+
+/* Summary bar */
+.summary { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.summary-card { background: white; border-radius: 10px; padding: 12px 18px; box-shadow: 0 2px 8px #e8e8e8; flex: 1; min-width: 160px; text-align: center; }
+.summary-card .num { font-size: 2em; font-weight: bold; }
+.summary-card .label { font-size: 11px; color: #3a3a3a; }
+.num.strong { color: #3a3a3a; }
+.num.moderate { color: #555555; }
+.num.minor { color: #555555; }
+.num.total { color: #3a3a3a; }
+
+  /* ===== PRINT / PDF ===== */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { size: A3 landscape; margin: 10mm 12mm; }
+    nav { position: static !important;  break-after: avoid; }
+    [class*="card"], [class*="row"], [class*="item"], [class*="section"] { break-inside: avoid !important; page-break-inside: avoid !important; }
+    .section-header, h2, h3 { break-after: avoid !important; page-break-after: avoid !important; }
+    * { transition: none !important; transform: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Teachers as Writers ― 主張の矛盾・論争マトリクス</h1>
+  <p class="subtitle">全38文献から抽出した直接的・間接的矛盾の体系的整理 ／ 博士論文リサーチ用</p>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="summary-card"><div class="num total">10</div><div class="label">矛盾・論争 総数</div></div>
+    <div class="summary-card"><div class="num strong">3</div><div class="label">⚫ 強い矛盾（実証的に直接対立）</div></div>
+    <div class="summary-card"><div class="num moderate">4</div><div class="label">🔶 中程度（理論・前提の対立）</div></div>
+    <div class="summary-card"><div class="num minor">3</div><div class="label">🔹 小さな対立（強調点・方法の相違）</div></div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn all active" onclick="filter('all')">すべて表示</button>
+    <button class="filter-btn strong" onclick="filter('strong')">⚫ 強い矛盾のみ</button>
+    <button class="filter-btn moderate" onclick="filter('moderate')">🔶 中程度のみ</button>
+    <button class="filter-btn minor" onclick="filter('minor')">🔹 小さな対立のみ</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th style="min-width: 100px">強度</th>
+          <th style="min-width: 180px">矛盾のテーマ</th>
+          <th style="min-width: 280px">立場A（肯定・支持側）</th>
+          <th style="min-width: 280px">立場B（批判・反論側）</th>
+          <th style="min-width: 300px">食い違いの理由</th>
+          <th style="min-width: 220px">研究上の含意</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- 1 -->
+        <tr data-level="strong">
+          <td>1</td>
+          <td><span class="badge strong">⚫ 強い矛盾</span></td>
+          <td>
+            <div class="topic-head">「教師変容 → 生徒の書く力向上」<br>の因果仮定</div>
+            <small style="color: #3a3a3a">分野最大の未解決問題</small>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A</div>
+              教師がNWPやPDを通じて書き手として変容すれば、教授実践が改善され、生徒の書く力も向上する。
+              <div class="cite">Wood &amp; Lieberman (2000)；Whitney (2008)；Athans (2022)；Alford &amp; Early (2017)；Locke et al. (2011)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B</div>
+              専門的作家との協働により教師のアイデンティティ・実践は有意に変容したが、ランダム化比較試験（RCT）では生徒の書く力の統計的改善は確認されなかった。
+              <div class="cite">Cremin et al. (2020)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag method">手法</span>立場Aは質的自己報告・面接・ポートフォリオを用いており、教師の変容を「主観的に認識された成果」として測定。Cremin et al.はRCTで外部評価された生徒の成果物を指標とした。<br><br>
+            <span class="reason-tag data">データ</span>質的研究では教師・生徒の語りによるポジティブバイアスが入りやすい。RCTは個人差のノイズを除去するが、変容を捉えるには観察期間が短い可能性がある。<br><br>
+            <span class="reason-tag context">文脈</span>NWP研究は「変容が起きた人の語り」（生存者バイアス）を収集しやすい。Cremin et al.は通常学校のランダム抽出サンプル。
+          </td>
+          <td><div class="implication">教師変容と生徒成果の間に直線的因果を想定することは実証的に危険。「変容のメカニズム」と「成果に至るまでの時間的ラグ」の精緻な検討が必要。</div></td>
+        </tr>
+
+        <!-- 2 -->
+        <tr data-level="strong">
+          <td>2</td>
+          <td><span class="badge strong">⚫ 強い矛盾</span></td>
+          <td>
+            <div class="topic-head">過程的書き指導（Process Writing）の実証的効果</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A</div>
+              教師が自ら書き、過程を体験することで過程中心の書き指導が実現し、生徒の書く力を育てる。
+              <div class="cite">Grainger (2005)；Locke (2014)；Watts (2007)；Whitney (2008)；NWP関連研究全般</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B</div>
+              29研究のメタ分析の結果、過程的書き指導は書きの質に限定的な改善をもたらすにとどまり、動機づけの向上も、特に書くことが苦手な学習者への効果も統計的に確認されない。
+              <div class="cite">Graham &amp; Sandmel (2011)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag method">手法</span>個別事例・実践報告 vs メタ分析（効果量の統計的統合）。メタ分析は内的妥当性を重視し、個別研究の文脈的豊かさを捨象する。<br><br>
+            <span class="reason-tag data">データ</span>「過程的指導」の定義が研究ごとに異なる（最小限の定義 vs 教師の書き手経験を含む広義）。効果の対象（全生徒 vs 苦手な書き手）の違いが大きい。<br><br>
+            <span class="reason-tag era">時代</span>過程的書き指導の実践研究はほぼ1980〜2000年代の北米。メタ分析はその時代の研究プール全体を評価。
+          </td>
+          <td><div class="implication">「書き手としての教師」論の実践的根拠の脆弱性を示唆。指導の何が・誰に・どの条件で効くかという「条件付き効果」の問いが必要。</div></td>
+        </tr>
+
+        <!-- 3 -->
+        <tr data-level="strong">
+          <td>3</td>
+          <td><span class="badge strong">⚫ 強い矛盾</span></td>
+          <td>
+            <div class="topic-head">書き指導における苦手な書き手（Struggling Writers）への対応</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A</div>
+              教師が書き手として自信を持ち過程的指導を行うことで、あらゆる学習者の書く力を伸ばせる。
+              <div class="cite">Grainger (2005)；Locke (2014)；Whitney (2008)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B</div>
+              過程的書き指導は、書くことが苦手な学習者（struggling writers）には効果がないどころか逆効果の可能性がある。
+              <div class="cite">Graham &amp; Sandmel (2011)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag data">データ</span>立場Aの研究はほぼ「平均的な書き手」を対象とし、ニーズを持つ学習者を分析から除外または混在させている。<br><br>
+            <span class="reason-tag method">手法</span>Graham &amp; Sandmelはサブグループ分析を実施し、苦手な書き手に限定した効果量を算出。個別実践研究ではこの粒度の分析はほぼ不在。<br><br>
+            <span class="reason-tag context">文脈</span>特別支援教育・インクルーシブ教育の視点が、teachers as writers研究には体系的に欠落している。
+          </td>
+          <td><div class="implication">「教師が書くことで全生徒に利益がある」という普遍主義的主張は再検討が必要。差異化・個別化の視点を組み込んだ研究デザインが求められる。</div></td>
+        </tr>
+
+        <!-- 4 -->
+        <tr data-level="moderate">
+          <td>4</td>
+          <td><span class="badge moderate">🔶 中程度</span></td>
+          <td>
+            <div class="topic-head">アイデンティティ変容の主要機制：<br>個人内要因 vs 社会的実践</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A：個人内アプローチ</div>
+              書く授業は「闘争（struggle）」の場であり、情動的関与・真正性・主体性という個人内要因が教師の書き手ポジショニングを決定的に規定する。
+              <div class="cite">Cremin &amp; Baker (2010)；Cremin &amp; Baker (2014)；Cremin (2006)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B：社会的実践アプローチ</div>
+              変容は実践共同体への参加・ピア応答・共同書き活動という社会的プロセスを通じて生じる。個人の内的変化は社会的参加の産物である。
+              <div class="cite">Wood &amp; Lieberman (2000)；Smith &amp; Wrigley (2012, 2016)；Dix &amp; Cawkwell (2011)；Martin et al. (2021, 2022)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag theory">理論</span>立場Aは心理学的アイデンティティ理論（Gee, Holland et al.）に依拠。立場Bはヴィゴツキー的社会文化理論・レイヴとウェンガーの実践共同体論に依拠。<br><br>
+            <span class="reason-tag method">手法</span>Cremin &amp; Bakerはケーススタディ・言説分析で個人を深く追跡。社会的アプローチはグループ・プログラム全体を分析単位とする。<br><br>
+            <span class="reason-tag context">文脈</span>英国の通常教室（C&B）vs 米国NWPや英国書くグループという、そもそも異なる実践文脈を研究している。
+          </td>
+          <td><div class="implication">「個人のアイデンティティ変容」と「社会的参加」は対立ではなく相互構成的な可能性がある。両者を統合する理論的枠組みが研究的ギャップとして存在する。</div></td>
+        </tr>
+
+        <!-- 5 -->
+        <tr data-level="moderate">
+          <td>5</td>
+          <td><span class="badge moderate">🔶 中程度</span></td>
+          <td>
+            <div class="topic-head">クラフト知識（Craft Knowledge）の独自性と位置づけ</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A（暗黙的前提）</div>
+              教師が書く経験を積み書き手アイデンティティを持てば、書くことの知識は自然に指導に活かせる（書く経験 ≒ 指導できる）。
+              <div class="cite">Gere (1980)；Grainger (2005)；Whitney (2008)；Wood &amp; Lieberman (2000)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B（明示的再概念化）</div>
+              クラフト知識（テクストをいかに形作るかの技法的理解）は教育的知識とは本質的に異なる独立した知識領域であり、書く経験だけでは習得されない。
+              <div class="cite">Myhill, Cremin &amp; Oliver (2023)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag era">時代</span>初期研究（1980〜2010年代）は教師の書く「経験」と「動機づけ」に焦点。Myhill et al. (2023)はShulmanのPCK理論の発展を踏まえた2020年代の知識論的転換。<br><br>
+            <span class="reason-tag theory">理論</span>教師知識論の発展（PCK→教科内容知識の精緻化）が背景。クラフト知識概念は「経験主義的学習」から「精緻な概念学習」へのパラダイムシフトを示す。<br><br>
+            <span class="reason-tag method">手法</span>Myhill et al.はCreminらとの協働プロジェクトから生まれており、実証的実践研究の蓄積が理論的精緻化を促した。
+          </td>
+          <td><div class="implication">「書かせるだけ」のPDプログラムの限界を示唆。クラフト知識の明示的指導・概念化が必要であり、PDプログラムの設計原理に影響する。</div></td>
+        </tr>
+
+        <!-- 6 -->
+        <tr data-level="moderate">
+          <td>6</td>
+          <td><span class="badge moderate">🔶 中程度</span></td>
+          <td>
+            <div class="topic-head">NWPモデルの他文化・他国への転移可能性</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A：高い汎用性</div>
+              NWPの「教師が書き手として経験し、その知見をシェアする」モデルは教師変容に普遍的かつ高い効果を持つ。
+              <div class="cite">Wood &amp; Lieberman (2000)；Whitney (2008)；Athans (2022)；Alford &amp; Early (2017)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B：文脈依存性の指摘</div>
+              NZへのNWPアダプトモデル実施結果、書きの概念変化は確認されたが、実践への効果には不確実性が残り、文化的制度的文脈が成果を左右する。
+              <div class="cite">Locke et al. (2011)；Dix &amp; Cawkwell (2011)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag context">文脈</span>NWP研究は米国の特定の教育文化・夏期集中インスティテュート形式に埋め込まれている。NZ実施では学校文化・カリキュラム・教師の参加形態が異なる。<br><br>
+            <span class="reason-tag data">データ</span>米国NWP研究の多くは自発参加者（変容に積極的な教師）のサンプル。NZ研究は学校主導で参加した多様な教師群を含む（選択バイアスの差）。<br><br>
+            <span class="reason-tag method">手法</span>米国NWP研究は主に質的自己報告。NZ研究はより多角的な実践追跡を行っている。
+          </td>
+          <td><div class="implication">NWP型PDの導入を検討する場合、文化的適応（cultural adaptation）の問題を回避できない。日本文脈への導入研究への示唆。</div></td>
+        </tr>
+
+        <!-- 7 -->
+        <tr data-level="moderate">
+          <td>7</td>
+          <td><span class="badge moderate">🔶 中程度</span></td>
+          <td>
+            <div class="topic-head">個人的書き手アイデンティティと専門的役割の統合可能性</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A：統合は可能・促進される</div>
+              NWPサマーインスティテュートのような集中的環境では、個人的書き手としての自己と教師としての役割の緊張が生産的に統合される。
+              <div class="cite">Whitney (2009)；Whitney (2008)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B：緊張は持続的・根本的</div>
+              教師の書き手アイデンティティは常に「闘争」と「緊張」の状態にあり、個人と専門性の境界は教室という日常的実践の場では持続的な葛藤を生む。
+              <div class="cite">Cremin &amp; Baker (2010)；Collier et al. (2015)；Assemakis et al. (2026)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag context">文脈</span>Whitneyの研究は夏期の特別インスティテュート（非日常的・支持的環境）を対象。C&B・Collierは通常の学校・Teacher Ed文脈を対象とする。<br><br>
+            <span class="reason-tag era">時代</span>短期的観察（インスティテュート期間中）と長期的観察（教室実践への戻り）では、統合の見え方が根本的に異なる可能性。<br><br>
+            <span class="reason-tag theory">理論</span>「統合」を達成状態と見るか、継続的な交渉プロセスと見るかという、アイデンティティの存在論的仮定の違い。
+          </td>
+          <td><div class="implication">一回限りのPDで「統合」を期待することは非現実的かもしれない。日常的実践への埋め込みと継続的サポートの必要性を示唆する。</div></td>
+        </tr>
+
+        <!-- 8 -->
+        <tr data-level="minor">
+          <td>8</td>
+          <td><span class="badge minor">🔹 小さな対立</span></td>
+          <td>
+            <div class="topic-head">書くコミュニティの形態：<br>任意的・余暇的 vs 構造化・義務的</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A：任意・余暇的参加の優位</div>
+              余暇の自発的創作書きコミュニティへの参加が、より深い専門的アイデンティティの変容と教授実践への関与の深化をもたらす。
+              <div class="cite">Martin et al. (2021)；Martin et al. (2022)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B：構造化PDでも変容は可能</div>
+              NWPのような構造化された義務的（あるいは半義務的）な専門的発達プログラムでも、変容的な書き手アイデンティティの形成は十分に起こりうる。
+              <div class="cite">Wood &amp; Lieberman (2000)；Smith &amp; Wrigley (2012, 2016)；Dix &amp; Cawkwell (2011)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag context">文脈</span>Martinらはフィンランドの余暇文脈を研究。フィンランドの教師文化・書くことへの社会的態度が米英とは異なる可能性。<br><br>
+            <span class="reason-tag theory">理論</span>自己決定理論（内発的動機 vs 外発的動機）の観点では、任意参加の優位性は理論的にも支持される。ただしNWP型は高度に動機づけられた自発参加者を選ぶ傾向がある。
+          </td>
+          <td><div class="implication">PDプログラム設計において、参加の自発性・義務性のバランスと、それが変容の質に与える影響を検討する必要がある。</div></td>
+        </tr>
+
+        <!-- 9 -->
+        <tr data-level="minor">
+          <td>9</td>
+          <td><span class="badge minor">🔹 小さな対立</span></td>
+          <td>
+            <div class="topic-head">書き手アイデンティティ研究における<br>方法論：談話分析の焦点の違い</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A：授業内談話におけるズレ</div>
+              教師が意図したポジションと、生徒が認識・付与するポジションの間には継続的なズレが存在し、そのズレを捉えるには授業内マルチモーダル分析が必要。
+              <div class="cite">Cremin &amp; Baker (2014)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B：談話実践によるオーソリティ構築</div>
+              教師の書き手としてのオーソリティは、自身の書き実践と授業内の談話的実践を通じて積極的に構築されるものである。
+              <div class="cite">Whitney, Zuidema &amp; Fredricksen (2014)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag method">手法</span>C&B (2014)は「ズレ・失敗」に注目するマルチモーダル言説分析。Whitney et al.は談話行為の成功的側面・オーソリティ形成に注目する分析。<br><br>
+            <span class="reason-tag theory">理論</span>アイデンティティを「脅威にさらされるもの」と見るか「達成されるもの」と見るかというメタ理論的視点の差異。
+          </td>
+          <td><div class="implication">書き手アイデンティティの研究で「ポジティブな構築」のみを見るか「葛藤・ズレ」も射程に入れるかで、実践への示唆が大きく変わる。</div></td>
+        </tr>
+
+        <!-- 10 -->
+        <tr data-level="minor">
+          <td>10</td>
+          <td><span class="badge minor">🔹 小さな対立</span></td>
+          <td>
+            <div class="topic-head">学生教師・初任教師の書き手アイデンティティ発達に対する介入の有効性</div>
+          </td>
+          <td>
+            <div class="claim-box sideA">
+              <div class="claim-label">立場A：介入による肯定的変容</div>
+              Teacher Education課程で書くプロセスへの明示的参加・省察を促すことで、学生教師の書き手としての自己効力感を有意に高められる。
+              <div class="cite">Gardner (2014)；Domaille &amp; Edwards (2006)；Norman &amp; Spencer (2005)</div>
+            </div>
+          </td>
+          <td>
+            <div class="claim-box sideB">
+              <div class="claim-label">立場B：ネガティブな書き歴の根深い影響</div>
+              学生教師が持ち込むネガティブな書き歴・信念・狭い書きの概念は、短期的介入では根本的に変えられず、その後の実践に負の影響を与え続ける。
+              <div class="cite">Cremin &amp; Oliver (2017, 系統的レビュー)；Collier et al. (2015)</div>
+            </div>
+          </td>
+          <td class="reason-box">
+            <span class="reason-tag era">時代</span>Cremin &amp; Oliver (2017)は1990〜2015年の蓄積を俯瞰したレビューであり、個別介入研究よりも包括的。<br><br>
+            <span class="reason-tag method">手法</span>個別実践研究は「変化が起きた事例」を報告しやすい（出版バイアス）。系統的レビューは「効果がなかった」研究も含めて評価する。<br><br>
+            <span class="reason-tag data">データ</span>「自己効力感の一時的向上」と「実践への持続的転移」は別の変数であり、多くの個別研究は前者のみを測定。
+          </td>
+          <td><div class="implication">Teacher Educationにおける短期的書き体験の「効果」の主張には注意が必要。長期追跡研究と実践への転移の検証が研究的課題として残る。</div></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <p style="font-size: 11px;color: #3a3a3a;margin-top: 14px;text-align: right">作成日：2026年3月 ／ 対象文献：38件 ／ 博士論文リサーチ用資料</p>
+</div>
+
+<script>
+function filter(level) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn.' + level).classList.add('active');
+  document.querySelectorAll('tbody tr').forEach(tr => {
+    if (level === 'all' || tr.dataset.level === level) {
+      tr.classList.remove('hidden');
+    } else {
+      tr.classList.add('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>
